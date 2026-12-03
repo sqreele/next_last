@@ -1,0 +1,16 @@
+{% extends "admin/change_form.html" %}
+{% load i18n %}
+
+{% block object-tools-items %}
+  {% if copy_inventory_url %}
+    <li><a href="{{ copy_inventory_url }}">{% translate "Copy inventory" %}</a></li>
+  {% endif %}
+  {{ block.super }}
+{% endblock %}
+
+{% block form_top %}
+  {{ block.super }}
+  {% if copying_inventory %}
+    <p class="help">{% translate "Item details have been copied. Review and edit them, then save to create a new inventory item with a new ID. Quantity starts at 0. Image, expiry date, restock date, and job/maintenance history are not copied." %}</p>
+  {% endif %}
+{% endblock %}

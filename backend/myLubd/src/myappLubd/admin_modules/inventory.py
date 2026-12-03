@@ -8,7 +8,7 @@ from django.utils import timezone
 from django import forms
 from django.core.exceptions import ValidationError
 from django.db.models import F, Q
-from django.http import HttpResponse
+from django.http import Http404, HttpResponse
 from django.urls import reverse, path
 from django.conf import settings
 import csv
@@ -135,6 +135,7 @@ class InventoryCategoryAdmin(admin.ModelAdmin):
 @admin.register(Inventory)
 class InventoryAdmin(OperationalPropertyAdminMixin, admin.ModelAdmin):
     form = InventoryAdminForm
+    change_form_template = 'admin/myappLubd/inventory/change_form.html'
     list_per_page = 27
     list_display = [
         'image_preview',
@@ -147,6 +148,7 @@ class InventoryAdmin(OperationalPropertyAdminMixin, admin.ModelAdmin):
         'location',
         'expiry_date',
         'updated_at',
+        'copy_inventory',
     ]
     list_filter = [
         'status',
@@ -191,6 +193,57 @@ class InventoryAdmin(OperationalPropertyAdminMixin, admin.ModelAdmin):
     ]
     raw_id_fields = ['property', 'room', 'created_by']
     filter_horizontal = ['jobs', 'preventive_maintenances']
+
+    def get_list_display(self, request):
+        fields = super().get_list_display(request)
+        if not self.has_add_permission(request):
+            return [field for field in fields if field != 'copy_inventory']
+        return fields
+
+    def copy_inventory_url(self, obj):
+        return '{}?copy_from={}'.format(
+            reverse('admin:myappLubd_inventory_add'), obj.pk,
+        )
+
+    @admin.display(description='Add similar item')
+    def copy_inventory(self, obj):
+        return format_html(
+            '<a class="button" href="{}">Copy inventory</a>',
+            self.copy_inventory_url(obj),
+        )
+
+    def get_copy_source(self, request):
+        source_id = request.GET.get('copy_from')
+        if not source_id:
+            return None
+        source = self.get_object(request, source_id)
+        if source is None or not self.has_view_permission(request, source):
+            raise Http404('Inventory item not found.')
+        return source
+
+    def get_changeform_initial_data(self, request):
+        source = self.get_copy_source(request)
+        if source is None:
+            return super().get_changeform_initial_data(request)
+        # Copy item details only; stock, usage and audit history start afresh.
+        fields = (
+            'name', 'description', 'property_id', 'room_id', 'unit',
+            'min_quantity', 'max_quantity', 'unit_price', 'location',
+            'supplier', 'supplier_contact', 'notes',
+        )
+        initial = {field.removesuffix('_id'): getattr(source, field) for field in fields}
+        initial['quantity'] = 0
+        initial['created_by'] = request.user.pk
+        if source.category.is_active:
+            initial['category'] = source.category_id
+        return initial
+
+    def render_change_form(self, request, context, add=False, change=False, form_url='', obj=None):
+        if obj is not None and self.has_add_permission(request):
+            context['copy_inventory_url'] = self.copy_inventory_url(obj)
+        if add and request.GET.get('copy_from'):
+            context['copying_inventory'] = True
+        return super().render_change_form(request, context, add, change, form_url, obj)
 
     fieldsets = (
         ('Inventory Information', {
@@ -464,7 +517,10 @@ class InventoryAdmin(OperationalPropertyAdminMixin, admin.ModelAdmin):
         if db_field.name == 'category':
             queryset = InventoryCategory.objects.none()
             object_id = getattr(getattr(request, 'resolver_match', None), 'kwargs', {}).get('object_id')
-            property_id = request.POST.get('property')
+            property_id = request.POST.get('property') if request.method == 'POST' else request.GET.get('property')
+            if request.method == 'GET' and request.GET.get('copy_from'):
+                source = self.get_copy_source(request)
+                property_id = source.property_id
             if property_id:
                 properties = get_accessible_properties(request.user)
                 tenant_id = properties.filter(pk=property_id).values_list(

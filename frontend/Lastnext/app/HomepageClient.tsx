@@ -23,6 +23,8 @@ import {
 } from "@/app/components/ui/card";
 import { getDisplayName } from "@/app/lib/utils/display-name";
 import { relatedMarketingLinks } from "@/app/lib/marketing-pages";
+import { ProductEvidence } from "@/app/components/marketing/ProductEvidence";
+import { PublicAnalytics } from "@/app/components/marketing/PublicAnalytics";
 import { Logo } from "@/app/components/branding/Logo";
 import { useT } from "@/app/lib/i18n/LocaleProvider";
 
@@ -53,7 +55,7 @@ const features = [
     iconClass: "text-orange-600 bg-orange-50",
     title: "Team Collaboration",
     description:
-      "Coordinate technicians, vendors, and managers with real-time updates.",
+      "Coordinate technicians and managers with work-order status, notes and photos.",
   },
   {
     icon: BarChart3,
@@ -106,13 +108,13 @@ export default function HomepageClient() {
               asChild
               className="hidden md:inline-flex"
             >
-              <Link href={demoHref}>
+              <Link href={demoHref} data-conversion="walkthrough_open" data-location="navigation">
                 <Play className="mr-1.5 h-4 w-4" />
                 Live Demo
               </Link>
             </Button>
             <Button variant="ghost" size="sm" asChild>
-              <Link href="/pricing/">{t("nav.pricing")}</Link>
+              <Link href="/pricing/" data-conversion="pricing_click" data-location="navigation">{t("nav.pricing")}</Link>
             </Button>
             {isAuthenticated ? (
               <>
@@ -137,7 +139,7 @@ export default function HomepageClient() {
                   <Link href="/auth/login">Sign In</Link>
                 </Button>
                 <Button size="sm" asChild>
-                  <Link href="/auth/register">Get Started</Link>
+                  <Link href="/auth/register" data-conversion="trial_signup_click" data-location="navigation">Get Started</Link>
                 </Button>
               </>
             )}
@@ -157,7 +159,7 @@ export default function HomepageClient() {
             StayMaint
           </p>
           <h1 className="mb-6 text-balance text-4xl font-bold leading-tight text-[var(--pcms-text)] sm:text-5xl lg:text-6xl">
-            Smart Hotel Maintenance and Engineering Management Software
+            Hotel Maintenance Management Software for Engineering Teams
           </h1>
 
           <p className="mx-auto mb-10 max-w-2xl text-balance text-base text-[var(--pcms-text-muted)] sm:text-lg lg:text-xl">
@@ -176,7 +178,7 @@ export default function HomepageClient() {
             ) : (
               <>
                 <Button size="lg" asChild className="text-base">
-                  <Link href="/auth/register">
+                  <Link href="/auth/register" data-conversion="trial_signup_click" data-location="hero">
                     Start Free Trial
                     <ArrowRight className="ml-2 h-4 w-4" />
                   </Link>
@@ -187,7 +189,7 @@ export default function HomepageClient() {
                   asChild
                   className="text-base"
                 >
-                  <Link href={demoHref}>
+                  <Link href={demoHref} data-conversion="walkthrough_open" data-location="hero">
                     <Play className="mr-2 h-4 w-4" />
                     Try Live Demo
                   </Link>
@@ -200,11 +202,11 @@ export default function HomepageClient() {
           <div className="mt-12 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-xs text-slate-500 sm:text-sm">
             <span className="inline-flex items-center gap-1.5">
               <CheckCircle className="h-4 w-4 text-emerald-500" />
-              No credit card required
+              Public demo available without login
             </span>
             <span className="inline-flex items-center gap-1.5">
               <CheckCircle className="h-4 w-4 text-emerald-500" />
-              14-day free trial
+              Explore the workflow before rollout
             </span>
             <span className="inline-flex items-center gap-1.5">
               <CheckCircle className="h-4 w-4 text-emerald-500" />
@@ -343,7 +345,7 @@ export default function HomepageClient() {
             ) : (
               <>
                 <Button size="lg" variant="secondary" asChild>
-                  <Link href="/auth/register">
+                  <Link href="/auth/register" data-conversion="trial_signup_click" data-location="footer">
                     Start Free Trial
                     <ArrowRight className="ml-2 h-4 w-4" />
                   </Link>
@@ -362,6 +364,9 @@ export default function HomepageClient() {
         </div>
       </section>
 
+      <ProductEvidence locale="en" />
+      <section className="mx-auto max-w-5xl space-y-4 px-4 py-12"><h2 className="text-2xl font-semibold">Build a repeatable hotel maintenance process</h2><p>Start with the <Link className="text-primary underline" href="/knowledge/">hotel engineering knowledge hub</Link> for maintenance plans, work-order handovers and KPI definitions. Then explore the <Link className="text-primary underline" href="/hotel-maintenance-software/">daily hotel maintenance software workflow</Link> or <Link className="text-primary underline" href="/hotel-cmms/">connected hotel CMMS records</Link>.</p><Link className="inline-flex min-h-11 items-center rounded-md bg-primary px-5 font-semibold text-primary-foreground" href="/contact/?intent=demo" data-conversion="demo_request_click" data-location="body">Request a Free Demo</Link></section>
+      <PublicAnalytics locale="en" />
       {/* Footer */}
       <footer className="bg-slate-900 px-4 py-12 text-slate-400 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
@@ -410,7 +415,7 @@ export default function HomepageClient() {
               <ul className="space-y-2 text-sm">
                 {relatedMarketingLinks.slice(0, 5).map((link) => (
                   <li key={link.href}>
-                    <Link href={link.href} className="hover:text-white">
+                    <Link href={link.href.endsWith("/") ? link.href : `${link.href}/`} className="hover:text-white">
                       {link.label}
                     </Link>
                   </li>
@@ -430,7 +435,7 @@ export default function HomepageClient() {
                 </li>
                 {relatedMarketingLinks.slice(5).map((link) => (
                   <li key={link.href}>
-                    <Link href={link.href} className="hover:text-white">
+                    <Link href={link.href.endsWith("/") ? link.href : `${link.href}/`} className="hover:text-white">
                       {link.label}
                     </Link>
                   </li>

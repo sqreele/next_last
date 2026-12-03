@@ -1,0 +1,189 @@
+
+> pcms-frontend@0.2.0 build
+> next build
+
+   ▲ Next.js 15.5.29
+   - Experiments (use with caution):
+     · serverActions
+     ✓ webpackBuildWorker
+     ✓ webpackMemoryOptimizations
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 31.3s
+   Skipping linting
+   Checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/105) ...
+   Generating static pages (26/105) 
+   Generating static pages (52/105) 
+   Generating static pages (78/105) 
+ ✓ Generating static pages (105/105)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                                    Size  First Load JS
+┌ ƒ /                                                       19.3 kB         186 kB
+├ ƒ /_not-found                                                1 kB         103 kB
+├ ● /[slug]                                                  2.2 kB         113 kB
+├   ├ /hotel-maintenance-software
+├   ├ /hotel-engineering-management
+├   ├ /preventive-maintenance-hotel
+├   └ [+5 more paths]
+├ ƒ /ai-chat                                                3.68 kB         217 kB
+├ ƒ /api/areas                                                338 B         103 kB
+├ ƒ /api/areas/[areaId]                                       338 B         103 kB
+├ ƒ /api/auth                                                 338 B         103 kB
+├ ƒ /api/auth/[...auth0]                                      338 B         103 kB
+├ ƒ /api/auth/callback                                        338 B         103 kB
+├ ƒ /api/auth/error                                           338 B         103 kB
+├ ƒ /api/auth/login                                           338 B         103 kB
+├ ƒ /api/auth/logout                                          338 B         103 kB
+├ ƒ /api/auth/onboarding/complete                             338 B         103 kB
+├ ƒ /api/auth/onboarding/properties                           338 B         103 kB
+├ ƒ /api/auth/password/forgot                                 338 B         103 kB
+├ ƒ /api/auth/password/reset                                  338 B         103 kB
+├ ƒ /api/auth/session-compat                                  338 B         103 kB
+├ ƒ /api/auth/token                                           338 B         103 kB
+├ ƒ /api/auth/token/refresh                                   338 B         103 kB
+├ ƒ /api/billing/[action]                                     338 B         103 kB
+├ ƒ /api/contact                                              338 B         103 kB
+├ ƒ /api/dashboard/summary                                    338 B         103 kB
+├ ƒ /api/demo                                                 338 B         103 kB
+├ ƒ /api/demo/[jobId]                                         338 B         103 kB
+├ ƒ /api/demo/[jobId]/comments                                338 B         103 kB
+├ ƒ /api/demo/documents/[documentId]                          338 B         103 kB
+├ ƒ /api/demo/email-preview                                   338 B         103 kB
+├ ƒ /api/demo/images/[imageId]                                338 B         103 kB
+├ ƒ /api/demo/reset                                           338 B         103 kB
+├ ƒ /api/floorplans/[propertyId]                              338 B         103 kB
+├ ƒ /api/health                                               338 B         103 kB
+├ ƒ /api/invitations/[...path]                                338 B         103 kB
+├ ƒ /api/jobs                                                 338 B         103 kB
+├ ƒ /api/jobs/[jobId]                                         338 B         103 kB
+├ ƒ /api/jobs/[jobId]/assignment-candidates                   338 B         103 kB
+├ ƒ /api/jobs/[jobId]/comments                                338 B         103 kB
+├ ƒ /api/jobs/[jobId]/documents/[documentId]                  338 B         103 kB
+├ ƒ /api/jobs/dashboard                                       338 B         103 kB
+├ ƒ /api/jobs/my-jobs                                         338 B         103 kB
+├ ƒ /api/jobs/pending-images                                  338 B         103 kB
+├ ƒ /api/jobs/report-csv                                      338 B         103 kB
+├ ƒ /api/machines                                             338 B         103 kB
+├ ƒ /api/preventive-maintenance                               338 B         103 kB
+├ ƒ /api/preventive-maintenance/[pm_id]/complete              338 B         103 kB
+├ ƒ /api/preventive-maintenance/stats                         338 B         103 kB
+├ ƒ /api/profile/[userId]                                     338 B         103 kB
+├ ƒ /api/profile/me                                           338 B         103 kB
+├ ƒ /api/properties                                           338 B         103 kB
+├ ƒ /api/properties/[propertyId]                              338 B         103 kB
+├ ƒ /api/proxy-image                                          338 B         103 kB
+├ ƒ /api/rooms                                                338 B         103 kB
+├ ƒ /api/rooms/[roomId]                                       338 B         103 kB
+├ ƒ /api/search                                               338 B         103 kB
+├ ƒ /api/topics                                               338 B         103 kB
+├ ƒ /api/user-profiles                                        338 B         103 kB
+├ ƒ /api/users                                                338 B         103 kB
+├ ƒ /api/users/detailed                                       338 B         103 kB
+├ ƒ /api/utility/consumption                                  338 B         103 kB
+├ ƒ /api/v1/[...path]                                         338 B         103 kB
+├ ƒ /auth/access-pending                                    7.51 kB         122 kB
+├ ƒ /auth/error                                             1.75 kB         107 kB
+├ ƒ /auth/forgot-password                                   4.45 kB         137 kB
+├ ƒ /auth/login                                               12 kB         135 kB
+├ ƒ /auth/logout                                            4.24 kB         119 kB
+├ ƒ /auth/onboarding                                          338 B         103 kB
+├ ƒ /auth/register                                           2.1 kB         116 kB
+├ ƒ /auth/reset-password                                    4.68 kB         137 kB
+├ ƒ /auth/signin                                              519 B         103 kB
+├ ƒ /contact                                                9.97 kB         163 kB
+├ ƒ /dashboard                                              41.5 kB         666 kB
+├ ƒ /dashboard/areas                                        12.2 kB         218 kB
+├ ƒ /dashboard/billing                                        338 B         103 kB
+├ ƒ /dashboard/chartdashboad                                  338 B         103 kB
+├ ƒ /dashboard/chartdashboard                               5.48 kB         279 kB
+├ ƒ /dashboard/create-job                                     19 kB         292 kB
+├ ƒ /dashboard/createJob                                      338 B         103 kB
+├ ƒ /dashboard/floor-plan                                   6.85 kB         162 kB
+├ ƒ /dashboard/inventory                                    21.4 kB         249 kB
+├ ƒ /dashboard/jobs                                         14.1 kB         193 kB
+├ ƒ /dashboard/jobs-report                                  34.1 kB         556 kB
+├ ƒ /dashboard/jobs/[jobId]                                 15.8 kB         230 kB
+├ ƒ /dashboard/jobs/[jobId]/edit                            7.48 kB         162 kB
+├ ƒ /dashboard/jobs/[jobId]/print                           13.6 kB         182 kB
+├ ƒ /dashboard/jobs/by-area                                 10.4 kB         183 kB
+├ ƒ /dashboard/jobs/by-topic                                5.12 kB         407 kB
+├ ƒ /dashboard/machines                                     13.1 kB         233 kB
+├ ƒ /dashboard/machines/[machine_id]                        15.1 kB         180 kB
+├ ƒ /dashboard/maintenance-tasks                             8.5 kB         202 kB
+├ ƒ /dashboard/maintenance-tasks/[id]                       10.6 kB         203 kB
+├ ƒ /dashboard/maintenance-tasks/create                     4.66 kB         119 kB
+├ ƒ /dashboard/my-jobs                                      17.4 kB         293 kB
+├ ƒ /dashboard/myJobs                                         338 B         103 kB
+├ ƒ /dashboard/Preventive_maintenance                         338 B         103 kB
+├ ƒ /dashboard/preventive-maintenance                       15.4 kB         212 kB
+├ ƒ /dashboard/preventive-maintenance/[pm_id]               18.9 kB         230 kB
+├ ƒ /dashboard/preventive-maintenance/create                20.9 kB         230 kB
+├ ƒ /dashboard/preventive-maintenance/dashboard             13.2 kB         208 kB
+├ ƒ /dashboard/preventive-maintenance/edit/[pm_id]          9.32 kB         208 kB
+├ ƒ /dashboard/preventive-maintenance/plans                 10.1 kB         205 kB
+├ ƒ /dashboard/preventive-maintenance/plans/[plan_id]/edit    153 B         201 kB
+├ ƒ /dashboard/preventive-maintenance/plans/create            154 B         201 kB
+├ ƒ /dashboard/preventive-maintenance/schedule              14.5 kB         170 kB
+├ ƒ /dashboard/profile                                      12.3 kB         142 kB
+├ ƒ /dashboard/profile/edit/[id]                            8.82 kB         135 kB
+├ ƒ /dashboard/properties                                    5.8 kB         184 kB
+├ ƒ /dashboard/rooms                                        5.63 kB         179 kB
+├ ƒ /dashboard/rooms/[room_id]                              10.2 kB         173 kB
+├ ƒ /dashboard/rooms/by-topics                              9.75 kB         155 kB
+├ ƒ /dashboard/rooms/topic-mismatch                         14.2 kB         159 kB
+├ ƒ /dashboard/search                                       13.1 kB         181 kB
+├ ƒ /dashboard/settings/billing                             10.5 kB         196 kB
+├ ƒ /dashboard/settings/billing/success                     5.47 kB         158 kB
+├ ƒ /dashboard/settings/users                               19.5 kB         209 kB
+├ ƒ /dashboard/unauthorized                                   167 B         106 kB
+├ ƒ /dashboard/utility-consumption                          7.26 kB         280 kB
+├ ƒ /demo                                                   10.2 kB         173 kB
+├ ƒ /demo/create-job                                        10.3 kB         170 kB
+├ ƒ /demo/email-reports                                     6.13 kB         156 kB
+├ ƒ /demo/jobs                                                150 B         185 kB
+├ ƒ /demo/jobs/[jobId]                                      12.7 kB         187 kB
+├ ƒ /demo/my-jobs                                             151 B         185 kB
+├ ƒ /demo/report                                            10.9 kB         293 kB
+├ ƒ /demo/rooms                                               12 kB         165 kB
+├ ƒ /invitations/accept                                     11.8 kB         137 kB
+├ ƒ /knowledge                                               2.2 kB         113 kB
+├ ● /knowledge/[slug]                                        2.2 kB         113 kB
+├   ├ /knowledge/hotel-preventive-maintenance-plan
+├   ├ /knowledge/hotel-work-order-workflow
+├   └ /knowledge/hotel-maintenance-kpis
+├ ƒ /login                                                  2.48 kB         113 kB
+├ ƒ /offline                                                2.61 kB         117 kB
+├ ƒ /platform                                                 980 B         111 kB
+├ ƒ /platform/subscriptions                                   980 B         111 kB
+├ ƒ /platform/tenants                                         978 B         111 kB
+├ ƒ /platform/tenants/[tenantId]                             8.7 kB         133 kB
+├ ƒ /platform/usage                                           980 B         111 kB
+├ ƒ /platform/webhook-events                                  980 B         111 kB
+├ ƒ /pricing                                                2.16 kB         108 kB
+├ ƒ /report/[propertyId]/[roomId]                           5.77 kB         117 kB
+├ ○ /robots.txt                                               338 B         103 kB
+├ ○ /sitemap.xml                                              338 B         103 kB
+├ ● /th/[slug]                                               2.2 kB         113 kB
+├   ├ /th/ระบบบำรุงรักษาเชิงป้องกันโรงแรม
+├   ├ /th/ระบบจัดการเครื่องจักรโรงแรม
+├   ├ /th/รายงานงานช่างโรงแรม
+├   └ [+2 more paths]
+├ ƒ /th/knowledge                                            2.2 kB         113 kB
+└ ● /th/knowledge/[slug]                                     2.2 kB         113 kB
+    └ /th/knowledge/วางแผนบำรุงรักษาโรงแรม
++ First Load JS shared by all                                102 kB
+  ├ chunks/66c89420-175fe12f18308d74.js                     54.2 kB
+  ├ chunks/8001-65e957eff3714550.js                         45.8 kB
+  └ other shared chunks (total)                             2.26 kB
+
+
+ƒ Middleware                                                36.7 kB
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+

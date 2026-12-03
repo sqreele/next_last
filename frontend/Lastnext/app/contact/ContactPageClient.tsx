@@ -1,7 +1,9 @@
 'use client';
 
-import { useRef, useState, type ChangeEvent, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import Link from 'next/link';
+import { PublicAnalytics } from '@/app/components/marketing/PublicAnalytics';
+import { trackPublicConversion } from '@/app/lib/conversion-events.mjs';
 import { AlertCircle, Building2, CheckCircle2, LifeBuoy, Mail, MessageSquare, Send } from 'lucide-react';
 import { Logo } from '@/app/components/branding/Logo';
 import { Alert, AlertDescription } from '@/app/components/ui/alert';
@@ -56,6 +58,11 @@ export function ContactPageClient() {
   const [submissionState, setSubmissionState] = useState<SubmissionState>('idle');
   const [statusMessage, setStatusMessage] = useState('');
   const submittingRef = useRef(false);
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("intent") === "demo") {
+      setValues(current => ({ ...current, category: "product", subject: "Request a Free Demo" }));
+    }
+  }, []);
 
   const updateField = (
     event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,
@@ -116,6 +123,7 @@ export function ContactPageClient() {
     try {
       const result = await sendContactSubmission(validation.values);
       if (result.status === 201) {
+        if (!validation.values.website) trackPublicConversion('contact_submit_success', 'form');
         setValues(INITIAL_VALUES);
         setSubmissionState('success');
         setStatusMessage(t('contact.success'));
@@ -305,6 +313,7 @@ export function ContactPageClient() {
       <footer className="border-t border-border bg-slate-900 px-4 py-6 text-center text-sm text-slate-400">
         © {new Date().getFullYear()} StayMaint · {t('contact.footer')}
       </footer>
+      <PublicAnalytics locale={locale} />
     </div>
   );
 }

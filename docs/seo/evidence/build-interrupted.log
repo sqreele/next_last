@@ -1,0 +1,12 @@
+
+> pcms-frontend@0.2.0 build
+> next build
+
+   ▲ Next.js 15.5.29
+   - Experiments (use with caution):
+     · serverActions
+     ✓ webpackBuildWorker
+     ✓ webpackMemoryOptimizations
+
+   Creating an optimized production build ...
+Next.js build worker exited with code: null and signal: SIGKILL

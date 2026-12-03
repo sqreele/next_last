@@ -1,0 +1,136 @@
+   ▲ Next.js 15.5.29
+   - Local:        http://127.0.0.1:3170
+   - Network:      http://127.0.0.1:3170
+
+ ✓ Starting...
+ ✓ Ready in 666ms
+auth_session_diagnostic {
+  auth0_session_cookie_present: 'no',
+  auth0_session_cookie_bytes: 0,
+  session_open_succeeded: 'no',
+  required_user_id_present: 'no',
+  access_token_present: 'no',
+  access_token_expired: 'no',
+  server_session_lookup: 'edge_deferred'
+}
+auth_session_diagnostic {
+  auth0_session_cookie_present: 'no',
+  auth0_session_cookie_bytes: 0,
+  session_open_succeeded: 'no',
+  required_user_id_present: 'no',
+  access_token_present: 'no',
+  access_token_expired: 'no'
+}
+auth_session_diagnostic {
+  auth0_session_cookie_present: 'no',
+  auth0_session_cookie_bytes: 0,
+  session_open_succeeded: 'no',
+  required_user_id_present: 'no',
+  access_token_present: 'no',
+  access_token_expired: 'no',
+  server_session_lookup: 'edge_deferred'
+}
+auth_session_diagnostic {
+  auth0_session_cookie_present: 'no',
+  auth0_session_cookie_bytes: 0,
+  session_open_succeeded: 'no',
+  required_user_id_present: 'no',
+  access_token_present: 'no',
+  access_token_expired: 'no'
+}
+auth_session_diagnostic {
+  auth0_session_cookie_present: 'no',
+  auth0_session_cookie_bytes: 0,
+  session_open_succeeded: 'no',
+  required_user_id_present: 'no',
+  access_token_present: 'no',
+  access_token_expired: 'no'
+}
+auth_session_diagnostic {
+  auth0_session_cookie_present: 'no',
+  auth0_session_cookie_bytes: 0,
+  session_open_succeeded: 'no',
+  required_user_id_present: 'no',
+  access_token_present: 'no',
+  access_token_expired: 'no'
+}
+auth_session_diagnostic {
+  auth0_session_cookie_present: 'no',
+  auth0_session_cookie_bytes: 0,
+  session_open_succeeded: 'no',
+  required_user_id_present: 'no',
+  access_token_present: 'no',
+  access_token_expired: 'no'
+}
+auth_session_diagnostic {
+  auth0_session_cookie_present: 'no',
+  auth0_session_cookie_bytes: 0,
+  session_open_succeeded: 'no',
+  required_user_id_present: 'no',
+  access_token_present: 'no',
+  access_token_expired: 'no'
+}
+auth_session_diagnostic {
+  auth0_session_cookie_present: 'no',
+  auth0_session_cookie_bytes: 0,
+  session_open_succeeded: 'no',
+  required_user_id_present: 'no',
+  access_token_present: 'no',
+  access_token_expired: 'no'
+}
+auth_session_diagnostic {
+  auth0_session_cookie_present: 'no',
+  auth0_session_cookie_bytes: 0,
+  session_open_succeeded: 'no',
+  required_user_id_present: 'no',
+  access_token_present: 'no',
+  access_token_expired: 'no'
+}
+auth_session_diagnostic {
+  auth0_session_cookie_present: 'no',
+  auth0_session_cookie_bytes: 0,
+  session_open_succeeded: 'no',
+  required_user_id_present: 'no',
+  access_token_present: 'no',
+  access_token_expired: 'no'
+}
+auth_session_diagnostic {
+  auth0_session_cookie_present: 'no',
+  auth0_session_cookie_bytes: 0,
+  session_open_succeeded: 'no',
+  required_user_id_present: 'no',
+  access_token_present: 'no',
+  access_token_expired: 'no'
+}
+auth_session_diagnostic {
+  auth0_session_cookie_present: 'no',
+  auth0_session_cookie_bytes: 0,
+  session_open_succeeded: 'no',
+  required_user_id_present: 'no',
+  access_token_present: 'no',
+  access_token_expired: 'no'
+}
+auth_session_diagnostic {
+  auth0_session_cookie_present: 'no',
+  auth0_session_cookie_bytes: 0,
+  session_open_succeeded: 'no',
+  required_user_id_present: 'no',
+  access_token_present: 'no',
+  access_token_expired: 'no'
+}
+auth_session_diagnostic {
+  auth0_session_cookie_present: 'no',
+  auth0_session_cookie_bytes: 0,
+  session_open_succeeded: 'no',
+  required_user_id_present: 'no',
+  access_token_present: 'no',
+  access_token_expired: 'no'
+}
+auth_session_diagnostic {
+  auth0_session_cookie_present: 'no',
+  auth0_session_cookie_bytes: 0,
+  session_open_succeeded: 'no',
+  required_user_id_present: 'no',
+  access_token_present: 'no',
+  access_token_expired: 'no'
+}

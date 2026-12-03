@@ -1,0 +1,3 @@
+﻿Property,Reporting start,Reporting end,Timezone,KPI,Numerator,Denominator,Inclusion and exclusion rules,Source,Cut-off notes
+Example property,,,Set property timezone,Completion rate,Completed jobs in eligible creation cohort,All eligible jobs in creation cohort,Define treatment of cancelled jobs,Work-order export,Example definition only
+Example property,,,Set property timezone,PM compliance,Completed eligible occurrences due in period,All eligible scheduled occurrences due in period,Define rescheduling and exclusions,PM occurrence records,Example definition only

@@ -39,7 +39,7 @@ const en = (
 export const englishMarketingPages: Record<string, MarketingPage> = {
   "hotel-maintenance-software": en(
     "hotel-maintenance-software",
-    "Hotel maintenance software built for daily operations",
+    "Hotel Maintenance Software for Daily Work Orders and PM",
     "Hotel Maintenance Software for Engineering Teams",
     "Manage hotel work orders, rooms, equipment, technicians and preventive maintenance in one calm, mobile-ready workspace.",
     [
@@ -89,14 +89,14 @@ export const englishMarketingPages: Record<string, MarketingPage> = {
   ),
   "hotel-engineering-management": en(
     "hotel-engineering-management",
-    "Hotel engineering management with clear accountability",
-    "Hotel Engineering Management Software",
+    "Hotel Engineering Software for Shift Handover and Team Coordination",
+    "Hotel Engineering Software for Hotel Teams",
     "Coordinate engineering teams, room issues, equipment care and management reporting from one structured hotel operations platform.",
     [
       {
         title: "Clear ownership",
         description:
-          "Assign every task to the right technician with priority, due time and status.",
+          "Assign work to a technician with a priority, location and a visible status.",
       },
       {
         title: "Engineering visibility",
@@ -112,7 +112,7 @@ export const englishMarketingPages: Record<string, MarketingPage> = {
     [
       "Centralize requests from rooms and operating departments.",
       "Triage work by safety, guest impact and operational urgency.",
-      "Coordinate technicians, vendors and required parts.",
+      "Coordinate technicians and record required parts.",
       "Review completion evidence, backlog and team performance.",
     ],
     "A practical command center for hotel engineering",
@@ -133,14 +133,14 @@ export const englishMarketingPages: Record<string, MarketingPage> = {
       {
         question: "Does it support multiple hotels?",
         answer:
-          "Yes. StayMaint is designed to separate property data while giving authorized managers a portfolio-level view.",
+          "Yes. Authorized users can select a property to review its work. Access is scoped to the properties assigned to their role; this is not a consolidated portfolio dashboard.",
       },
     ],
   ),
   "preventive-maintenance-hotel": en(
     "preventive-maintenance-hotel",
-    "Preventive maintenance for hotel equipment and facilities",
-    "Preventive Maintenance Software for Hotels",
+    "Hotel Preventive Maintenance Software for Scheduled Equipment Care",
+    "Hotel Preventive Maintenance Software",
     "Plan recurring inspections and service before equipment failure disrupts guests, rooms or hotel operations.",
     [
       {
@@ -189,8 +189,8 @@ export const englishMarketingPages: Record<string, MarketingPage> = {
   ),
   "hotel-work-order-system": en(
     "hotel-work-order-system",
-    "A hotel work order system that keeps every issue moving",
-    "Hotel Work Order System for Maintenance Teams",
+    "Hotel Work Order Software for Requests, Assignment and Completion",
+    "Hotel Work Order Software for Maintenance Teams",
     "Turn room and facility issues into prioritized, assigned and traceable work orders with fast updates from the field.",
     [
       {
@@ -201,12 +201,12 @@ export const englishMarketingPages: Record<string, MarketingPage> = {
       {
         title: "Predictable workflow",
         description:
-          "Move jobs through assigned, in progress, waiting and completed states.",
+          "Assign a technician and track pending, in progress, waiting for spare parts, completed or cancelled work.",
       },
       {
         title: "Visible service levels",
         description:
-          "Track created and due times so teams focus on guest-impacting work.",
+          "Use created, updated and completed timestamps to review guest-impacting work and handovers.",
       },
     ],
     [
@@ -220,7 +220,7 @@ export const englishMarketingPages: Record<string, MarketingPage> = {
       "Room and area selection",
       "Priority and status controls",
       "Technician assignment",
-      "Created and due timestamps",
+      "Created, updated and completed timestamps",
       "Before-and-after evidence",
       "Searchable work history",
     ],
@@ -228,7 +228,7 @@ export const englishMarketingPages: Record<string, MarketingPage> = {
       {
         question: "How is a hotel work order different from a task?",
         answer:
-          "A work order carries operational context such as location, priority, assignee, timestamps, evidence and a complete status history.",
+          "A work order carries operational context such as location, priority, assignee, timestamps, evidence and a status history.",
       },
       {
         question: "Can staff report issues without seeing engineering details?",
@@ -339,8 +339,8 @@ export const englishMarketingPages: Record<string, MarketingPage> = {
   ),
   "hotel-maintenance-checklist": en(
     "hotel-maintenance-checklist",
-    "Hotel maintenance checklists that lead to accountable action",
-    "Hotel Maintenance Checklist Software",
+    "Hotel Maintenance Checklist for Inspections and Follow-up Work",
+    "Hotel Maintenance Checklist and Inspection Workflow",
     "Standardize inspections and recurring hotel maintenance while keeping completion evidence and discovered defects connected.",
     [
       {
@@ -369,7 +369,7 @@ export const englishMarketingPages: Record<string, MarketingPage> = {
     [
       "Reusable procedures",
       "Mobile checklist completion",
-      "Pass/fail and notes",
+      "Completion status and notes",
       "Photo evidence",
       "Scheduled recurrence",
       "Exception reporting",
@@ -722,6 +722,8 @@ export const thaiMarketingPages: Record<string, MarketingPage> = {
 };
 
 export const relatedMarketingLinks = [
+  { href: "/knowledge/", label: "Hotel engineering knowledge hub" },
+  { href: "/th/knowledge/", label: "คู่มืองานช่างโรงแรม" },
   { href: "/hotel-maintenance-software", label: "Hotel maintenance software" },
   { href: "/hotel-engineering-management", label: "Engineering management" },
   { href: "/preventive-maintenance-hotel", label: "Preventive maintenance" },

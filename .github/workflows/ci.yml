@@ -30,6 +30,17 @@ jobs:
           npm run test:company-browser
       - name: Production build
         run: STAYMAINT_LOW_MEMORY_BUILD=1 NODE_OPTIONS=--max-old-space-size=1024 npm run build
+      - name: Public SEO rendered HTML regressions
+        run: |
+          npm run preview:seo > /tmp/staymaint-seo-preview.log 2>&1 &
+          seo_preview_pid=$!
+          trap 'kill "$seo_preview_pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 30); do
+            if curl --silent --fail http://127.0.0.1:3170/api/health/ > /dev/null; then break; fi
+            sleep 1
+          done
+          npm run audit:seo -- http://127.0.0.1:3170 --output /tmp/staymaint-seo-audit.json
+          npm run test:seo-browser -- http://127.0.0.1:3170
 
   backend:
     runs-on: ubuntu-latest

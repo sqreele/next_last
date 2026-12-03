@@ -1,0 +1,293 @@
+
+> pcms-frontend@0.2.0 lint
+> eslint app --max-warnings 184
+
+
+/root/next_last/.worktrees/seo-production-2026-12/frontend/Lastnext/app/api/areas/route.ts
+  35:19  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/root/next_last/.worktrees/seo-production-2026-12/frontend/Lastnext/app/api/jobs/[jobId]/route.ts
+   84:77  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   89:39  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   93:37  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   95:12  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  141:77  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  146:39  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  150:37  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  152:12  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/root/next_last/.worktrees/seo-production-2026-12/frontend/Lastnext/app/api/jobs/route.ts
+  71:39  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  78:12  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/root/next_last/.worktrees/seo-production-2026-12/frontend/Lastnext/app/api/preventive-maintenance/route.ts
+  96:19  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/root/next_last/.worktrees/seo-production-2026-12/frontend/Lastnext/app/api/proxy-image/route.ts
+  142:17  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/root/next_last/.worktrees/seo-production-2026-12/frontend/Lastnext/app/api/search/route.ts
+  32:20  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/root/next_last/.worktrees/seo-production-2026-12/frontend/Lastnext/app/auth/forgot-password/page.tsx
+  34:19  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/root/next_last/.worktrees/seo-production-2026-12/frontend/Lastnext/app/auth/reset-password/page.tsx
+  52:19  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/root/next_last/.worktrees/seo-production-2026-12/frontend/Lastnext/app/components/dashboard/DashboardPMWidget.tsx
+  26:40  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/root/next_last/.worktrees/seo-production-2026-12/frontend/Lastnext/app/components/import/CsvImportDialog.tsx
+   96:19  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  138:19  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/root/next_last/.worktrees/seo-production-2026-12/frontend/Lastnext/app/components/inventory/page/InventoryItems.tsx
+   91:23  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  217:23  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  343:29  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+/root/next_last/.worktrees/seo-production-2026-12/frontend/Lastnext/app/components/inventory/page/useInventoryPageModel.ts
+  145:19  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  283:21  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  317:27  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  330:32  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  350:30  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  373:27  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  378:21  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  427:30  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  450:27  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  465:21  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  507:19  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  526:22  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  549:19  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  592:19  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/root/next_last/.worktrees/seo-production-2026-12/frontend/Lastnext/app/components/jobs/HeaderPropertyList.tsx
+   38:50  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   73:16  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  141:42  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/root/next_last/.worktrees/seo-production-2026-12/frontend/Lastnext/app/components/jobs/JobActions.tsx
+  121:24  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/root/next_last/.worktrees/seo-production-2026-12/frontend/Lastnext/app/components/jobs/JobAuditTimeline.tsx
+  123:20  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/root/next_last/.worktrees/seo-production-2026-12/frontend/Lastnext/app/components/jobs/RoomAutocomplete.tsx
+  55:30  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  74:13  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/root/next_last/.worktrees/seo-production-2026-12/frontend/Lastnext/app/components/jobs/jobList.tsx
+  234:49  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  322:57  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/root/next_last/.worktrees/seo-production-2026-12/frontend/Lastnext/app/components/preventive/PMMachineSection.tsx
+  109:30  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/root/next_last/.worktrees/seo-production-2026-12/frontend/Lastnext/app/components/preventive/PreventiveMaintenanceForm.tsx
+  287:59  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  306:45  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  371:19  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  399:21  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  465:48  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  482:63  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  560:37  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  566:21  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  724:43  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  948:56  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  963:26  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  998:21  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/root/next_last/.worktrees/seo-production-2026-12/frontend/Lastnext/app/components/properties/PropertyExportButton.tsx
+  40:19  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/root/next_last/.worktrees/seo-production-2026-12/frontend/Lastnext/app/components/ui/OptimizedImageEnhanced.tsx
+  114:9  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+/root/next_last/.worktrees/seo-production-2026-12/frontend/Lastnext/app/components/ui/UniversalImage.tsx
+  276:9  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+/root/next_last/.worktrees/seo-production-2026-12/frontend/Lastnext/app/dashboard/JobsContent.tsx
+  115:38  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/root/next_last/.worktrees/seo-production-2026-12/frontend/Lastnext/app/dashboard/areas/AreasClient.tsx
+   63:40  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  207:22  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  304:56  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/root/next_last/.worktrees/seo-production-2026-12/frontend/Lastnext/app/dashboard/jobs/[jobId]/edit/page.tsx
+   51:19  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  129:17  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/root/next_last/.worktrees/seo-production-2026-12/frontend/Lastnext/app/dashboard/jobs/[jobId]/print/PrintableWorkOrder.tsx
+  502:19  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+/root/next_last/.worktrees/seo-production-2026-12/frontend/Lastnext/app/dashboard/machines/[machine_id]/page.tsx
+   51:44  warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                 @typescript-eslint/no-explicit-any
+  204:19  warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                 @typescript-eslint/no-explicit-any
+  250:19  warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                 @typescript-eslint/no-explicit-any
+  670:19  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+/root/next_last/.worktrees/seo-production-2026-12/frontend/Lastnext/app/dashboard/machines/page.tsx
+  174:25  warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                 @typescript-eslint/no-explicit-any
+  199:19  warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                 @typescript-eslint/no-explicit-any
+  447:31  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  555:27  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  659:33  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+/root/next_last/.worktrees/seo-production-2026-12/frontend/Lastnext/app/dashboard/maintenance-tasks/[id]/page.tsx
+  147:26  warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                 @typescript-eslint/no-explicit-any
+  172:54  warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                 @typescript-eslint/no-explicit-any
+  185:21  warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                 @typescript-eslint/no-explicit-any
+  217:19  warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                 @typescript-eslint/no-explicit-any
+  355:26  warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                 @typescript-eslint/no-explicit-any
+  355:50  warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                 @typescript-eslint/no-explicit-any
+  360:42  warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                 @typescript-eslint/no-explicit-any
+  368:26  warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                 @typescript-eslint/no-explicit-any
+  369:27  warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                 @typescript-eslint/no-explicit-any
+  369:35  warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                 @typescript-eslint/no-explicit-any
+  370:29  warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                 @typescript-eslint/no-explicit-any
+  535:59  warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                 @typescript-eslint/no-explicit-any
+  561:58  warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                 @typescript-eslint/no-explicit-any
+  592:35  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  623:35  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+/root/next_last/.worktrees/seo-production-2026-12/frontend/Lastnext/app/dashboard/maintenance-tasks/page.tsx
+  197:21  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  404:38  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  404:58  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  658:34  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  659:34  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  665:39  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  703:32  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  704:32  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  711:39  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  713:43  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  723:39  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  725:44  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/root/next_last/.worktrees/seo-production-2026-12/frontend/Lastnext/app/dashboard/preventive-maintenance/[pm_id]/PreventiveMaintenanceClient.tsx
+   171:19  warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                 @typescript-eslint/no-explicit-any
+   264:19  warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                 @typescript-eslint/no-explicit-any
+   735:19  warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                 @typescript-eslint/no-explicit-any
+   776:53  warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                 @typescript-eslint/no-explicit-any
+   918:21  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+   972:48  warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                 @typescript-eslint/no-explicit-any
+  1400:31  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  1484:27  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  1620:34  warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                 @typescript-eslint/no-explicit-any
+  1626:40  warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                 @typescript-eslint/no-explicit-any
+  1700:25  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  1810:23  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+/root/next_last/.worktrees/seo-production-2026-12/frontend/Lastnext/app/dashboard/preventive-maintenance/create/page.tsx
+  14:54  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/root/next_last/.worktrees/seo-production-2026-12/frontend/Lastnext/app/dashboard/preventive-maintenance/edit/[pm_id]/page.tsx
+  136:21  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  176:23  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  280:61  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/root/next_last/.worktrees/seo-production-2026-12/frontend/Lastnext/app/dashboard/rooms/topic-mismatch/topic-mismatch-client.tsx
+  115:37  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/root/next_last/.worktrees/seo-production-2026-12/frontend/Lastnext/app/lib/MachineService.ts
+  36:22  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/root/next_last/.worktrees/seo-production-2026-12/frontend/Lastnext/app/lib/TopicService.ts
+  21:21  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/root/next_last/.worktrees/seo-production-2026-12/frontend/Lastnext/app/lib/api-client.ts
+   12:18  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   51:48  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  155:11  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  308:49  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  477:40  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  586:53  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/root/next_last/.worktrees/seo-production-2026-12/frontend/Lastnext/app/lib/auth-client.ts
+  13:17  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/root/next_last/.worktrees/seo-production-2026-12/frontend/Lastnext/app/lib/auth0/session-compat.ts
+  10:15  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/root/next_last/.worktrees/seo-production-2026-12/frontend/Lastnext/app/lib/hooks/useJobsDashboard.ts
+  529:21  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  530:21  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  534:43  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  537:47  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  540:45  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  543:45  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  546:53  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  550:25  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  550:65  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/root/next_last/.worktrees/seo-production-2026-12/frontend/Lastnext/app/lib/hooks/usePreventiveMaintenanceActions.ts
+  163:20  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  304:74  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  327:21  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  342:68  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  342:82  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  359:21  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  374:70  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  374:84  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/root/next_last/.worktrees/seo-production-2026-12/frontend/Lastnext/app/lib/hooks/useSessionGuard.ts
+  16:9  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/root/next_last/.worktrees/seo-production-2026-12/frontend/Lastnext/app/lib/preventiveMaintenanceModels.ts
+   58:18  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  226:55  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  268:46  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/root/next_last/.worktrees/seo-production-2026-12/frontend/Lastnext/app/lib/stores/mainStore.ts
+   46:21  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   87:32  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  253:32  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/root/next_last/.worktrees/seo-production-2026-12/frontend/Lastnext/app/lib/types.tsx
+  219:34  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/root/next_last/.worktrees/seo-production-2026-12/frontend/Lastnext/app/lib/utils/csv-export.ts
+   75:34  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   80:40  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   99:31  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  106:30  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  283:12  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/root/next_last/.worktrees/seo-production-2026-12/frontend/Lastnext/app/lib/utils/image-preloader.ts
+  234:35  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/root/next_last/.worktrees/seo-production-2026-12/frontend/Lastnext/app/lib/utils/image-replacement-helper.ts
+  133:27  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/root/next_last/.worktrees/seo-production-2026-12/frontend/Lastnext/app/lib/utils/image-utils.ts
+   92:38  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   92:44  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  104:49  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  161:40  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  161:48  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  174:38  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  174:44  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  219:40  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  219:48  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/root/next_last/.worktrees/seo-production-2026-12/frontend/Lastnext/app/lib/utils/logger.ts
+  16:52  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/root/next_last/.worktrees/seo-production-2026-12/frontend/Lastnext/app/lib/utils/property-filter.ts
+   24:11  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   29:21  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   29:63  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   30:21  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   30:72  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  145:11  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  182:13  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  197:42  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/root/next_last/.worktrees/seo-production-2026-12/frontend/Lastnext/app/report/[propertyId]/[roomId]/GuestReportForm.tsx
+  65:19  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+✖ 182 problems (0 errors, 182 warnings)
+

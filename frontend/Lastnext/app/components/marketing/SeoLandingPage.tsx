@@ -1,4 +1,7 @@
 import Link from "next/link";
+import { PublicAnalytics } from "./PublicAnalytics";
+import { ProductEvidence } from "./ProductEvidence";
+import { publicPageSchema, schemaJson } from "@/app/lib/public-schema";
 import {
   ArrowRight,
   BarChart3,
@@ -23,21 +26,13 @@ export function SeoLandingPage({ page }: { page: MarketingPage }) {
   const isThai = page.locale === "th";
   const pricingLabel = getDictionary(page.locale)["nav.pricing"];
   const path = `${isThai ? "/th/" : "/"}${page.slug}`;
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: page.faq.map((item) => ({
-      "@type": "Question",
-      name: item.question,
-      acceptedAnswer: { "@type": "Answer", text: item.answer },
-    })),
-  };
+  const pageSchema = publicPageSchema(`${path}/`, page.title, page.description, page.locale);
 
   return (
     <div className="min-h-screen bg-[var(--pcms-app-bg)] text-foreground">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        dangerouslySetInnerHTML={{ __html: schemaJson(pageSchema) }}
       />
       <header className="sticky top-0 z-50 border-b border-border bg-card/95">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
@@ -46,7 +41,7 @@ export function SeoLandingPage({ page }: { page: MarketingPage }) {
           </Link>
           <div className="flex items-center gap-2">
             <Button variant="ghost" size="sm" asChild>
-              <Link href="/pricing/">{pricingLabel}</Link>
+              <Link href="/pricing/" data-conversion="pricing_click" data-location="navigation">{pricingLabel}</Link>
             </Button>
             <Button
               variant="ghost"
@@ -59,7 +54,7 @@ export function SeoLandingPage({ page }: { page: MarketingPage }) {
               </Link>
             </Button>
             <Button size="sm" asChild>
-              <Link href="/auth/register">
+              <Link href="/auth/register" data-conversion="trial_signup_click" data-location="body">
                 {isThai ? "เริ่มใช้งาน" : "Get started"}
               </Link>
             </Button>
@@ -68,6 +63,7 @@ export function SeoLandingPage({ page }: { page: MarketingPage }) {
       </header>
 
       <main>
+        <nav aria-label={isThai ? "เส้นทางหน้า" : "Breadcrumb"} className="mx-auto flex max-w-7xl gap-2 px-4 pt-6 text-sm text-muted-foreground"><Link href="/">StayMaint</Link><span aria-hidden="true">/</span><span aria-current="page">{page.title}</span></nav>
         <section className="px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
           <div className="mx-auto max-w-5xl text-center">
             <p className="mb-4 text-sm font-semibold text-primary">
@@ -81,7 +77,7 @@ export function SeoLandingPage({ page }: { page: MarketingPage }) {
             </p>
             <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
               <Button size="lg" asChild>
-                <Link href="/auth/register">
+                <Link href="/auth/register" data-conversion="trial_signup_click" data-location="body">
                   {isThai
                     ? "ทดลองใช้ StayMaint"
                     : "Start with StayMaint"}
@@ -220,7 +216,7 @@ export function SeoLandingPage({ page }: { page: MarketingPage }) {
                 </p>
               </div>
               <Button variant="secondary" size="lg" asChild>
-                <Link href="/auth/register">
+                <Link href="/auth/register" data-conversion="trial_signup_click" data-location="body">
                   {isThai ? "เริ่มใช้งาน" : "Get started"}
                 </Link>
               </Button>
@@ -242,7 +238,7 @@ export function SeoLandingPage({ page }: { page: MarketingPage }) {
                 .map((link) => (
                   <Link
                     key={link.href}
-                    href={link.href}
+                    href={link.href.endsWith("/") ? link.href : `${link.href}/`}
                     className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
                   >
                     {link.label}
@@ -251,7 +247,10 @@ export function SeoLandingPage({ page }: { page: MarketingPage }) {
             </div>
           </div>
         </nav>
+        <section className="mx-auto max-w-5xl space-y-4 px-4 py-10"><h2 className="text-2xl font-semibold">{isThai ? "วางกระบวนการก่อนเริ่มใช้งาน" : "Plan the workflow before rollout"}</h2><p className="leading-8">{isThai ? "อ่านคู่มือเพื่อกำหนดข้อมูล ผู้รับผิดชอบ และการติดตามงานให้ตรงกับโรงแรมของคุณ" : "Use the knowledge hub to agree on records, ownership and reporting definitions before configuring the software."} <Link href={isThai ? "/th/knowledge/" : "/knowledge/"} className="text-primary underline">{isThai ? "คู่มืองานช่างโรงแรม" : "Explore hotel engineering guides"}</Link></p>{page.slug === "hotel-maintenance-checklist" && <p><Link href="/templates/hotel-maintenance-checklist.csv" download className="inline-flex min-h-11 items-center text-primary underline" data-conversion="template_download" data-location="body">Download the editable hotel maintenance checklist CSV</Link></p>}<Link className="inline-flex min-h-11 items-center rounded-md bg-primary px-5 text-primary-foreground" href="/contact/?intent=demo" data-conversion="demo_request_click" data-location="body">{isThai ? "นัดชมระบบฟรี" : "Request a Free Demo"}</Link></section>
+        <ProductEvidence locale={page.locale} report={page.slug === "hotel-engineering-report" || page.slug === "รายงานงานช่างโรงแรม"} />
       </main>
+      <PublicAnalytics locale={page.locale} />
     </div>
   );
 }

@@ -1,0 +1,26 @@
+[
+  {
+    "file": "public-demo-work-orders.jpg",
+    "source": "https://staymaint.com/demo/jobs/",
+    "captured_at": "2026-12-03T06:32:27.679Z",
+    "viewport": {
+      "width": 1280,
+      "height": 900
+    },
+    "data": "Public isolated demo sample data only",
+    "mutations": "All non-read HTTP requests blocked",
+    "customer_case_study": false
+  },
+  {
+    "file": "public-demo-report.jpg",
+    "source": "https://staymaint.com/demo/report/",
+    "captured_at": "2026-12-03T06:32:32.144Z",
+    "viewport": {
+      "width": 1280,
+      "height": 900
+    },
+    "data": "Public isolated demo sample data only",
+    "mutations": "All non-read HTTP requests blocked",
+    "customer_case_study": false
+  }
+]

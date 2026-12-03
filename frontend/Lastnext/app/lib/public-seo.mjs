@@ -1,9 +1,12 @@
+import { KNOWLEDGE_ROUTES } from './knowledge-routes.mjs';
+
 // Public URLs with fixed content languages, independent of application preferences.
 export const ENGLISH_PUBLIC_PATHS = [
   '/', '/contact/', '/pricing/', '/hotel-maintenance-software/',
   '/hotel-engineering-management/', '/preventive-maintenance-hotel/',
   '/hotel-work-order-system/', '/hotel-cmms/', '/hotel-asset-management/',
   '/hotel-maintenance-checklist/', '/hotel-engineering-report/',
+  ...KNOWLEDGE_ROUTES.filter(route => route.locale === 'en').map(route => route.path),
 ];
 
 export const MARKETING_LANGUAGE_PAIRS = [
@@ -33,6 +36,7 @@ function normalizePath(pathname) {
 export function getPublicPageLocale(pathname) {
   const path = normalizePath(pathname);
   if (ENGLISH_PUBLIC_PATHS.includes(path)) return 'en';
+  if (KNOWLEDGE_ROUTES.some(route => route.path === path && route.locale === 'th')) return 'th';
   if (MARKETING_LANGUAGE_PAIRS.some(pair => path === `/th/${pair.th}/`)) return 'th';
   return null;
 }

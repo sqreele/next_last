@@ -3,14 +3,14 @@ import HomepageClient from "@/app/HomepageClient";
 import { seoConfig } from "@/app/lib/seo-config";
 
 const description =
-  "Manage work orders, preventive maintenance, assets, rooms, technicians and engineering reports in one StayMaint platform.";
+  "Hotel maintenance management software for work orders, preventive maintenance, asset records and engineering reports. Explore the StayMaint demo.";
 
 export const metadata: Metadata = {
-  title: { absolute: "StayMaint | Smart Hotel Maintenance and Engineering Management Software" },
+  title: { absolute: "Hotel Maintenance Management Software | StayMaint" },
   description,
   alternates: { canonical: "/" },
   openGraph: {
-    title: "StayMaint | Hotel Maintenance and Engineering Management Software",
+    title: "Hotel Maintenance Management Software | StayMaint",
     description,
     url: seoConfig.siteUrl,
     siteName: seoConfig.siteName,
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: seoConfig.twitter.cardType,
-    title: "StayMaint | Hotel Maintenance and Engineering Management Software",
+    title: "Hotel Maintenance Management Software | StayMaint",
     description,
     creator: seoConfig.twitter.handle,
     images: seoConfig.openGraph.images.map((image) => image.url),
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
 const homepageSchema = {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "Organization", "@id": `${seoConfig.siteUrl}/#organization`, name: seoConfig.siteName, url: seoConfig.siteUrl },
+    { "@type": "Organization", "@id": `${seoConfig.siteUrl}/#organization`, name: seoConfig.siteName, url: seoConfig.siteUrl, logo: `${seoConfig.siteUrl}/branding/logo-mark-flat.svg` },
     { "@type": "WebSite", "@id": `${seoConfig.siteUrl}/#website`, name: seoConfig.siteName, url: seoConfig.siteUrl, publisher: { "@id": `${seoConfig.siteUrl}/#organization` } },
     { "@type": "SoftwareApplication", name: seoConfig.siteName, url: seoConfig.siteUrl, applicationCategory: "BusinessApplication", operatingSystem: "Web", description, publisher: { "@id": `${seoConfig.siteUrl}/#organization` } },
   ],

@@ -1,0 +1,80 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { chromium } = require('playwright');
+const origin = process.argv[2] || 'http://127.0.0.1:3170';
+const baseline = process.argv.find(arg => arg.startsWith('--baseline='))?.slice('--baseline='.length);
+const out = path.resolve(__dirname, '../../../docs/seo/evidence/browser-after.json');
+if (!['127.0.0.1', 'localhost'].includes(new URL(origin).hostname)) throw Error('Interactive checks are restricted to a local preview');
+(async () => {
+  const browser = await chromium.launch({ headless: true, args: ['--no-sandbox', '--disable-dev-shm-usage'] });
+  const report = { checked_at: new Date().toISOString(), metric_scope: 'Unthrottled laboratory observations only, not field Core Web Vitals or an INP assessment.', pages: [], checks: [] };
+  try {
+    for (const [base, route] of [...(baseline ? [[baseline, '/']] : []), [origin, '/'], [origin, '/hotel-maintenance-software/'], [origin, '/th/ระบบแจ้งซ่อมโรงแรม/']]) {
+      const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, deviceScaleFactor: 1 });
+      await context.route('**/*', request => ['GET', 'HEAD', 'OPTIONS'].includes(request.request().method()) ? request.continue() : request.abort());
+      const page = await context.newPage();
+      const errors = []; page.on('pageerror', error => errors.push(error.message));
+      await page.addInitScript(() => {
+        window.__seoVitals = { lcp: null, cls: 0 };
+        new PerformanceObserver(list => { for (const entry of list.getEntries()) window.__seoVitals.lcp = entry.startTime; }).observe({ type: 'largest-contentful-paint', buffered: true });
+        new PerformanceObserver(list => { for (const entry of list.getEntries()) if (!entry.hadRecentInput) window.__seoVitals.cls += entry.value; }).observe({ type: 'layout-shift', buffered: true });
+      });
+      const response = await page.goto(base + route, { waitUntil: 'networkidle', timeout: 60000 });
+      await page.waitForTimeout(1500);
+      const metrics = await page.evaluate(() => {
+        const scripts = performance.getEntriesByType('resource').filter(resource => resource.initiatorType === 'script' || /\.js(?:\?|$)/.test(resource.name));
+        const transferred = scripts.reduce((sum, resource) => sum + resource.transferSize, 0);
+        return { lang: document.documentElement.lang, h1: [...document.querySelectorAll('h1')].map(heading => heading.textContent.trim()), js_decoded_bytes: scripts.reduce((sum, resource) => sum + resource.decodedBodySize, 0), js_transfer_bytes: transferred || null, transfer_note: transferred ? 'Resource Timing value' : 'Unavailable or cache-served; not interpreted as zero transfer', lcp_ms: window.__seoVitals.lcp, cls: window.__seoVitals.cls, horizontal_overflow: document.documentElement.scrollWidth > innerWidth };
+      });
+      assert.equal(response.status(), 200); assert.equal(metrics.horizontal_overflow, false); assert.equal(metrics.h1.length, 1); assert.deepEqual(errors, []);
+      report.pages.push({ origin: base, route, ...metrics, page_errors: errors });
+      if (base === origin && route === '/') await page.screenshot({ path: path.resolve(__dirname, '../../../docs/seo/evidence/preview-home-mobile.png'), fullPage: false });
+      await context.close();
+    }
+    const context = await browser.newContext();
+    await context.addInitScript(() => { window.dataLayer = []; });
+    await context.route('**/*', route => ['GET', 'HEAD', 'OPTIONS'].includes(route.request().method()) ? route.continue() : route.abort());
+    const page = await context.newPage();
+    await page.goto(origin, { waitUntil: 'networkidle' });
+    await page.locator('a[data-conversion="pricing_click"]').first().click();
+    await page.waitForURL('**/pricing/');
+    assert.equal(await page.evaluate(() => window.dataLayer.length), 0);
+    report.checks.push('No conversion events before consent');
+    await page.goto(origin, { waitUntil: 'networkidle' });
+    await page.getByRole('button', { name: 'Allow conversion measurement', exact: true }).click();
+    await page.locator('a[data-conversion="demo_request_click"]').first().click();
+    await page.waitForURL('**/contact/?intent=demo');
+    await page.waitForFunction(() => document.querySelector('#contact-subject')?.value === 'Request a Free Demo');
+    assert.equal(await page.locator('#contact-category').inputValue(), 'product');
+    report.checks.push('Demo CTA reaches prefilled product contact form');
+    await page.route('**/api/contact/', route => route.fulfill({ status: 201, contentType: 'application/json', body: '{"detail":"Local fixture accepted"}' }));
+    await page.locator('#contact-name').fill('Local SEO fixture');
+    await page.locator('#contact-email').fill('seo-preview@example.test');
+    await page.locator('#contact-message').fill('Local fixture only. Please show the public work-order workflow in a product demonstration.');
+    await page.locator('button[type="submit"]').click();
+    await page.waitForFunction(() => window.dataLayer.some(event => event.event === 'contact_submit_success'));
+    const events = await page.evaluate(() => window.dataLayer);
+    assert.ok(events.some(event => event.event === 'demo_request_click'));
+    assert.ok(events.every(event => Object.keys(event).sort().join(',') === 'event,page_path,placement'));
+    assert.ok(events.every(event => !JSON.stringify(event).includes('@')));
+    report.checks.push('Accepted local contact submission emits one PII-free conversion; no email or backend mutation sent');
+    await page.getByRole('button', { name: 'Keep measurement off', exact: true }).click();
+    await page.goto(origin + '/hotel-maintenance-checklist/', { waitUntil: 'networkidle' });
+    assert.equal(await page.evaluate(() => localStorage.getItem('staymaint-public-analytics')), 'denied');
+    const download = page.waitForEvent('download');
+    await page.getByRole('link', { name: 'Download the editable hotel maintenance checklist CSV', exact: true }).click();
+    assert.equal((await download).suggestedFilename(), 'hotel-maintenance-checklist.csv');
+    assert.equal(await page.evaluate(() => window.dataLayer.length), 0);
+    report.checks.push('Checklist download works and opt-out persists across navigation');
+    await context.close();
+    const privacy = await browser.newContext();
+    await privacy.addInitScript(() => { window.dataLayer = []; localStorage.setItem('staymaint-public-analytics', 'granted'); Object.defineProperty(navigator, 'globalPrivacyControl', { value: true }); });
+    const privacyPage = await privacy.newPage(); await privacyPage.goto(origin, { waitUntil: 'networkidle' });
+    await privacyPage.locator('a[data-conversion="pricing_click"]').first().click(); await privacyPage.waitForURL('**/pricing/');
+    assert.equal(await privacyPage.evaluate(() => window.dataLayer.length), 0); report.checks.push('Global Privacy Control overrides prior consent');
+    await privacy.close();
+    fs.writeFileSync(out, JSON.stringify(report, null, 2) + '\n');
+    console.log(JSON.stringify(report, null, 2));
+  } finally { await browser.close(); }
+})().catch(error => { console.error(error.stack); process.exit(1); });

@@ -19,7 +19,11 @@
     "test:i18n": "node --test tests/i18n.test.mjs",
     "test:contact": "node --test tests/contact-page.test.mjs tests/contact-route.test.mjs",
     "test:pm-detail-i18n": "node --test tests/pm-detail-i18n.test.mjs",
-    "test:company-browser": "COMPANY_BILLING_START_PREVIEW=1 node tests/company-billing-browser.cjs"
+    "test:company-browser": "COMPANY_BILLING_START_PREVIEW=1 node tests/company-billing-browser.cjs",
+    "test:seo": "node --test tests/public-seo.test.mjs tests/seo-optimization.test.mjs",
+    "audit:seo": "node scripts/audit-public-seo.mjs",
+    "preview:seo": "node scripts/seo-preview.mjs",
+    "test:seo-browser": "node scripts/check-seo-browser.cjs"
   },
   "dependencies": {
     "@auth0/nextjs-auth0": "^4.13.3",

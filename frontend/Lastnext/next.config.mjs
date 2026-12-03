@@ -89,6 +89,7 @@ const nextConfig = {
   
   async headers() {
     return [
+      { source: '/templates/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex' }] },
       {
         source: '/api/:path*',
         headers: [
@@ -241,49 +242,9 @@ const nextConfig = {
       }
     }
     
-    // ✅ PERFORMANCE: Add optimization settings (client-only)
-    if (!dev && !isServer) {
-      config.optimization = {
-        ...config.optimization,
-        moduleIds: 'deterministic',
-        runtimeChunk: 'single',
-        splitChunks: {
-          chunks: 'all',
-          cacheGroups: {
-            default: false,
-            vendors: false,
-            // Vendor chunk for node_modules
-            vendor: {
-              name: 'vendor',
-              chunks: 'all',
-              test: /node_modules/,
-              priority: 20
-            },
-            // Common chunks used across multiple pages
-            common: {
-              name: 'common',
-              minChunks: 2,
-              chunks: 'all',
-              priority: 10,
-              reuseExistingChunk: true,
-              enforce: true
-            },
-            // Large libraries get their own chunks
-            recharts: {
-              test: /[\\/]node_modules[\\/](recharts|d3-.*)[\\/]/,
-              name: 'recharts',
-              priority: 30,
-            },
-            radix: {
-              test: /[\\/]node_modules[\\/]@radix-ui[\\/]/,
-              name: 'radix-ui',
-              priority: 25,
-            }
-          }
-        }
-      };
-    }
-    
+    // Keep Next.js default route-level splitting. A single forced vendor chunk
+    // pulled dashboard PDF, Excel and chart code into every public page.
+
     // Handle client-side rendering fallbacks
     if (!isServer) {
       config.resolve.fallback = {

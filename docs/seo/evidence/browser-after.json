@@ -1,0 +1,73 @@
+{
+  "checked_at": "2026-12-03T07:41:51.559Z",
+  "metric_scope": "Unthrottled laboratory observations only, not field Core Web Vitals or an INP assessment.",
+  "pages": [
+    {
+      "origin": "https://staymaint.com",
+      "route": "/",
+      "lang": "en",
+      "h1": [
+        "Smart Hotel Maintenance and Engineering Management Software"
+      ],
+      "js_decoded_bytes": 3632515,
+      "js_transfer_bytes": null,
+      "transfer_note": "Unavailable or cache-served; not interpreted as zero transfer",
+      "lcp_ms": 500,
+      "cls": 0,
+      "horizontal_overflow": false,
+      "page_errors": []
+    },
+    {
+      "origin": "http://127.0.0.1:3170",
+      "route": "/",
+      "lang": "en",
+      "h1": [
+        "Hotel Maintenance Management Software for Engineering Teams"
+      ],
+      "js_decoded_bytes": 721519,
+      "js_transfer_bytes": null,
+      "transfer_note": "Unavailable or cache-served; not interpreted as zero transfer",
+      "lcp_ms": 476,
+      "cls": 0,
+      "horizontal_overflow": false,
+      "page_errors": []
+    },
+    {
+      "origin": "http://127.0.0.1:3170",
+      "route": "/hotel-maintenance-software/",
+      "lang": "en",
+      "h1": [
+        "Hotel Maintenance Software for Daily Work Orders and PM"
+      ],
+      "js_decoded_bytes": 668670,
+      "js_transfer_bytes": null,
+      "transfer_note": "Unavailable or cache-served; not interpreted as zero transfer",
+      "lcp_ms": 584,
+      "cls": 0,
+      "horizontal_overflow": false,
+      "page_errors": []
+    },
+    {
+      "origin": "http://127.0.0.1:3170",
+      "route": "/th/ระบบแจ้งซ่อมโรงแรม/",
+      "lang": "th",
+      "h1": [
+        "ระบบแจ้งซ่อมโรงแรมที่ติดตามงานได้จริง"
+      ],
+      "js_decoded_bytes": 668670,
+      "js_transfer_bytes": null,
+      "transfer_note": "Unavailable or cache-served; not interpreted as zero transfer",
+      "lcp_ms": 304,
+      "cls": 0,
+      "horizontal_overflow": false,
+      "page_errors": []
+    }
+  ],
+  "checks": [
+    "No conversion events before consent",
+    "Demo CTA reaches prefilled product contact form",
+    "Accepted local contact submission emits one PII-free conversion; no email or backend mutation sent",
+    "Checklist download works and opt-out persists across navigation",
+    "Global Privacy Control overrides prior consent"
+  ]
+}

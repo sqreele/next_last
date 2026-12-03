@@ -1,0 +1,68 @@
+[
+  {
+    "code": "starter",
+    "name": "Basic",
+    "monthly_price": "15.00",
+    "billing_interval": "monthly",
+    "max_properties": 1,
+    "max_users": 4,
+    "max_monthly_work_orders": 500,
+    "max_pm_schedules": 100,
+    "max_assets": 250,
+    "max_storage_mb": 10240,
+    "features": {
+      "csv_export": false,
+      "pm_schedules": false,
+      "multi_property": false,
+      "technician_kpi": false,
+      "advanced_reports": false,
+      "portfolio_dashboard": false,
+      "preventive_maintenance": false,
+      "advanced_property_permissions": false
+    }
+  },
+  {
+    "code": "pro",
+    "name": "Pro",
+    "monthly_price": "30.00",
+    "billing_interval": "monthly",
+    "max_properties": 1,
+    "max_users": 10,
+    "max_monthly_work_orders": 500,
+    "max_pm_schedules": 100,
+    "max_assets": 250,
+    "max_storage_mb": 10240,
+    "features": {
+      "csv_export": true,
+      "pm_schedules": true,
+      "multi_property": false,
+      "technician_kpi": true,
+      "advanced_reports": true,
+      "portfolio_dashboard": false,
+      "preventive_maintenance": true,
+      "advanced_property_permissions": false
+    }
+  },
+  {
+    "code": "enterprise",
+    "name": "Enterprise",
+    "monthly_price": "60.00",
+    "billing_interval": "monthly",
+    "max_properties": 5,
+    "max_users": 50,
+    "max_monthly_work_orders": 500,
+    "max_pm_schedules": 100,
+    "max_assets": 250,
+    "max_storage_mb": 10240,
+    "features": {
+      "csv_export": true,
+      "pm_schedules": true,
+      "multi_property": true,
+      "technician_kpi": true,
+      "advanced_reports": true,
+      "portfolio_dashboard": false,
+      "preventive_maintenance": true,
+      "advanced_property_permissions": true
+    }
+  }
+]

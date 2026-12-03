@@ -7,6 +7,8 @@ import {
   getPublicPageLocale, isMissingPublicPage, publicNotFoundHtml,
 } from '../app/lib/public-seo.mjs';
 
+import { KNOWLEDGE_ROUTES } from '../app/lib/knowledge-routes.mjs';
+
 const source = await readFile(new URL('../app/lib/marketing-pages.ts', import.meta.url), 'utf8');
 const compiled = ts.transpileModule(source, {
   compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
@@ -18,7 +20,7 @@ const { englishMarketingPages, thaiMarketingPages } = await import(
 test('public route policy covers every published marketing page', () => {
   assert.deepEqual(
     new Set(ENGLISH_PUBLIC_PATHS),
-    new Set(['/', '/contact/', '/pricing/', ...Object.keys(englishMarketingPages).map(s => `/${s}/`)]),
+    new Set(['/', '/contact/', '/pricing/', ...Object.keys(englishMarketingPages).map(s => `/${s}/`), ...KNOWLEDGE_ROUTES.filter(route => route.locale === 'en').map(route => route.path)]),
   );
   assert.deepEqual(new Set(MARKETING_LANGUAGE_PAIRS.map(p => p.th)), new Set(Object.keys(thaiMarketingPages)));
   for (const slug of Object.keys(englishMarketingPages)) {

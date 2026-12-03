@@ -1,0 +1,29 @@
+
+> pcms-frontend@0.2.0 test:seo
+> node --test tests/public-seo.test.mjs tests/seo-optimization.test.mjs
+
+✔ public route policy covers every published marketing page (2.177352ms)
+✔ public language overrides preferences while application language remains configurable (0.220055ms)
+✔ equivalent languages have reciprocal, self-inclusive alternatives (0.679932ms)
+✔ missing marketing URLs are rejected without intercepting application routes (0.315458ms)
+✔ marketing titles leave branding to the shared title template (0.401664ms)
+✔ early missing-page response is localized, nonindexable and navigable (0.260172ms)
+✔ homepage uses the requested distinct primary title and H1 (7.725176ms)
+✔ every new knowledge URL is public in the correct language and unknown slugs stay 404 (0.651036ms)
+✔ knowledge language pairs are reciprocal, self-inclusive and canonical (1.03106ms)
+✔ guides have distinct primary intent, substantial sections, templates and contextual product links (2.979218ms)
+✔ schema matches canonical pages, visible breadcrumb order and uses no fabricated ratings (0.955633ms)
+✔ structured data escapes closing script tags without changing content (0.23314ms)
+✔ measurement is opt-in and browser privacy preferences override consent (0.254611ms)
+✔ conversion payload excludes identifiers, queries and private routes (0.194555ms)
+✔ downloads are editable BOM UTF-8 templates with example placeholders (12.702691ms)
+✔ product screenshots are authentic public demo captures with no customer attribution (5.053451ms)
+✔ public pages do not force dashboard exports into a global vendor bundle (1.339786ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1034.245549

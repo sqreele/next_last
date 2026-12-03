@@ -81,6 +81,85 @@ class PlanCapabilityTests(TestCase):
         self.assertEqual(response.data['code'], 'feature_not_available')
         self.assertEqual(response.data['feature'], 'preventive_maintenance')
 
+    def test_property_members_can_load_menu_features_without_billing_access(self):
+        tenant = self.make_tenant('pro')
+        prop = Property.objects.create(name='Member hotel', tenant=tenant)
+        for role in ('technician', 'supervisor', 'viewer', 'owner'):
+            user = get_user_model().objects.create_user(f'feature-{role}')
+            membership = TenantMembership.objects.create(tenant=tenant, user=user, role=role)
+            membership.properties.add(prop)
+            self.client.force_authenticate(user)
+            response = self.client.get(
+                '/api/v1/tenant-subscriptions/capabilities/', {'property_id': prop.property_id},
+            )
+            self.assertEqual(response.status_code, 200, role)
+            self.assertEqual(set(response.data), {'property_id', 'features'})
+            self.assertEqual(response.data['features'], get_plan_capabilities(tenant.subscription))
+            self.assertTrue(response.data['features']['advanced_reports'])
+            self.assertTrue(response.data['features']['pm_schedules'])
+            self.assertIn('no-store', response['Cache-Control'])
+            # Operational feature access must not grant billing access.
+            for billing_url in ('entitlement/', ''):
+                billing = self.client.get(
+                    '/api/v1/tenant-subscriptions/' + billing_url,
+                    {'property_id': prop.property_id},
+                )
+                self.assertEqual(billing.status_code, 403, role)
+
+    def test_capabilities_reject_unassigned_cross_tenant_and_inactive_memberships(self):
+        tenant = self.make_tenant('pro')
+        assigned = Property.objects.create(name='Assigned hotel', tenant=tenant)
+        unassigned = Property.objects.create(name='Unassigned hotel', tenant=tenant)
+        foreign_tenant = Tenant.objects.create(name='Foreign feature tenant')
+        foreign = Property.objects.create(name='Foreign hotel', tenant=foreign_tenant)
+        user = get_user_model().objects.create_user('restricted-feature-user')
+        membership = TenantMembership.objects.create(tenant=tenant, user=user, role='technician')
+        membership.properties.add(assigned)
+        self.client.force_authenticate(user)
+        for prop in (unassigned, foreign):
+            response = self.client.get(
+                '/api/v1/tenant-subscriptions/capabilities/', {'property_id': prop.property_id},
+            )
+            self.assertEqual(response.status_code, 404)
+        membership.is_active = False
+        membership.save(update_fields=['is_active'])
+        response = self.client.get(
+            '/api/v1/tenant-subscriptions/capabilities/', {'property_id': assigned.property_id},
+        )
+        self.assertEqual(response.status_code, 404)
+
+    def test_capabilities_preserve_starter_plan_restrictions(self):
+        tenant = self.make_tenant('starter')
+        prop = Property.objects.create(name='Starter hotel', tenant=tenant)
+        response = self.client.get(
+            '/api/v1/tenant-subscriptions/capabilities/', {'property_id': prop.property_id},
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertFalse(response.data['features']['advanced_reports'])
+        self.assertFalse(response.data['features']['preventive_maintenance'])
+
+    def test_capabilities_platform_bypass_matches_operational_api_access(self):
+        tenant = self.make_tenant('starter')
+        prop = Property.objects.create(name='Platform hotel', tenant=tenant)
+        self.user.is_superuser = True
+        self.user.save(update_fields=['is_superuser'])
+        response = self.client.get(
+            '/api/v1/tenant-subscriptions/capabilities/', {'property_id': prop.property_id},
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertTrue(response.data['features']['advanced_reports'])
+        self.assertTrue(response.data['features']['preventive_maintenance'])
+        self.assertFalse(response.data['features']['portfolio_dashboard'])
+
+    def test_capabilities_require_authentication_and_an_external_property(self):
+        tenant = self.make_tenant('pro')
+        prop = Property.objects.create(name='Validation hotel', tenant=tenant)
+        url = '/api/v1/tenant-subscriptions/capabilities/'
+        self.assertEqual(self.client.get(url).status_code, 400)
+        self.assertEqual(self.client.get(url, {'property_id': prop.pk}).status_code, 404)
+        self.client.force_authenticate(None)
+        self.assertIn(self.client.get(url, {'property_id': prop.property_id}).status_code, (401, 403))
+
     def test_pro_and_enterprise_pm_and_schedule_apis_are_allowed(self):
         for code in ('pro', 'enterprise'):
             tenant = self.make_tenant(code)

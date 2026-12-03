@@ -15,9 +15,20 @@ function routeFeature(pathname: string): PlanFeature | null {
 export function PlanFeatureGate({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const feature = routeFeature(pathname);
-  const { canUseFeature, isLoading } = usePlanCapabilities();
+  const { canUseFeature, features, isLoading, error, retry } = usePlanCapabilities();
 
   if (!feature || isLoading) return <>{children}</>;
+  if (error && !features) {
+    return (
+      <section className="mx-auto mt-12 max-w-xl rounded-xl border bg-card p-8 text-center shadow-soft" role="alert">
+        <h1 className="text-2xl font-semibold">Unable to load feature access</h1>
+        <p className="mt-3 text-muted-foreground">Please retry to load the features available for this property.</p>
+        <button type="button" onClick={() => void retry()} className="mt-6 inline-flex min-h-11 items-center rounded-md bg-primary px-5 font-semibold text-primary-foreground">
+          Retry
+        </button>
+      </section>
+    );
+  }
   if (canUseFeature(feature)) return <>{children}</>;
 
   return (

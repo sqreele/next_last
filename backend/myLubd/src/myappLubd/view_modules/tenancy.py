@@ -10,11 +10,11 @@ from django.db import transaction
 from ..models import Property, Tenant, TenantMembership, SubscriptionPlan, TenantSubscription, UsageMetric
 from ..serializers import TenantSerializer, TenantMembershipSerializer, SubscriptionPlanSerializer, TenantSubscriptionSerializer, UsageMetricSerializer
 from django.shortcuts import get_object_or_404
-from ..tenancy import user_can_access_billing, enforce_tenant_user_limit, get_billing_tenants, lock_tenants_for_membership_change, get_user_tenants, tenant_usage_counts, tenant_limit_snapshot, user_can_manage_tenant
+from ..tenancy import user_can_access_billing, enforce_tenant_user_limit, get_accessible_properties, get_billing_tenants, lock_tenants_for_membership_change, get_user_tenants, tenant_usage_counts, tenant_limit_snapshot, user_can_manage_tenant
 from ..billing.permissions import HasBillingAccess
 from ..timezones import timezone_options
 from ..entitlements import get_tenant_entitlement
-from ..plan_capabilities import get_plan_capabilities, require_plan_feature
+from ..plan_capabilities import PLAN_FEATURES, get_plan_capabilities, require_plan_feature
 from ..subscription_permissions import get_subscription_enforcement_mode
 
 
@@ -239,6 +239,31 @@ class TenantSubscriptionViewSet(viewsets.ReadOnlyModelViewSet):
         if self.request.user.is_superuser:
             return qs
         return qs.filter(tenant__in=get_billing_tenants(self.request.user))
+
+    @action(
+        detail=False, methods=['get'], url_path='capabilities',
+        permission_classes=[IsAuthenticated],
+    )
+    def capabilities(self, request):
+        """Expose only feature flags for a Property the caller can access."""
+        property_ref = str(request.query_params.get('property_id') or '').strip()
+        if not property_ref:
+            raise ValidationError({'property_id': 'Select a property to load feature access.'})
+        property_obj = get_object_or_404(
+            get_accessible_properties(request.user).select_related('tenant'),
+            property_id=property_ref,
+        )
+        subscription = TenantSubscription.objects.select_related('plan', 'tenant').filter(
+            tenant_id=property_obj.tenant_id,
+        ).first()
+        features = get_plan_capabilities(subscription)
+        if request.user.is_superuser:
+            # Match the platform bypass in require_request_feature, while
+            # keeping the unimplemented portfolio screen unavailable.
+            features = {feature: feature != 'portfolio_dashboard' for feature in PLAN_FEATURES}
+        response = Response({'property_id': property_obj.property_id, 'features': features})
+        response['Cache-Control'] = 'private, no-store'
+        return response
 
     @action(detail=False, methods=['get'], url_path='entitlement')
     def entitlement(self, request):

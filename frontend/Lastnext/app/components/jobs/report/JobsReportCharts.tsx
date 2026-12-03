@@ -19,7 +19,7 @@ import {
   YAxis,
 } from "recharts";
 
-import { formatChartCount, formatChartCountWithZero, LABEL_TEXT_STYLE } from "./jobs-report-config";
+import { formatChartCountWithZero, LABEL_TEXT_STYLE } from "./jobs-report-config";
 import type { JobsReportModel } from "./useJobsReportModel";
 
 type Props = Pick<
@@ -27,7 +27,6 @@ type Props = Pick<
   "filteredReportJobs"
   | "statistics"
   | "jobsByMonthChart"
-  | "jobsAndNightSaleByMonthChart"
   | "monthlyAndYearlyComparisons"
   | "utilityLoading"
   | "utilityError"
@@ -39,7 +38,6 @@ export function JobsReportCharts({
   filteredReportJobs,
   statistics,
   jobsByMonthChart,
-  jobsAndNightSaleByMonthChart,
   monthlyAndYearlyComparisons,
   utilityLoading,
   utilityError,
@@ -110,10 +108,10 @@ export function JobsReportCharts({
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
             <Calendar className="h-5 w-5" />
-            Jobs by month (created)
+            Jobs per month
           </CardTitle>
           <p className="text-sm font-normal text-muted-foreground">
-            Chronological trend from filtered jobs (tooltip includes YoY %).
+            Number of jobs created each month for the current filter selection.
           </p>
         </CardHeader>
         <CardContent className="pt-0">
@@ -122,87 +120,48 @@ export function JobsReportCharts({
               No jobs match the filters.
             </div>
           ) : (
-            <div className="h-72 w-full min-h-[18rem]">
-              <ResponsiveContainer width="100%" height="100%">
-                <LineChart
-                  data={jobsAndNightSaleByMonthChart}
-                  margin={{ top: 28, right: 12, left: 8, bottom: 8 }}
-                >
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-                  <XAxis
-                    dataKey="label"
-                    tick={{ fontSize: 11 }}
-                    stroke="#6b7280"
-                  />
-                  <YAxis
-                    yAxisId="jobs"
-                    tick={{ fontSize: 11 }}
-                    stroke="#6b7280"
-                    allowDecimals={false}
-                  />
-                  <YAxis
-                    yAxisId="nightSale"
-                    orientation="right"
-                    tick={{ fontSize: 11 }}
-                    stroke="#16a34a"
-                    allowDecimals={false}
-                  />
-                  <Tooltip
-                    formatter={(value, name, item) => {
-                      const rawYoy =
-                        name === "Jobs"
-                          ? item?.payload?.jobsYoyPct
-                          : item?.payload?.nightSaleYoyPct;
-                      const yoy =
-                        typeof rawYoy === "number"
-                          ? rawYoy
-                          : typeof rawYoy === "string"
-                            ? Number(rawYoy)
-                            : null;
-                      const valueText =
-                        typeof value === "number"
-                          ? value.toLocaleString()
-                          : String(value);
-                      const yoyText =
-                        yoy == null ||
-                        Number.isNaN(yoy) ||
-                        !Number.isFinite(yoy)
-                          ? "N/A"
-                          : `${yoy >= 0 ? "+" : ""}${yoy.toFixed(1)}%`;
-                      return [`${valueText} (YoY ${yoyText})`, String(name)];
-                    }}
-                  />
-                  <Legend />
-                  <Line
-                    type="monotone"
-                    yAxisId="jobs"
-                    dataKey="jobs"
-                    name="Jobs"
-                    stroke="#2563eb"
-                    strokeWidth={2.5}
-                    dot={{ r: 4 }}
-                    activeDot={{ r: 6 }}
+            <div className="w-full overflow-x-auto">
+              <div
+                className="h-72 min-h-[18rem]"
+                style={{ minWidth: Math.max(320, jobsByMonthChart.length * 76) }}
+              >
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart
+                    data={jobsByMonthChart}
+                    accessibilityLayer
+                    margin={{ top: 28, right: 12, left: 8, bottom: 8 }}
                   >
-                    <LabelList
-                      dataKey="jobs"
-                      position="top"
-                      formatter={formatChartCount}
-                      fill="#374151"
-                      style={LABEL_TEXT_STYLE}
+                    <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+                    <XAxis
+                      dataKey="label"
+                      tick={{ fontSize: 11 }}
+                      stroke="#6b7280"
+                      interval={0}
                     />
-                  </Line>
-                  <Line
-                    type="monotone"
-                    yAxisId="nightSale"
-                    dataKey="nightSale"
-                    name="Night sale"
-                    stroke="#16a34a"
-                    strokeWidth={2.5}
-                    dot={{ r: 4 }}
-                    activeDot={{ r: 6 }}
-                  />
-                </LineChart>
-              </ResponsiveContainer>
+                    <YAxis
+                      tick={{ fontSize: 11 }}
+                      stroke="#6b7280"
+                      allowDecimals={false}
+                    />
+                    <Tooltip cursor={{ fill: '#eff6ff' }} />
+                    <Bar
+                      dataKey="count"
+                      name="Jobs"
+                      fill="#2563eb"
+                      radius={[6, 6, 0, 0]}
+                      maxBarSize={56}
+                    >
+                      <LabelList
+                        dataKey="count"
+                        position="top"
+                        formatter={formatChartCountWithZero}
+                        fill="#374151"
+                        style={LABEL_TEXT_STYLE}
+                      />
+                    </Bar>
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
             </div>
           )}
         </CardContent>

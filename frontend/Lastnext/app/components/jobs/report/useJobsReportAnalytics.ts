@@ -127,68 +127,6 @@ export function useJobsReportAnalytics({ filteredReportJobs, utilityRows }: { fi
     );
   }, [filteredReportJobs, appTimeZone]);
 
-  const jobsAndNightSaleByMonthChart = useMemo(() => {
-    const monthMap = new Map<
-      string,
-      { sortKey: string; label: string; jobs: number; nightSale: number }
-    >();
-
-    jobsByMonthChart.forEach((monthRow) => {
-      monthMap.set(monthRow.sortKey, {
-        sortKey: monthRow.sortKey,
-        label: monthRow.label,
-        jobs: monthRow.count,
-        nightSale: 0,
-      });
-    });
-
-    utilityRows.forEach((row) => {
-      const monthDate = new Date(`${row.month} 1, ${row.year}`);
-      if (Number.isNaN(monthDate.getTime())) return;
-
-      const sortKey = format(monthDate, "yyyy-MM");
-      const existing = monthMap.get(sortKey);
-      if (existing) {
-        existing.nightSale += Number(row.nightsale) || 0;
-        return;
-      }
-
-      monthMap.set(sortKey, {
-        sortKey,
-        label: format(monthDate, "MMM yyyy"),
-        jobs: 0,
-        nightSale: Number(row.nightsale) || 0,
-      });
-    });
-
-    const sorted = Array.from(monthMap.values()).sort((a, b) =>
-      a.sortKey.localeCompare(b.sortKey),
-    );
-    const bySortKey = new Map(sorted.map((row) => [row.sortKey, row]));
-
-    return sorted.map((row) => {
-      const [yearStr, monthStr] = row.sortKey.split("-");
-      const year = Number(yearStr);
-      const month = Number(monthStr);
-      const prevYearKey = `${year - 1}-${String(month).padStart(2, "0")}`;
-      const prevYearRow = bySortKey.get(prevYearKey);
-      const jobsYoyPct =
-        prevYearRow && prevYearRow.jobs !== 0
-          ? ((row.jobs - prevYearRow.jobs) / prevYearRow.jobs) * 100
-          : null;
-      const nightSaleYoyPct =
-        prevYearRow && prevYearRow.nightSale !== 0
-          ? ((row.nightSale - prevYearRow.nightSale) / prevYearRow.nightSale) *
-            100
-          : null;
-      return {
-        ...row,
-        jobsYoyPct,
-        nightSaleYoyPct,
-      };
-    });
-  }, [jobsByMonthChart, utilityRows]);
-
   const monthlyAndYearlyComparisons = useMemo(() => {
     const now = new Date(today);
     const currentMonth = now.getMonth();
@@ -434,7 +372,6 @@ export function useJobsReportAnalytics({ filteredReportJobs, utilityRows }: { fi
     roomsChartData,
     roomsChartHeight,
     jobsByMonthChart,
-    jobsAndNightSaleByMonthChart,
     monthlyAndYearlyComparisons,
     statistics,
     pmVsNonPmChartRows,

@@ -169,17 +169,16 @@ export async function generateMetadata(
 }
 
 export default async function JobPage({ params, searchParams }: Props) {
+  const { jobId } = await params;
+  const requestedPropertyId = getRequestedPropertyId(await searchParams);
+  const job = await fetchJob(jobId, undefined, requestedPropertyId);
+
+  if (!job) {
+    notFound();
+  }
+
   try {
-    const { jobId } = await params;
-    const requestedPropertyId = getRequestedPropertyId(await searchParams);
-
-    // Fetch job and properties
-    const job = await fetchJob(jobId, undefined, requestedPropertyId);
     const properties = await fetchProperties();
-
-    if (!job) {
-      notFound();
-    }
 
     const appTimeZone = resolveTimeZone(properties.find(
       (property) => String(property.property_id || property.id) === String(job.property_id || requestedPropertyId),

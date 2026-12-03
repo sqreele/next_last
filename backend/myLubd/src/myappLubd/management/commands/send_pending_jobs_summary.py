@@ -366,7 +366,7 @@ class Command(BaseCommand):
                 "stats": stats,
                 "job_details": job_details,
                 "brand_name": "StayMaint",
-                "base_url": getattr(settings, "FRONTEND_BASE_URL", "https://hotelcarepro.com"),
+                "base_url": getattr(settings, "FRONTEND_BASE_URL", "https://hotelcarepro.com").rstrip('/'),
             }
             
             html_body = render_to_string("emails/pending_jobs_summary.html", context)

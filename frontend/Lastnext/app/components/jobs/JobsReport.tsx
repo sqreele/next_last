@@ -74,7 +74,6 @@ export default function JobsReport(props: JobsReportProps) {
     totalPages,
     statistics,
     jobsByMonthChart,
-    jobsAndNightSaleByMonthChart,
     monthlyAndYearlyComparisons,
     utilityLoading,
     utilityError,
@@ -247,7 +246,6 @@ export default function JobsReport(props: JobsReportProps) {
         filteredReportJobs={filteredReportJobs}
         statistics={statistics}
         jobsByMonthChart={jobsByMonthChart}
-        jobsAndNightSaleByMonthChart={jobsAndNightSaleByMonthChart}
         monthlyAndYearlyComparisons={monthlyAndYearlyComparisons}
         utilityLoading={utilityLoading}
         utilityError={utilityError}

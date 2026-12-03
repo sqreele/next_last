@@ -90,6 +90,32 @@ class JobsReportCsvTests(APITestCase):
         body = b''.join(response.streaming_content).decode('utf-8-sig')
         return list(csv.DictReader(StringIO(body)))
 
+    def test_export_accepts_csv_with_json_fallback(self):
+        job = self.create_job(description='ทดสอบ CSV download')
+        self.login()
+        response = self.client.get(
+            self.base_url,
+            {'property_id': self.property.property_id},
+            HTTP_ACCEPT='text/csv, application/json',
+        )
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertTrue(response['Content-Type'].startswith('text/csv'))
+        self.assertIn('attachment;', response['Content-Disposition'])
+        rows = self.csv_rows(response)
+        self.assertEqual(rows[0]['Job ID'], job.job_id)
+        self.assertEqual(rows[0]['Description'], 'ทดสอบ CSV download')
+
+    def test_export_accept_header_preserves_json_validation_errors(self):
+        self.login()
+        response = self.client.get(
+            self.base_url,
+            {'property_id': self.property.property_id, 'status': 'invalid'},
+            HTTP_ACCEPT='text/csv, application/json',
+        )
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertTrue(response['Content-Type'].startswith('application/json'))
+        self.assertIn('status', response.json())
+
     def test_active_external_property_is_required_and_authorized(self):
         self.create_job()
         self.login()

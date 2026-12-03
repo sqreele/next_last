@@ -23,7 +23,9 @@ export async function GET(request: NextRequest) {
       {
         headers: {
           Authorization: `Bearer ${session.user.accessToken}`,
-          Accept: "text/csv",
+          // DRF negotiates a renderer before this action streams its CSV response.
+          // Also accept JSON for negotiation and structured API errors.
+          Accept: "text/csv, application/json",
         },
         cache: "no-store",
       },

@@ -208,6 +208,21 @@ class TestPendingSummaryRegression(SummaryCommandFixture):
             'pending-assignee', properties=(self.property,)
         )
 
+    @override_settings(FRONTEND_BASE_URL='https://example.test/')
+    @patch('myappLubd.management.commands.send_pending_jobs_summary.send_email', return_value=True)
+    def test_email_links_use_public_job_and_property_ids(self, transport):
+        job = self.make_job(self.user, job_id='EMAIL-JOB-123')
+        call_command(
+            'send_pending_jobs_summary', '--property-id', str(self.property.pk),
+            '--to', 'operator@example.test', stdout=StringIO(),
+        )
+        html = transport.call_args.kwargs['html_body']
+        self.assertIn(
+            f'href="https://example.test/dashboard/jobs/{job.job_id}'
+            f'?property_id={self.property.property_id}"', html,
+        )
+        self.assertNotIn(f'/dashboard/jobs/{job.pk}"', html)
+
     def test_pending_scope_window_statuses_and_canonical_property(self):
         expected = {
             self.make_job(self.user, status=status).pk

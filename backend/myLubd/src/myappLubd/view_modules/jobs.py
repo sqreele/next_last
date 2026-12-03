@@ -568,7 +568,21 @@ class JobViewSet(viewsets.ModelViewSet):
     def get_object(self):
         queryset = self.get_queryset()
         filter_kwargs = {self.lookup_field: self.kwargs[self.lookup_field]}
-        obj = get_object_or_404(queryset, **filter_kwargs)
+        try:
+            obj = get_object_or_404(queryset, **filter_kwargs)
+        except Http404:
+            # Older Action Required emails linked to the internal numeric ID.
+            # Resolve those links only for detail reads, within the same scope.
+            reference = str(self.kwargs[self.lookup_field])
+            if not (
+                self.action == 'retrieve'
+                and self.request.method in ('GET', 'HEAD')
+                and reference.isascii()
+                and reference.isdecimal()
+                and len(reference) <= 18
+            ):
+                raise
+            obj = get_object_or_404(queryset, pk=int(reference))
         self.check_object_permissions(self.request, obj)
         # Reads retain the broader accessible-Property scope. Every detail
         # mutation, including custom actions, must additionally pass through

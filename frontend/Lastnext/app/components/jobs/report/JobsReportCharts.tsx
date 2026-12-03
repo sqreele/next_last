@@ -3,7 +3,7 @@
 import React from "react";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/app/components/ui/card";
-import { Calendar, TrendingUp, Settings, Wrench } from "lucide-react";
+import { TrendingUp, Settings, Wrench } from "lucide-react";
 import {
   Bar,
   BarChart,
@@ -20,13 +20,14 @@ import {
 } from "recharts";
 
 import { formatChartCountWithZero, LABEL_TEXT_STYLE } from "./jobs-report-config";
+import { JobsReportMonthlyChart } from "./JobsReportMonthlyChart";
 import type { JobsReportModel } from "./useJobsReportModel";
 
 type Props = Pick<
   JobsReportModel,
   "filteredReportJobs"
   | "statistics"
-  | "jobsByMonthChart"
+  | "jobsByYearAndMonth"
   | "monthlyAndYearlyComparisons"
   | "utilityLoading"
   | "utilityError"
@@ -37,7 +38,7 @@ type Props = Pick<
 export function JobsReportCharts({
   filteredReportJobs,
   statistics,
-  jobsByMonthChart,
+  jobsByYearAndMonth,
   monthlyAndYearlyComparisons,
   utilityLoading,
   utilityError,
@@ -104,68 +105,7 @@ export function JobsReportCharts({
         </CardContent>
       </Card>
 
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-base">
-            <Calendar className="h-5 w-5" />
-            Jobs per month
-          </CardTitle>
-          <p className="text-sm font-normal text-muted-foreground">
-            Number of jobs created each month for the current filter selection.
-          </p>
-        </CardHeader>
-        <CardContent className="pt-0">
-          {jobsByMonthChart.length === 0 ? (
-            <div className="flex h-72 min-h-[18rem] items-center justify-center text-sm text-muted-foreground">
-              No jobs match the filters.
-            </div>
-          ) : (
-            <div className="w-full overflow-x-auto">
-              <div
-                className="h-72 min-h-[18rem]"
-                style={{ minWidth: Math.max(320, jobsByMonthChart.length * 76) }}
-              >
-                <ResponsiveContainer width="100%" height="100%">
-                  <BarChart
-                    data={jobsByMonthChart}
-                    accessibilityLayer
-                    margin={{ top: 28, right: 12, left: 8, bottom: 8 }}
-                  >
-                    <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-                    <XAxis
-                      dataKey="label"
-                      tick={{ fontSize: 11 }}
-                      stroke="#6b7280"
-                      interval={0}
-                    />
-                    <YAxis
-                      tick={{ fontSize: 11 }}
-                      stroke="#6b7280"
-                      allowDecimals={false}
-                    />
-                    <Tooltip cursor={{ fill: '#eff6ff' }} />
-                    <Bar
-                      dataKey="count"
-                      name="Jobs"
-                      fill="#2563eb"
-                      radius={[6, 6, 0, 0]}
-                      maxBarSize={56}
-                    >
-                      <LabelList
-                        dataKey="count"
-                        position="top"
-                        formatter={formatChartCountWithZero}
-                        fill="#374151"
-                        style={LABEL_TEXT_STYLE}
-                      />
-                    </Bar>
-                  </BarChart>
-                </ResponsiveContainer>
-              </div>
-            </div>
-          )}
-        </CardContent>
-      </Card>
+      <JobsReportMonthlyChart comparison={jobsByYearAndMonth} />
     </div>
 
     <Card>

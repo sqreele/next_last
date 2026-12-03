@@ -269,9 +269,10 @@ export function useJobsReportModel({
     if (!ok) setUserFilter("all");
   }, [userFilter, userFilterOptions, jobsWithNoUserCount]);
 
-  const { roomsJobsSummary, roomsChartData, roomsChartHeight, jobsByMonthChart, monthlyAndYearlyComparisons, statistics, pmVsNonPmChartRows, priorityChartRows } = useJobsReportAnalytics({
+  const { roomsJobsSummary, roomsChartData, roomsChartHeight, jobsByYearAndMonth, monthlyAndYearlyComparisons, statistics, pmVsNonPmChartRows, priorityChartRows } = useJobsReportAnalytics({
     filteredReportJobs,
     utilityRows,
+    reportTimezone,
   });
 
   useEffect(() => {
@@ -463,7 +464,7 @@ export function useJobsReportModel({
     paginatedReportJobs,
     totalPages,
     statistics,
-    jobsByMonthChart,
+    jobsByYearAndMonth,
     monthlyAndYearlyComparisons,
     utilityLoading,
     utilityError,

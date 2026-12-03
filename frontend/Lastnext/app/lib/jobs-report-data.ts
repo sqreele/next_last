@@ -137,6 +137,41 @@ export function getReportDateParts(value: string, reportTimezone: string) {
   return { year, month, ymd: `${year}-${month}-${day}` };
 }
 
+export interface JobsByYearAndMonth {
+  years: number[];
+  rows: Array<{ month: number; label: string; counts: Record<number, number> }>;
+  totals: Record<number, number>;
+}
+
+/** Compare the same calendar month across years using the Property timezone. */
+export function buildJobsByYearAndMonth(
+  jobs: Pick<Job, 'created_at'>[],
+  reportTimezone: string,
+): JobsByYearAndMonth {
+  const buckets = new Map<number, number[]>();
+  for (const job of jobs) {
+    if (!job.created_at) continue;
+    const date = getReportDateParts(job.created_at, reportTimezone);
+    if (!date) continue;
+    const year = Number(date.year);
+    const month = Number(date.month);
+    const counts = buckets.get(year) ?? Array<number>(12).fill(0);
+    counts[month - 1] += 1;
+    buckets.set(year, counts);
+  }
+  const years = [...buckets.keys()].sort((a, b) => a - b);
+  const monthFormatter = new Intl.DateTimeFormat('en-US', { month: 'short', timeZone: 'UTC' });
+  const rows = years.length ? Array.from({ length: 12 }, (_, index) => ({
+    month: index + 1,
+    label: monthFormatter.format(new Date(Date.UTC(2000, index, 1))),
+    counts: Object.fromEntries(years.map(year => [year, buckets.get(year)![index]])),
+  })) : [];
+  const totals = Object.fromEntries(years.map(year => [
+    year, buckets.get(year)!.reduce((sum, count) => sum + count, 0),
+  ]));
+  return { years, rows, totals };
+}
+
 export function filterJobsForReport(
   jobs: Job[],
   statusFilter: JobStatus | "all",

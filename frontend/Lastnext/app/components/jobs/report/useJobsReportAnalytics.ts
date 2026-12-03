@@ -1,6 +1,5 @@
 "use client";
 import { appCalendarDate } from '@/app/lib/date-time.mjs';
-import { useAppTimeZone } from '@/app/lib/hooks/useAppTimeZone';
 import { useCurrentTime } from '@/app/lib/hooks/useCurrentTime';
 
 import { useMemo } from "react";
@@ -15,6 +14,7 @@ import {
   buildComparisonSnapshot,
   buildComparisonMetrics,
   buildUtilitySnapshot,
+  buildJobsByYearAndMonth,
 } from "@/app/lib/jobs-report-data";
 import type { UtilityConsumptionRow } from "@/app/dashboard/utility-consumption/types";
 
@@ -27,8 +27,8 @@ import {
   truncateRoomLabel,
 } from "./jobs-report-config";
 
-export function useJobsReportAnalytics({ filteredReportJobs, utilityRows }: { filteredReportJobs: Job[]; utilityRows: UtilityConsumptionRow[] }) {
-  const appTimeZone = useAppTimeZone();
+export function useJobsReportAnalytics({ filteredReportJobs, utilityRows, reportTimezone }: { filteredReportJobs: Job[]; utilityRows: UtilityConsumptionRow[]; reportTimezone: string }) {
+  const appTimeZone = reportTimezone;
   const currentTime = useCurrentTime();
   const today = appCalendarDate(currentTime, appTimeZone).getTime();
   const roomsJobsSummary = useMemo((): RoomJobsSummaryRow[] => {
@@ -105,27 +105,10 @@ export function useJobsReportAnalytics({ filteredReportJobs, utilityRows }: { fi
     [roomsChartData.length],
   );
 
-  /** Chronological month buckets for charts (statistics.jobsByMonth order is not sorted). */
-  const jobsByMonthChart = useMemo(() => {
-    const map = new Map<
-      string,
-      { sortKey: string; label: string; count: number }
-    >();
-    filteredReportJobs.forEach((job) => {
-      const d = appCalendarDate(job.created_at, appTimeZone);
-      const sortKey = format(d, "yyyy-MM");
-      const label = format(d, "MMM yyyy");
-      const cur = map.get(sortKey);
-      if (cur) {
-        cur.count += 1;
-      } else {
-        map.set(sortKey, { sortKey, label, count: 1 });
-      }
-    });
-    return Array.from(map.values()).sort((a, b) =>
-      a.sortKey.localeCompare(b.sortKey),
-    );
-  }, [filteredReportJobs, appTimeZone]);
+  const jobsByYearAndMonth = useMemo(
+    () => buildJobsByYearAndMonth(filteredReportJobs, appTimeZone),
+    [filteredReportJobs, appTimeZone],
+  );
 
   const monthlyAndYearlyComparisons = useMemo(() => {
     const now = new Date(today);
@@ -371,7 +354,7 @@ export function useJobsReportAnalytics({ filteredReportJobs, utilityRows }: { fi
     roomsJobsSummary,
     roomsChartData,
     roomsChartHeight,
-    jobsByMonthChart,
+    jobsByYearAndMonth,
     monthlyAndYearlyComparisons,
     statistics,
     pmVsNonPmChartRows,

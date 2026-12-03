@@ -1,6 +1,6 @@
 # StayMaint SEO review package
 
-This package records the production audit and safe implementation on `feature/production-seo-2026-12`. It has not been deployed.
+This package records the production audit and safe implementation on `feature/production-seo-2026-12`. The audit snapshot preceded deployment; see [production release results](production-release.md) for the subsequently authorized rollout.
 
 1. [Audit report and priorities](audit-report.md)
 2. [URL to keyword mapping](url-keyword-map.csv)

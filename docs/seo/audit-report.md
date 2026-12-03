@@ -4,6 +4,8 @@ Audit date: December 3, 2026. Production baseline: `14808e2a` at `https://stayma
 
 StayMaint's audited public URLs are technically crawlable. The strongest verified technical problem is a forced vendor bundle that makes public pages load dashboard export libraries. The growth work is to clarify keyword ownership, improve product evidence and connect useful educational content to the existing commercial URLs. These changes are implemented in an isolated worktree and have not been deployed.
 
+Subsequent release: see [production-release.md](production-release.md) for the owner-authorized deployment and live verification. The findings below retain their original audit-time context.
+
 ## 1. Search Console baseline and interpretation
 
 The owner supplied the following summary for September 19–December 1, 2026. This audit did not access the Search Console account or a raw query/page export.

@@ -1,0 +1,1570 @@
+{
+  "checked_at": "2026-12-03T09:03:44.973Z",
+  "origin": "https://staymaint.com",
+  "public_pages": 22,
+  "issues": [],
+  "pages": [
+    {
+      "url": "https://staymaint.com/",
+      "status": 200,
+      "title": "Hotel Maintenance Management Software | StayMaint",
+      "description": "Hotel maintenance management software for work orders, preventive maintenance, asset records and engineering reports. Explore the StayMaint demo.",
+      "canonical": "https://staymaint.com",
+      "lang": "en",
+      "h1": [
+        "Hotel Maintenance Management Software for Engineering Teams"
+      ],
+      "alternates": [],
+      "schemas": [
+        {
+          "@type": "Organization",
+          "@id": "https://staymaint.com/#organization",
+          "name": "StayMaint",
+          "url": "https://staymaint.com",
+          "logo": "https://staymaint.com/branding/logo-mark-flat.svg"
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://staymaint.com/#website",
+          "name": "StayMaint",
+          "url": "https://staymaint.com",
+          "publisher": {
+            "@id": "https://staymaint.com/#organization"
+          }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "StayMaint",
+          "url": "https://staymaint.com",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Web",
+          "description": "Hotel maintenance management software for work orders, preventive maintenance, asset records and engineering reports. Explore the StayMaint demo.",
+          "publisher": {
+            "@id": "https://staymaint.com/#organization"
+          }
+        }
+      ],
+      "publicLinks": [
+        "https://staymaint.com/#main-content",
+        "https://staymaint.com/",
+        "https://staymaint.com/pricing/",
+        "https://staymaint.com/knowledge/",
+        "https://staymaint.com/hotel-maintenance-software/",
+        "https://staymaint.com/hotel-cmms/",
+        "https://staymaint.com/contact/?intent=demo",
+        "https://staymaint.com/#features",
+        "https://staymaint.com/pricing/",
+        "https://staymaint.com/knowledge/",
+        "https://staymaint.com/th/knowledge/",
+        "https://staymaint.com/hotel-maintenance-software/",
+        "https://staymaint.com/hotel-engineering-management/",
+        "https://staymaint.com/preventive-maintenance-hotel/",
+        "https://staymaint.com/contact/",
+        "https://staymaint.com/hotel-work-order-system/",
+        "https://staymaint.com/hotel-cmms/",
+        "https://staymaint.com/hotel-asset-management/",
+        "https://staymaint.com/hotel-maintenance-checklist/",
+        "https://staymaint.com/hotel-engineering-report/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B9%81%E0%B8%88%E0%B9%89%E0%B8%87%E0%B8%8B%E0%B9%88%E0%B8%AD%E0%B8%A1%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%9A%E0%B8%A3%E0%B8%B4%E0%B8%AB%E0%B8%B2%E0%B8%A3%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%8B%E0%B9%88%E0%B8%AD%E0%B8%A1%E0%B8%9A%E0%B8%B3%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%9A%E0%B8%B3%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B8%A3%E0%B8%B1%E0%B8%81%E0%B8%A9%E0%B8%B2%E0%B9%80%E0%B8%8A%E0%B8%B4%E0%B8%87%E0%B8%9B%E0%B9%89%E0%B8%AD%E0%B8%87%E0%B8%81%E0%B8%B1%E0%B8%99%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%88%E0%B8%B1%E0%B8%94%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%88%E0%B8%B1%E0%B8%81%E0%B8%A3%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B2%E0%B8%A2%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%8A%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/"
+      ],
+      "html_bytes": 67742,
+      "elapsed_ms": 96
+    },
+    {
+      "url": "https://staymaint.com/contact/",
+      "status": 200,
+      "title": "Contact | StayMaint",
+      "description": "Contact StayMaint for product questions, technical support, billing, partnerships, or general inquiries.",
+      "canonical": "https://staymaint.com/contact/",
+      "lang": "en",
+      "h1": [
+        "Contact StayMaint"
+      ],
+      "alternates": [],
+      "schemas": [],
+      "publicLinks": [
+        "https://staymaint.com/contact/#main-content",
+        "https://staymaint.com/"
+      ],
+      "html_bytes": 51990,
+      "elapsed_ms": 99
+    },
+    {
+      "url": "https://staymaint.com/pricing/",
+      "status": 200,
+      "title": "Pricing | Hotel Maintenance Plans | StayMaint",
+      "description": "Choose the StayMaint plan that fits your hotel maintenance operation, from daily work tracking to multi-property management.",
+      "canonical": "https://staymaint.com/pricing/",
+      "lang": "en",
+      "h1": [
+        "Plans that grow with your hotel operation"
+      ],
+      "alternates": [],
+      "schemas": [],
+      "publicLinks": [
+        "https://staymaint.com/pricing/#main-content",
+        "https://staymaint.com/",
+        "https://staymaint.com/contact/?intent=demo"
+      ],
+      "html_bytes": 70089,
+      "elapsed_ms": 183
+    },
+    {
+      "url": "https://staymaint.com/hotel-maintenance-software/",
+      "status": 200,
+      "title": "Hotel Maintenance Software for Engineering Teams | StayMaint",
+      "description": "Manage hotel work orders, rooms, equipment, technicians and preventive maintenance in one calm, mobile-ready workspace.",
+      "canonical": "https://staymaint.com/hotel-maintenance-software/",
+      "lang": "en",
+      "h1": [
+        "Hotel Maintenance Software for Daily Work Orders and PM"
+      ],
+      "alternates": [
+        {
+          "locale": "en",
+          "href": "https://staymaint.com/hotel-maintenance-software/"
+        },
+        {
+          "locale": "th",
+          "href": "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%9A%E0%B8%A3%E0%B8%B4%E0%B8%AB%E0%B8%B2%E0%B8%A3%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%8B%E0%B9%88%E0%B8%AD%E0%B8%A1%E0%B8%9A%E0%B8%B3%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/"
+        }
+      ],
+      "schemas": [
+        {
+          "@type": "WebPage",
+          "@id": "https://staymaint.com/hotel-maintenance-software/#page",
+          "url": "https://staymaint.com/hotel-maintenance-software/",
+          "name": "Hotel Maintenance Software for Daily Work Orders and PM",
+          "description": "Manage hotel work orders, rooms, equipment, technicians and preventive maintenance in one calm, mobile-ready workspace.",
+          "inLanguage": "en",
+          "isPartOf": {
+            "@id": "https://staymaint.com/#website"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "StayMaint",
+              "item": "https://staymaint.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Hotel Maintenance Software for Daily Work Orders and PM",
+              "item": "https://staymaint.com/hotel-maintenance-software/"
+            }
+          ]
+        }
+      ],
+      "publicLinks": [
+        "https://staymaint.com/hotel-maintenance-software/#main-content",
+        "https://staymaint.com/",
+        "https://staymaint.com/pricing/",
+        "https://staymaint.com/",
+        "https://staymaint.com/hotel-maintenance-software/#how-it-works",
+        "https://staymaint.com/knowledge/",
+        "https://staymaint.com/th/knowledge/",
+        "https://staymaint.com/hotel-engineering-management/",
+        "https://staymaint.com/preventive-maintenance-hotel/",
+        "https://staymaint.com/hotel-work-order-system/",
+        "https://staymaint.com/hotel-cmms/",
+        "https://staymaint.com/hotel-asset-management/",
+        "https://staymaint.com/hotel-maintenance-checklist/",
+        "https://staymaint.com/hotel-engineering-report/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B9%81%E0%B8%88%E0%B9%89%E0%B8%87%E0%B8%8B%E0%B9%88%E0%B8%AD%E0%B8%A1%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%9A%E0%B8%A3%E0%B8%B4%E0%B8%AB%E0%B8%B2%E0%B8%A3%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%8B%E0%B9%88%E0%B8%AD%E0%B8%A1%E0%B8%9A%E0%B8%B3%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%9A%E0%B8%B3%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B8%A3%E0%B8%B1%E0%B8%81%E0%B8%A9%E0%B8%B2%E0%B9%80%E0%B8%8A%E0%B8%B4%E0%B8%87%E0%B8%9B%E0%B9%89%E0%B8%AD%E0%B8%87%E0%B8%81%E0%B8%B1%E0%B8%99%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%88%E0%B8%B1%E0%B8%94%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%88%E0%B8%B1%E0%B8%81%E0%B8%A3%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B2%E0%B8%A2%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%8A%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+        "https://staymaint.com/knowledge/",
+        "https://staymaint.com/contact/?intent=demo"
+      ],
+      "html_bytes": 91183,
+      "elapsed_ms": 176
+    },
+    {
+      "url": "https://staymaint.com/hotel-engineering-management/",
+      "status": 200,
+      "title": "Hotel Engineering Software for Hotel Teams | StayMaint",
+      "description": "Coordinate engineering teams, room issues, equipment care and management reporting from one structured hotel operations platform.",
+      "canonical": "https://staymaint.com/hotel-engineering-management/",
+      "lang": "en",
+      "h1": [
+        "Hotel Engineering Software for Shift Handover and Team Coordination"
+      ],
+      "alternates": [],
+      "schemas": [
+        {
+          "@type": "WebPage",
+          "@id": "https://staymaint.com/hotel-engineering-management/#page",
+          "url": "https://staymaint.com/hotel-engineering-management/",
+          "name": "Hotel Engineering Software for Shift Handover and Team Coordination",
+          "description": "Coordinate engineering teams, room issues, equipment care and management reporting from one structured hotel operations platform.",
+          "inLanguage": "en",
+          "isPartOf": {
+            "@id": "https://staymaint.com/#website"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "StayMaint",
+              "item": "https://staymaint.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Hotel Engineering Software for Shift Handover and Team Coordination",
+              "item": "https://staymaint.com/hotel-engineering-management/"
+            }
+          ]
+        }
+      ],
+      "publicLinks": [
+        "https://staymaint.com/hotel-engineering-management/#main-content",
+        "https://staymaint.com/",
+        "https://staymaint.com/pricing/",
+        "https://staymaint.com/",
+        "https://staymaint.com/hotel-engineering-management/#how-it-works",
+        "https://staymaint.com/knowledge/",
+        "https://staymaint.com/th/knowledge/",
+        "https://staymaint.com/hotel-maintenance-software/",
+        "https://staymaint.com/preventive-maintenance-hotel/",
+        "https://staymaint.com/hotel-work-order-system/",
+        "https://staymaint.com/hotel-cmms/",
+        "https://staymaint.com/hotel-asset-management/",
+        "https://staymaint.com/hotel-maintenance-checklist/",
+        "https://staymaint.com/hotel-engineering-report/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B9%81%E0%B8%88%E0%B9%89%E0%B8%87%E0%B8%8B%E0%B9%88%E0%B8%AD%E0%B8%A1%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%9A%E0%B8%A3%E0%B8%B4%E0%B8%AB%E0%B8%B2%E0%B8%A3%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%8B%E0%B9%88%E0%B8%AD%E0%B8%A1%E0%B8%9A%E0%B8%B3%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%9A%E0%B8%B3%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B8%A3%E0%B8%B1%E0%B8%81%E0%B8%A9%E0%B8%B2%E0%B9%80%E0%B8%8A%E0%B8%B4%E0%B8%87%E0%B8%9B%E0%B9%89%E0%B8%AD%E0%B8%87%E0%B8%81%E0%B8%B1%E0%B8%99%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%88%E0%B8%B1%E0%B8%94%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%88%E0%B8%B1%E0%B8%81%E0%B8%A3%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B2%E0%B8%A2%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%8A%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+        "https://staymaint.com/knowledge/",
+        "https://staymaint.com/contact/?intent=demo"
+      ],
+      "html_bytes": 90552,
+      "elapsed_ms": 84
+    },
+    {
+      "url": "https://staymaint.com/preventive-maintenance-hotel/",
+      "status": 200,
+      "title": "Hotel Preventive Maintenance Software | StayMaint",
+      "description": "Plan recurring inspections and service before equipment failure disrupts guests, rooms or hotel operations.",
+      "canonical": "https://staymaint.com/preventive-maintenance-hotel/",
+      "lang": "en",
+      "h1": [
+        "Hotel Preventive Maintenance Software for Scheduled Equipment Care"
+      ],
+      "alternates": [
+        {
+          "locale": "en",
+          "href": "https://staymaint.com/preventive-maintenance-hotel/"
+        },
+        {
+          "locale": "th",
+          "href": "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%9A%E0%B8%B3%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B8%A3%E0%B8%B1%E0%B8%81%E0%B8%A9%E0%B8%B2%E0%B9%80%E0%B8%8A%E0%B8%B4%E0%B8%87%E0%B8%9B%E0%B9%89%E0%B8%AD%E0%B8%87%E0%B8%81%E0%B8%B1%E0%B8%99%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/"
+        }
+      ],
+      "schemas": [
+        {
+          "@type": "WebPage",
+          "@id": "https://staymaint.com/preventive-maintenance-hotel/#page",
+          "url": "https://staymaint.com/preventive-maintenance-hotel/",
+          "name": "Hotel Preventive Maintenance Software for Scheduled Equipment Care",
+          "description": "Plan recurring inspections and service before equipment failure disrupts guests, rooms or hotel operations.",
+          "inLanguage": "en",
+          "isPartOf": {
+            "@id": "https://staymaint.com/#website"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "StayMaint",
+              "item": "https://staymaint.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Hotel Preventive Maintenance Software for Scheduled Equipment Care",
+              "item": "https://staymaint.com/preventive-maintenance-hotel/"
+            }
+          ]
+        }
+      ],
+      "publicLinks": [
+        "https://staymaint.com/preventive-maintenance-hotel/#main-content",
+        "https://staymaint.com/",
+        "https://staymaint.com/pricing/",
+        "https://staymaint.com/",
+        "https://staymaint.com/preventive-maintenance-hotel/#how-it-works",
+        "https://staymaint.com/knowledge/",
+        "https://staymaint.com/th/knowledge/",
+        "https://staymaint.com/hotel-maintenance-software/",
+        "https://staymaint.com/hotel-engineering-management/",
+        "https://staymaint.com/hotel-work-order-system/",
+        "https://staymaint.com/hotel-cmms/",
+        "https://staymaint.com/hotel-asset-management/",
+        "https://staymaint.com/hotel-maintenance-checklist/",
+        "https://staymaint.com/hotel-engineering-report/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B9%81%E0%B8%88%E0%B9%89%E0%B8%87%E0%B8%8B%E0%B9%88%E0%B8%AD%E0%B8%A1%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%9A%E0%B8%A3%E0%B8%B4%E0%B8%AB%E0%B8%B2%E0%B8%A3%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%8B%E0%B9%88%E0%B8%AD%E0%B8%A1%E0%B8%9A%E0%B8%B3%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%9A%E0%B8%B3%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B8%A3%E0%B8%B1%E0%B8%81%E0%B8%A9%E0%B8%B2%E0%B9%80%E0%B8%8A%E0%B8%B4%E0%B8%87%E0%B8%9B%E0%B9%89%E0%B8%AD%E0%B8%87%E0%B8%81%E0%B8%B1%E0%B8%99%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%88%E0%B8%B1%E0%B8%94%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%88%E0%B8%B1%E0%B8%81%E0%B8%A3%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B2%E0%B8%A2%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%8A%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+        "https://staymaint.com/knowledge/",
+        "https://staymaint.com/contact/?intent=demo"
+      ],
+      "html_bytes": 90978,
+      "elapsed_ms": 84
+    },
+    {
+      "url": "https://staymaint.com/hotel-work-order-system/",
+      "status": 200,
+      "title": "Hotel Work Order Software for Maintenance Teams | StayMaint",
+      "description": "Turn room and facility issues into prioritized, assigned and traceable work orders with fast updates from the field.",
+      "canonical": "https://staymaint.com/hotel-work-order-system/",
+      "lang": "en",
+      "h1": [
+        "Hotel Work Order Software for Requests, Assignment and Completion"
+      ],
+      "alternates": [
+        {
+          "locale": "en",
+          "href": "https://staymaint.com/hotel-work-order-system/"
+        },
+        {
+          "locale": "th",
+          "href": "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B9%81%E0%B8%88%E0%B9%89%E0%B8%87%E0%B8%8B%E0%B9%88%E0%B8%AD%E0%B8%A1%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/"
+        }
+      ],
+      "schemas": [
+        {
+          "@type": "WebPage",
+          "@id": "https://staymaint.com/hotel-work-order-system/#page",
+          "url": "https://staymaint.com/hotel-work-order-system/",
+          "name": "Hotel Work Order Software for Requests, Assignment and Completion",
+          "description": "Turn room and facility issues into prioritized, assigned and traceable work orders with fast updates from the field.",
+          "inLanguage": "en",
+          "isPartOf": {
+            "@id": "https://staymaint.com/#website"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "StayMaint",
+              "item": "https://staymaint.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Hotel Work Order Software for Requests, Assignment and Completion",
+              "item": "https://staymaint.com/hotel-work-order-system/"
+            }
+          ]
+        }
+      ],
+      "publicLinks": [
+        "https://staymaint.com/hotel-work-order-system/#main-content",
+        "https://staymaint.com/",
+        "https://staymaint.com/pricing/",
+        "https://staymaint.com/",
+        "https://staymaint.com/hotel-work-order-system/#how-it-works",
+        "https://staymaint.com/knowledge/",
+        "https://staymaint.com/th/knowledge/",
+        "https://staymaint.com/hotel-maintenance-software/",
+        "https://staymaint.com/hotel-engineering-management/",
+        "https://staymaint.com/preventive-maintenance-hotel/",
+        "https://staymaint.com/hotel-cmms/",
+        "https://staymaint.com/hotel-asset-management/",
+        "https://staymaint.com/hotel-maintenance-checklist/",
+        "https://staymaint.com/hotel-engineering-report/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B9%81%E0%B8%88%E0%B9%89%E0%B8%87%E0%B8%8B%E0%B9%88%E0%B8%AD%E0%B8%A1%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%9A%E0%B8%A3%E0%B8%B4%E0%B8%AB%E0%B8%B2%E0%B8%A3%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%8B%E0%B9%88%E0%B8%AD%E0%B8%A1%E0%B8%9A%E0%B8%B3%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%9A%E0%B8%B3%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B8%A3%E0%B8%B1%E0%B8%81%E0%B8%A9%E0%B8%B2%E0%B9%80%E0%B8%8A%E0%B8%B4%E0%B8%87%E0%B8%9B%E0%B9%89%E0%B8%AD%E0%B8%87%E0%B8%81%E0%B8%B1%E0%B8%99%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%88%E0%B8%B1%E0%B8%94%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%88%E0%B8%B1%E0%B8%81%E0%B8%A3%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B2%E0%B8%A2%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%8A%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+        "https://staymaint.com/knowledge/",
+        "https://staymaint.com/contact/?intent=demo"
+      ],
+      "html_bytes": 90997,
+      "elapsed_ms": 91
+    },
+    {
+      "url": "https://staymaint.com/hotel-cmms/",
+      "status": 200,
+      "title": "Hotel CMMS Software | StayMaint",
+      "description": "Combine corrective work, preventive maintenance, assets, inventory and engineering reports in a CMMS tailored to hospitality operations.",
+      "canonical": "https://staymaint.com/hotel-cmms/",
+      "lang": "en",
+      "h1": [
+        "A hotel CMMS designed around rooms, guests and engineering teams"
+      ],
+      "alternates": [],
+      "schemas": [
+        {
+          "@type": "WebPage",
+          "@id": "https://staymaint.com/hotel-cmms/#page",
+          "url": "https://staymaint.com/hotel-cmms/",
+          "name": "A hotel CMMS designed around rooms, guests and engineering teams",
+          "description": "Combine corrective work, preventive maintenance, assets, inventory and engineering reports in a CMMS tailored to hospitality operations.",
+          "inLanguage": "en",
+          "isPartOf": {
+            "@id": "https://staymaint.com/#website"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "StayMaint",
+              "item": "https://staymaint.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "A hotel CMMS designed around rooms, guests and engineering teams",
+              "item": "https://staymaint.com/hotel-cmms/"
+            }
+          ]
+        }
+      ],
+      "publicLinks": [
+        "https://staymaint.com/hotel-cmms/#main-content",
+        "https://staymaint.com/",
+        "https://staymaint.com/pricing/",
+        "https://staymaint.com/",
+        "https://staymaint.com/hotel-cmms/#how-it-works",
+        "https://staymaint.com/knowledge/",
+        "https://staymaint.com/th/knowledge/",
+        "https://staymaint.com/hotel-maintenance-software/",
+        "https://staymaint.com/hotel-engineering-management/",
+        "https://staymaint.com/preventive-maintenance-hotel/",
+        "https://staymaint.com/hotel-work-order-system/",
+        "https://staymaint.com/hotel-asset-management/",
+        "https://staymaint.com/hotel-maintenance-checklist/",
+        "https://staymaint.com/hotel-engineering-report/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B9%81%E0%B8%88%E0%B9%89%E0%B8%87%E0%B8%8B%E0%B9%88%E0%B8%AD%E0%B8%A1%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%9A%E0%B8%A3%E0%B8%B4%E0%B8%AB%E0%B8%B2%E0%B8%A3%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%8B%E0%B9%88%E0%B8%AD%E0%B8%A1%E0%B8%9A%E0%B8%B3%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%9A%E0%B8%B3%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B8%A3%E0%B8%B1%E0%B8%81%E0%B8%A9%E0%B8%B2%E0%B9%80%E0%B8%8A%E0%B8%B4%E0%B8%87%E0%B8%9B%E0%B9%89%E0%B8%AD%E0%B8%87%E0%B8%81%E0%B8%B1%E0%B8%99%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%88%E0%B8%B1%E0%B8%94%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%88%E0%B8%B1%E0%B8%81%E0%B8%A3%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B2%E0%B8%A2%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%8A%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+        "https://staymaint.com/knowledge/",
+        "https://staymaint.com/contact/?intent=demo"
+      ],
+      "html_bytes": 89879,
+      "elapsed_ms": 113
+    },
+    {
+      "url": "https://staymaint.com/hotel-asset-management/",
+      "status": 200,
+      "title": "Hotel Asset Management Software | StayMaint",
+      "description": "Maintain a practical register of hotel equipment with ownership, condition, service history and upcoming maintenance in context.",
+      "canonical": "https://staymaint.com/hotel-asset-management/",
+      "lang": "en",
+      "h1": [
+        "Hotel asset management connected to real maintenance work"
+      ],
+      "alternates": [
+        {
+          "locale": "en",
+          "href": "https://staymaint.com/hotel-asset-management/"
+        },
+        {
+          "locale": "th",
+          "href": "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%88%E0%B8%B1%E0%B8%94%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%88%E0%B8%B1%E0%B8%81%E0%B8%A3%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/"
+        }
+      ],
+      "schemas": [
+        {
+          "@type": "WebPage",
+          "@id": "https://staymaint.com/hotel-asset-management/#page",
+          "url": "https://staymaint.com/hotel-asset-management/",
+          "name": "Hotel asset management connected to real maintenance work",
+          "description": "Maintain a practical register of hotel equipment with ownership, condition, service history and upcoming maintenance in context.",
+          "inLanguage": "en",
+          "isPartOf": {
+            "@id": "https://staymaint.com/#website"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "StayMaint",
+              "item": "https://staymaint.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Hotel asset management connected to real maintenance work",
+              "item": "https://staymaint.com/hotel-asset-management/"
+            }
+          ]
+        }
+      ],
+      "publicLinks": [
+        "https://staymaint.com/hotel-asset-management/#main-content",
+        "https://staymaint.com/",
+        "https://staymaint.com/pricing/",
+        "https://staymaint.com/",
+        "https://staymaint.com/hotel-asset-management/#how-it-works",
+        "https://staymaint.com/knowledge/",
+        "https://staymaint.com/th/knowledge/",
+        "https://staymaint.com/hotel-maintenance-software/",
+        "https://staymaint.com/hotel-engineering-management/",
+        "https://staymaint.com/preventive-maintenance-hotel/",
+        "https://staymaint.com/hotel-work-order-system/",
+        "https://staymaint.com/hotel-cmms/",
+        "https://staymaint.com/hotel-maintenance-checklist/",
+        "https://staymaint.com/hotel-engineering-report/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B9%81%E0%B8%88%E0%B9%89%E0%B8%87%E0%B8%8B%E0%B9%88%E0%B8%AD%E0%B8%A1%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%9A%E0%B8%A3%E0%B8%B4%E0%B8%AB%E0%B8%B2%E0%B8%A3%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%8B%E0%B9%88%E0%B8%AD%E0%B8%A1%E0%B8%9A%E0%B8%B3%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%9A%E0%B8%B3%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B8%A3%E0%B8%B1%E0%B8%81%E0%B8%A9%E0%B8%B2%E0%B9%80%E0%B8%8A%E0%B8%B4%E0%B8%87%E0%B8%9B%E0%B9%89%E0%B8%AD%E0%B8%87%E0%B8%81%E0%B8%B1%E0%B8%99%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%88%E0%B8%B1%E0%B8%94%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%88%E0%B8%B1%E0%B8%81%E0%B8%A3%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B2%E0%B8%A2%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%8A%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+        "https://staymaint.com/knowledge/",
+        "https://staymaint.com/contact/?intent=demo"
+      ],
+      "html_bytes": 90947,
+      "elapsed_ms": 77
+    },
+    {
+      "url": "https://staymaint.com/hotel-maintenance-checklist/",
+      "status": 200,
+      "title": "Hotel Maintenance Checklist and Inspection Workflow | StayMaint",
+      "description": "Standardize inspections and recurring hotel maintenance while keeping completion evidence and discovered defects connected.",
+      "canonical": "https://staymaint.com/hotel-maintenance-checklist/",
+      "lang": "en",
+      "h1": [
+        "Hotel Maintenance Checklist for Inspections and Follow-up Work"
+      ],
+      "alternates": [],
+      "schemas": [
+        {
+          "@type": "WebPage",
+          "@id": "https://staymaint.com/hotel-maintenance-checklist/#page",
+          "url": "https://staymaint.com/hotel-maintenance-checklist/",
+          "name": "Hotel Maintenance Checklist for Inspections and Follow-up Work",
+          "description": "Standardize inspections and recurring hotel maintenance while keeping completion evidence and discovered defects connected.",
+          "inLanguage": "en",
+          "isPartOf": {
+            "@id": "https://staymaint.com/#website"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "StayMaint",
+              "item": "https://staymaint.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Hotel Maintenance Checklist for Inspections and Follow-up Work",
+              "item": "https://staymaint.com/hotel-maintenance-checklist/"
+            }
+          ]
+        }
+      ],
+      "publicLinks": [
+        "https://staymaint.com/hotel-maintenance-checklist/#main-content",
+        "https://staymaint.com/",
+        "https://staymaint.com/pricing/",
+        "https://staymaint.com/",
+        "https://staymaint.com/hotel-maintenance-checklist/#how-it-works",
+        "https://staymaint.com/knowledge/",
+        "https://staymaint.com/th/knowledge/",
+        "https://staymaint.com/hotel-maintenance-software/",
+        "https://staymaint.com/hotel-engineering-management/",
+        "https://staymaint.com/preventive-maintenance-hotel/",
+        "https://staymaint.com/hotel-work-order-system/",
+        "https://staymaint.com/hotel-cmms/",
+        "https://staymaint.com/hotel-asset-management/",
+        "https://staymaint.com/hotel-engineering-report/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B9%81%E0%B8%88%E0%B9%89%E0%B8%87%E0%B8%8B%E0%B9%88%E0%B8%AD%E0%B8%A1%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%9A%E0%B8%A3%E0%B8%B4%E0%B8%AB%E0%B8%B2%E0%B8%A3%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%8B%E0%B9%88%E0%B8%AD%E0%B8%A1%E0%B8%9A%E0%B8%B3%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%9A%E0%B8%B3%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B8%A3%E0%B8%B1%E0%B8%81%E0%B8%A9%E0%B8%B2%E0%B9%80%E0%B8%8A%E0%B8%B4%E0%B8%87%E0%B8%9B%E0%B9%89%E0%B8%AD%E0%B8%87%E0%B8%81%E0%B8%B1%E0%B8%99%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%88%E0%B8%B1%E0%B8%94%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%88%E0%B8%B1%E0%B8%81%E0%B8%A3%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B2%E0%B8%A2%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%8A%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+        "https://staymaint.com/knowledge/",
+        "https://staymaint.com/contact/?intent=demo"
+      ],
+      "html_bytes": 90733,
+      "elapsed_ms": 71
+    },
+    {
+      "url": "https://staymaint.com/hotel-engineering-report/",
+      "status": 200,
+      "title": "Hotel Engineering Report and Dashboard Software | StayMaint",
+      "description": "Create clearer engineering reports from work orders, preventive maintenance, room history and technician activity—without rebuilding spreadsheets.",
+      "canonical": "https://staymaint.com/hotel-engineering-report/",
+      "lang": "en",
+      "h1": [
+        "Hotel engineering reports grounded in live maintenance data"
+      ],
+      "alternates": [
+        {
+          "locale": "en",
+          "href": "https://staymaint.com/hotel-engineering-report/"
+        },
+        {
+          "locale": "th",
+          "href": "https://staymaint.com/th/%E0%B8%A3%E0%B8%B2%E0%B8%A2%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%8A%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/"
+        }
+      ],
+      "schemas": [
+        {
+          "@type": "WebPage",
+          "@id": "https://staymaint.com/hotel-engineering-report/#page",
+          "url": "https://staymaint.com/hotel-engineering-report/",
+          "name": "Hotel engineering reports grounded in live maintenance data",
+          "description": "Create clearer engineering reports from work orders, preventive maintenance, room history and technician activity—without rebuilding spreadsheets.",
+          "inLanguage": "en",
+          "isPartOf": {
+            "@id": "https://staymaint.com/#website"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "StayMaint",
+              "item": "https://staymaint.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Hotel engineering reports grounded in live maintenance data",
+              "item": "https://staymaint.com/hotel-engineering-report/"
+            }
+          ]
+        }
+      ],
+      "publicLinks": [
+        "https://staymaint.com/hotel-engineering-report/#main-content",
+        "https://staymaint.com/",
+        "https://staymaint.com/pricing/",
+        "https://staymaint.com/",
+        "https://staymaint.com/hotel-engineering-report/#how-it-works",
+        "https://staymaint.com/knowledge/",
+        "https://staymaint.com/th/knowledge/",
+        "https://staymaint.com/hotel-maintenance-software/",
+        "https://staymaint.com/hotel-engineering-management/",
+        "https://staymaint.com/preventive-maintenance-hotel/",
+        "https://staymaint.com/hotel-work-order-system/",
+        "https://staymaint.com/hotel-cmms/",
+        "https://staymaint.com/hotel-asset-management/",
+        "https://staymaint.com/hotel-maintenance-checklist/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B9%81%E0%B8%88%E0%B9%89%E0%B8%87%E0%B8%8B%E0%B9%88%E0%B8%AD%E0%B8%A1%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%9A%E0%B8%A3%E0%B8%B4%E0%B8%AB%E0%B8%B2%E0%B8%A3%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%8B%E0%B9%88%E0%B8%AD%E0%B8%A1%E0%B8%9A%E0%B8%B3%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%9A%E0%B8%B3%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B8%A3%E0%B8%B1%E0%B8%81%E0%B8%A9%E0%B8%B2%E0%B9%80%E0%B8%8A%E0%B8%B4%E0%B8%87%E0%B8%9B%E0%B9%89%E0%B8%AD%E0%B8%87%E0%B8%81%E0%B8%B1%E0%B8%99%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%88%E0%B8%B1%E0%B8%94%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%88%E0%B8%B1%E0%B8%81%E0%B8%A3%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B2%E0%B8%A2%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%8A%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+        "https://staymaint.com/knowledge/",
+        "https://staymaint.com/contact/?intent=demo"
+      ],
+      "html_bytes": 91129,
+      "elapsed_ms": 95
+    },
+    {
+      "url": "https://staymaint.com/th/ระบบบำรุงรักษาเชิงป้องกันโรงแรม/",
+      "status": 200,
+      "title": "ระบบ PM และบำรุงรักษาเชิงป้องกันโรงแรม | StayMaint",
+      "description": "จัดแผนบำรุงรักษาเชิงป้องกันสำหรับเครื่องจักรโรงแรม กำหนดรอบ PM มอบหมายช่าง และติดตามงานค้างพร้อมประวัติการทำงานใน StayMaint",
+      "canonical": "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%9A%E0%B8%B3%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B8%A3%E0%B8%B1%E0%B8%81%E0%B8%A9%E0%B8%B2%E0%B9%80%E0%B8%8A%E0%B8%B4%E0%B8%87%E0%B8%9B%E0%B9%89%E0%B8%AD%E0%B8%87%E0%B8%81%E0%B8%B1%E0%B8%99%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+      "lang": "th",
+      "h1": [
+        "วางแผน PM โรงแรมให้เห็นกำหนดงานและประวัติการบำรุงรักษา"
+      ],
+      "alternates": [
+        {
+          "locale": "en",
+          "href": "https://staymaint.com/preventive-maintenance-hotel/"
+        },
+        {
+          "locale": "th",
+          "href": "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%9A%E0%B8%B3%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B8%A3%E0%B8%B1%E0%B8%81%E0%B8%A9%E0%B8%B2%E0%B9%80%E0%B8%8A%E0%B8%B4%E0%B8%87%E0%B8%9B%E0%B9%89%E0%B8%AD%E0%B8%87%E0%B8%81%E0%B8%B1%E0%B8%99%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/"
+        }
+      ],
+      "schemas": [
+        {
+          "@type": "WebPage",
+          "@id": "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%9A%E0%B8%B3%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B8%A3%E0%B8%B1%E0%B8%81%E0%B8%A9%E0%B8%B2%E0%B9%80%E0%B8%8A%E0%B8%B4%E0%B8%87%E0%B8%9B%E0%B9%89%E0%B8%AD%E0%B8%87%E0%B8%81%E0%B8%B1%E0%B8%99%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/#page",
+          "url": "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%9A%E0%B8%B3%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B8%A3%E0%B8%B1%E0%B8%81%E0%B8%A9%E0%B8%B2%E0%B9%80%E0%B8%8A%E0%B8%B4%E0%B8%87%E0%B8%9B%E0%B9%89%E0%B8%AD%E0%B8%87%E0%B8%81%E0%B8%B1%E0%B8%99%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+          "name": "วางแผน PM โรงแรมให้เห็นกำหนดงานและประวัติการบำรุงรักษา",
+          "description": "จัดแผนบำรุงรักษาเชิงป้องกันสำหรับเครื่องจักรโรงแรม กำหนดรอบ PM มอบหมายช่าง และติดตามงานค้างพร้อมประวัติการทำงานใน StayMaint",
+          "inLanguage": "th",
+          "isPartOf": {
+            "@id": "https://staymaint.com/#website"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "StayMaint",
+              "item": "https://staymaint.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "วางแผน PM โรงแรมให้เห็นกำหนดงานและประวัติการบำรุงรักษา",
+              "item": "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%9A%E0%B8%B3%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B8%A3%E0%B8%B1%E0%B8%81%E0%B8%A9%E0%B8%B2%E0%B9%80%E0%B8%8A%E0%B8%B4%E0%B8%87%E0%B8%9B%E0%B9%89%E0%B8%AD%E0%B8%87%E0%B8%81%E0%B8%B1%E0%B8%99%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/"
+            }
+          ]
+        }
+      ],
+      "publicLinks": [
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%9A%E0%B8%B3%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B8%A3%E0%B8%B1%E0%B8%81%E0%B8%A9%E0%B8%B2%E0%B9%80%E0%B8%8A%E0%B8%B4%E0%B8%87%E0%B8%9B%E0%B9%89%E0%B8%AD%E0%B8%87%E0%B8%81%E0%B8%B1%E0%B8%99%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/#main-content",
+        "https://staymaint.com/",
+        "https://staymaint.com/pricing/",
+        "https://staymaint.com/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%9A%E0%B8%B3%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B8%A3%E0%B8%B1%E0%B8%81%E0%B8%A9%E0%B8%B2%E0%B9%80%E0%B8%8A%E0%B8%B4%E0%B8%87%E0%B8%9B%E0%B9%89%E0%B8%AD%E0%B8%87%E0%B8%81%E0%B8%B1%E0%B8%99%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/#how-it-works",
+        "https://staymaint.com/knowledge/",
+        "https://staymaint.com/th/knowledge/",
+        "https://staymaint.com/hotel-maintenance-software/",
+        "https://staymaint.com/hotel-engineering-management/",
+        "https://staymaint.com/preventive-maintenance-hotel/",
+        "https://staymaint.com/hotel-work-order-system/",
+        "https://staymaint.com/hotel-cmms/",
+        "https://staymaint.com/hotel-asset-management/",
+        "https://staymaint.com/hotel-maintenance-checklist/",
+        "https://staymaint.com/hotel-engineering-report/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B9%81%E0%B8%88%E0%B9%89%E0%B8%87%E0%B8%8B%E0%B9%88%E0%B8%AD%E0%B8%A1%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%9A%E0%B8%A3%E0%B8%B4%E0%B8%AB%E0%B8%B2%E0%B8%A3%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%8B%E0%B9%88%E0%B8%AD%E0%B8%A1%E0%B8%9A%E0%B8%B3%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%88%E0%B8%B1%E0%B8%94%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%88%E0%B8%B1%E0%B8%81%E0%B8%A3%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B2%E0%B8%A2%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%8A%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+        "https://staymaint.com/th/knowledge/",
+        "https://staymaint.com/contact/?intent=demo"
+      ],
+      "html_bytes": 109373,
+      "elapsed_ms": 84
+    },
+    {
+      "url": "https://staymaint.com/th/ระบบจัดการเครื่องจักรโรงแรม/",
+      "status": 200,
+      "title": "ระบบจัดการเครื่องจักรและทรัพย์สินโรงแรม | StayMaint",
+      "description": "จัดทะเบียนเครื่องจักรโรงแรม ดูข้อมูลอุปกรณ์ ประวัติงานซ่อม และรอบ PM ใน StayMaint เพื่อส่งต่องานระหว่างกะและทบทวนการบำรุงรักษา",
+      "canonical": "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%88%E0%B8%B1%E0%B8%94%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%88%E0%B8%B1%E0%B8%81%E0%B8%A3%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+      "lang": "th",
+      "h1": [
+        "รวมทะเบียนเครื่องจักรโรงแรมกับประวัติงานซ่อมและ PM"
+      ],
+      "alternates": [
+        {
+          "locale": "en",
+          "href": "https://staymaint.com/hotel-asset-management/"
+        },
+        {
+          "locale": "th",
+          "href": "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%88%E0%B8%B1%E0%B8%94%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%88%E0%B8%B1%E0%B8%81%E0%B8%A3%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/"
+        }
+      ],
+      "schemas": [
+        {
+          "@type": "WebPage",
+          "@id": "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%88%E0%B8%B1%E0%B8%94%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%88%E0%B8%B1%E0%B8%81%E0%B8%A3%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/#page",
+          "url": "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%88%E0%B8%B1%E0%B8%94%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%88%E0%B8%B1%E0%B8%81%E0%B8%A3%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+          "name": "รวมทะเบียนเครื่องจักรโรงแรมกับประวัติงานซ่อมและ PM",
+          "description": "จัดทะเบียนเครื่องจักรโรงแรม ดูข้อมูลอุปกรณ์ ประวัติงานซ่อม และรอบ PM ใน StayMaint เพื่อส่งต่องานระหว่างกะและทบทวนการบำรุงรักษา",
+          "inLanguage": "th",
+          "isPartOf": {
+            "@id": "https://staymaint.com/#website"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "StayMaint",
+              "item": "https://staymaint.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "รวมทะเบียนเครื่องจักรโรงแรมกับประวัติงานซ่อมและ PM",
+              "item": "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%88%E0%B8%B1%E0%B8%94%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%88%E0%B8%B1%E0%B8%81%E0%B8%A3%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/"
+            }
+          ]
+        }
+      ],
+      "publicLinks": [
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%88%E0%B8%B1%E0%B8%94%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%88%E0%B8%B1%E0%B8%81%E0%B8%A3%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/#main-content",
+        "https://staymaint.com/",
+        "https://staymaint.com/pricing/",
+        "https://staymaint.com/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%88%E0%B8%B1%E0%B8%94%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%88%E0%B8%B1%E0%B8%81%E0%B8%A3%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/#how-it-works",
+        "https://staymaint.com/knowledge/",
+        "https://staymaint.com/th/knowledge/",
+        "https://staymaint.com/hotel-maintenance-software/",
+        "https://staymaint.com/hotel-engineering-management/",
+        "https://staymaint.com/preventive-maintenance-hotel/",
+        "https://staymaint.com/hotel-work-order-system/",
+        "https://staymaint.com/hotel-cmms/",
+        "https://staymaint.com/hotel-asset-management/",
+        "https://staymaint.com/hotel-maintenance-checklist/",
+        "https://staymaint.com/hotel-engineering-report/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B9%81%E0%B8%88%E0%B9%89%E0%B8%87%E0%B8%8B%E0%B9%88%E0%B8%AD%E0%B8%A1%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%9A%E0%B8%A3%E0%B8%B4%E0%B8%AB%E0%B8%B2%E0%B8%A3%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%8B%E0%B9%88%E0%B8%AD%E0%B8%A1%E0%B8%9A%E0%B8%B3%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%9A%E0%B8%B3%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B8%A3%E0%B8%B1%E0%B8%81%E0%B8%A9%E0%B8%B2%E0%B9%80%E0%B8%8A%E0%B8%B4%E0%B8%87%E0%B8%9B%E0%B9%89%E0%B8%AD%E0%B8%87%E0%B8%81%E0%B8%B1%E0%B8%99%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B2%E0%B8%A2%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%8A%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+        "https://staymaint.com/th/knowledge/",
+        "https://staymaint.com/contact/?intent=demo"
+      ],
+      "html_bytes": 108610,
+      "elapsed_ms": 70
+    },
+    {
+      "url": "https://staymaint.com/th/รายงานงานช่างโรงแรม/",
+      "status": 200,
+      "title": "รายงานงานช่างและงานซ่อมบำรุงโรงแรม | StayMaint",
+      "description": "ติดตามงานค้าง งานเสร็จ และการบำรุงรักษาโรงแรมจากข้อมูลใบงานใน StayMaint พร้อมใช้รายงานและหลักฐานประกอบการส่งต่องานและประชุมฝ่ายช่าง",
+      "canonical": "https://staymaint.com/th/%E0%B8%A3%E0%B8%B2%E0%B8%A2%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%8A%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+      "lang": "th",
+      "h1": [
+        "รายงานงานช่างโรงแรมจากใบงานและหลักฐานที่ตรวจสอบได้"
+      ],
+      "alternates": [
+        {
+          "locale": "en",
+          "href": "https://staymaint.com/hotel-engineering-report/"
+        },
+        {
+          "locale": "th",
+          "href": "https://staymaint.com/th/%E0%B8%A3%E0%B8%B2%E0%B8%A2%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%8A%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/"
+        }
+      ],
+      "schemas": [
+        {
+          "@type": "WebPage",
+          "@id": "https://staymaint.com/th/%E0%B8%A3%E0%B8%B2%E0%B8%A2%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%8A%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/#page",
+          "url": "https://staymaint.com/th/%E0%B8%A3%E0%B8%B2%E0%B8%A2%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%8A%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+          "name": "รายงานงานช่างโรงแรมจากใบงานและหลักฐานที่ตรวจสอบได้",
+          "description": "ติดตามงานค้าง งานเสร็จ และการบำรุงรักษาโรงแรมจากข้อมูลใบงานใน StayMaint พร้อมใช้รายงานและหลักฐานประกอบการส่งต่องานและประชุมฝ่ายช่าง",
+          "inLanguage": "th",
+          "isPartOf": {
+            "@id": "https://staymaint.com/#website"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "StayMaint",
+              "item": "https://staymaint.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "รายงานงานช่างโรงแรมจากใบงานและหลักฐานที่ตรวจสอบได้",
+              "item": "https://staymaint.com/th/%E0%B8%A3%E0%B8%B2%E0%B8%A2%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%8A%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/"
+            }
+          ]
+        }
+      ],
+      "publicLinks": [
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B2%E0%B8%A2%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%8A%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/#main-content",
+        "https://staymaint.com/",
+        "https://staymaint.com/pricing/",
+        "https://staymaint.com/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B2%E0%B8%A2%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%8A%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/#how-it-works",
+        "https://staymaint.com/knowledge/",
+        "https://staymaint.com/th/knowledge/",
+        "https://staymaint.com/hotel-maintenance-software/",
+        "https://staymaint.com/hotel-engineering-management/",
+        "https://staymaint.com/preventive-maintenance-hotel/",
+        "https://staymaint.com/hotel-work-order-system/",
+        "https://staymaint.com/hotel-cmms/",
+        "https://staymaint.com/hotel-asset-management/",
+        "https://staymaint.com/hotel-maintenance-checklist/",
+        "https://staymaint.com/hotel-engineering-report/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B9%81%E0%B8%88%E0%B9%89%E0%B8%87%E0%B8%8B%E0%B9%88%E0%B8%AD%E0%B8%A1%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%9A%E0%B8%A3%E0%B8%B4%E0%B8%AB%E0%B8%B2%E0%B8%A3%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%8B%E0%B9%88%E0%B8%AD%E0%B8%A1%E0%B8%9A%E0%B8%B3%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%9A%E0%B8%B3%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B8%A3%E0%B8%B1%E0%B8%81%E0%B8%A9%E0%B8%B2%E0%B9%80%E0%B8%8A%E0%B8%B4%E0%B8%87%E0%B8%9B%E0%B9%89%E0%B8%AD%E0%B8%87%E0%B8%81%E0%B8%B1%E0%B8%99%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%88%E0%B8%B1%E0%B8%94%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%88%E0%B8%B1%E0%B8%81%E0%B8%A3%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+        "https://staymaint.com/th/knowledge/",
+        "https://staymaint.com/contact/?intent=demo"
+      ],
+      "html_bytes": 107298,
+      "elapsed_ms": 81
+    },
+    {
+      "url": "https://staymaint.com/th/ระบบแจ้งซ่อมโรงแรม/",
+      "status": 200,
+      "title": "ระบบแจ้งซ่อมโรงแรมสำหรับทีมช่าง | StayMaint",
+      "description": "รับแจ้งปัญหาจากห้องพักและพื้นที่ต่าง ๆ จัดลำดับความสำคัญ มอบหมายช่าง และติดตามสถานะงานซ่อมในระบบเดียว",
+      "canonical": "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B9%81%E0%B8%88%E0%B9%89%E0%B8%87%E0%B8%8B%E0%B9%88%E0%B8%AD%E0%B8%A1%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+      "lang": "th",
+      "h1": [
+        "ระบบแจ้งซ่อมโรงแรมที่ติดตามงานได้จริง"
+      ],
+      "alternates": [
+        {
+          "locale": "en",
+          "href": "https://staymaint.com/hotel-work-order-system/"
+        },
+        {
+          "locale": "th",
+          "href": "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B9%81%E0%B8%88%E0%B9%89%E0%B8%87%E0%B8%8B%E0%B9%88%E0%B8%AD%E0%B8%A1%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/"
+        }
+      ],
+      "schemas": [
+        {
+          "@type": "WebPage",
+          "@id": "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B9%81%E0%B8%88%E0%B9%89%E0%B8%87%E0%B8%8B%E0%B9%88%E0%B8%AD%E0%B8%A1%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/#page",
+          "url": "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B9%81%E0%B8%88%E0%B9%89%E0%B8%87%E0%B8%8B%E0%B9%88%E0%B8%AD%E0%B8%A1%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+          "name": "ระบบแจ้งซ่อมโรงแรมที่ติดตามงานได้จริง",
+          "description": "รับแจ้งปัญหาจากห้องพักและพื้นที่ต่าง ๆ จัดลำดับความสำคัญ มอบหมายช่าง และติดตามสถานะงานซ่อมในระบบเดียว",
+          "inLanguage": "th",
+          "isPartOf": {
+            "@id": "https://staymaint.com/#website"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "StayMaint",
+              "item": "https://staymaint.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "ระบบแจ้งซ่อมโรงแรมที่ติดตามงานได้จริง",
+              "item": "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B9%81%E0%B8%88%E0%B9%89%E0%B8%87%E0%B8%8B%E0%B9%88%E0%B8%AD%E0%B8%A1%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/"
+            }
+          ]
+        }
+      ],
+      "publicLinks": [
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B9%81%E0%B8%88%E0%B9%89%E0%B8%87%E0%B8%8B%E0%B9%88%E0%B8%AD%E0%B8%A1%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/#main-content",
+        "https://staymaint.com/",
+        "https://staymaint.com/pricing/",
+        "https://staymaint.com/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B9%81%E0%B8%88%E0%B9%89%E0%B8%87%E0%B8%8B%E0%B9%88%E0%B8%AD%E0%B8%A1%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/#how-it-works",
+        "https://staymaint.com/knowledge/",
+        "https://staymaint.com/th/knowledge/",
+        "https://staymaint.com/hotel-maintenance-software/",
+        "https://staymaint.com/hotel-engineering-management/",
+        "https://staymaint.com/preventive-maintenance-hotel/",
+        "https://staymaint.com/hotel-work-order-system/",
+        "https://staymaint.com/hotel-cmms/",
+        "https://staymaint.com/hotel-asset-management/",
+        "https://staymaint.com/hotel-maintenance-checklist/",
+        "https://staymaint.com/hotel-engineering-report/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%9A%E0%B8%A3%E0%B8%B4%E0%B8%AB%E0%B8%B2%E0%B8%A3%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%8B%E0%B9%88%E0%B8%AD%E0%B8%A1%E0%B8%9A%E0%B8%B3%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%9A%E0%B8%B3%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B8%A3%E0%B8%B1%E0%B8%81%E0%B8%A9%E0%B8%B2%E0%B9%80%E0%B8%8A%E0%B8%B4%E0%B8%87%E0%B8%9B%E0%B9%89%E0%B8%AD%E0%B8%87%E0%B8%81%E0%B8%B1%E0%B8%99%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%88%E0%B8%B1%E0%B8%94%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%88%E0%B8%B1%E0%B8%81%E0%B8%A3%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B2%E0%B8%A2%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%8A%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+        "https://staymaint.com/th/knowledge/",
+        "https://staymaint.com/contact/?intent=demo"
+      ],
+      "html_bytes": 101931,
+      "elapsed_ms": 81
+    },
+    {
+      "url": "https://staymaint.com/th/ระบบบริหารงานซ่อมบำรุงโรงแรม/",
+      "status": 200,
+      "title": "ระบบบริหารงานซ่อมบำรุงโรงแรม | StayMaint",
+      "description": "บริหารใบงาน แผนบำรุงรักษาเชิงป้องกัน เครื่องจักร อะไหล่ ห้องพัก ทีมช่าง และรายงานวิศวกรรมในแพลตฟอร์มเดียว",
+      "canonical": "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%9A%E0%B8%A3%E0%B8%B4%E0%B8%AB%E0%B8%B2%E0%B8%A3%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%8B%E0%B9%88%E0%B8%AD%E0%B8%A1%E0%B8%9A%E0%B8%B3%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+      "lang": "th",
+      "h1": [
+        "ระบบบริหารงานซ่อมบำรุงโรงแรมแบบครบวงจร"
+      ],
+      "alternates": [
+        {
+          "locale": "en",
+          "href": "https://staymaint.com/hotel-maintenance-software/"
+        },
+        {
+          "locale": "th",
+          "href": "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%9A%E0%B8%A3%E0%B8%B4%E0%B8%AB%E0%B8%B2%E0%B8%A3%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%8B%E0%B9%88%E0%B8%AD%E0%B8%A1%E0%B8%9A%E0%B8%B3%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/"
+        }
+      ],
+      "schemas": [
+        {
+          "@type": "WebPage",
+          "@id": "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%9A%E0%B8%A3%E0%B8%B4%E0%B8%AB%E0%B8%B2%E0%B8%A3%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%8B%E0%B9%88%E0%B8%AD%E0%B8%A1%E0%B8%9A%E0%B8%B3%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/#page",
+          "url": "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%9A%E0%B8%A3%E0%B8%B4%E0%B8%AB%E0%B8%B2%E0%B8%A3%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%8B%E0%B9%88%E0%B8%AD%E0%B8%A1%E0%B8%9A%E0%B8%B3%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+          "name": "ระบบบริหารงานซ่อมบำรุงโรงแรมแบบครบวงจร",
+          "description": "บริหารใบงาน แผนบำรุงรักษาเชิงป้องกัน เครื่องจักร อะไหล่ ห้องพัก ทีมช่าง และรายงานวิศวกรรมในแพลตฟอร์มเดียว",
+          "inLanguage": "th",
+          "isPartOf": {
+            "@id": "https://staymaint.com/#website"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "StayMaint",
+              "item": "https://staymaint.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "ระบบบริหารงานซ่อมบำรุงโรงแรมแบบครบวงจร",
+              "item": "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%9A%E0%B8%A3%E0%B8%B4%E0%B8%AB%E0%B8%B2%E0%B8%A3%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%8B%E0%B9%88%E0%B8%AD%E0%B8%A1%E0%B8%9A%E0%B8%B3%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/"
+            }
+          ]
+        }
+      ],
+      "publicLinks": [
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%9A%E0%B8%A3%E0%B8%B4%E0%B8%AB%E0%B8%B2%E0%B8%A3%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%8B%E0%B9%88%E0%B8%AD%E0%B8%A1%E0%B8%9A%E0%B8%B3%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/#main-content",
+        "https://staymaint.com/",
+        "https://staymaint.com/pricing/",
+        "https://staymaint.com/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%9A%E0%B8%A3%E0%B8%B4%E0%B8%AB%E0%B8%B2%E0%B8%A3%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%8B%E0%B9%88%E0%B8%AD%E0%B8%A1%E0%B8%9A%E0%B8%B3%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/#how-it-works",
+        "https://staymaint.com/knowledge/",
+        "https://staymaint.com/th/knowledge/",
+        "https://staymaint.com/hotel-maintenance-software/",
+        "https://staymaint.com/hotel-engineering-management/",
+        "https://staymaint.com/preventive-maintenance-hotel/",
+        "https://staymaint.com/hotel-work-order-system/",
+        "https://staymaint.com/hotel-cmms/",
+        "https://staymaint.com/hotel-asset-management/",
+        "https://staymaint.com/hotel-maintenance-checklist/",
+        "https://staymaint.com/hotel-engineering-report/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B9%81%E0%B8%88%E0%B9%89%E0%B8%87%E0%B8%8B%E0%B9%88%E0%B8%AD%E0%B8%A1%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%9A%E0%B8%B3%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B8%A3%E0%B8%B1%E0%B8%81%E0%B8%A9%E0%B8%B2%E0%B9%80%E0%B8%8A%E0%B8%B4%E0%B8%87%E0%B8%9B%E0%B9%89%E0%B8%AD%E0%B8%87%E0%B8%81%E0%B8%B1%E0%B8%99%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%88%E0%B8%B1%E0%B8%94%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%88%E0%B8%B1%E0%B8%81%E0%B8%A3%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B2%E0%B8%A2%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%8A%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+        "https://staymaint.com/th/knowledge/",
+        "https://staymaint.com/contact/?intent=demo"
+      ],
+      "html_bytes": 103314,
+      "elapsed_ms": 66
+    },
+    {
+      "url": "https://staymaint.com/knowledge/",
+      "status": 200,
+      "title": "Hotel Engineering Knowledge Hub | StayMaint",
+      "description": "Hotel engineering guides, preventive maintenance plans, work-order workflows and maintenance KPI definitions with editable templates.",
+      "canonical": "https://staymaint.com/knowledge/",
+      "lang": "en",
+      "h1": [
+        "Hotel Engineering Knowledge Hub"
+      ],
+      "alternates": [
+        {
+          "locale": "en",
+          "href": "https://staymaint.com/knowledge/"
+        },
+        {
+          "locale": "th",
+          "href": "https://staymaint.com/th/knowledge/"
+        }
+      ],
+      "schemas": [
+        {
+          "@type": "WebPage",
+          "@id": "https://staymaint.com/knowledge/#page",
+          "url": "https://staymaint.com/knowledge/",
+          "name": "Hotel Engineering Knowledge Hub",
+          "description": "Practical hotel engineering guides, preventive maintenance plans, work-order workflows and KPI definitions with editable templates.",
+          "inLanguage": "en",
+          "isPartOf": {
+            "@id": "https://staymaint.com/#website"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "StayMaint",
+              "item": "https://staymaint.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Hotel Engineering Knowledge Hub",
+              "item": "https://staymaint.com/knowledge/"
+            }
+          ]
+        }
+      ],
+      "publicLinks": [
+        "https://staymaint.com/knowledge/#main-content",
+        "https://staymaint.com/",
+        "https://staymaint.com/knowledge/",
+        "https://staymaint.com/pricing/",
+        "https://staymaint.com/contact/?intent=demo",
+        "https://staymaint.com/th/knowledge/",
+        "https://staymaint.com/knowledge/hotel-preventive-maintenance-plan/",
+        "https://staymaint.com/knowledge/hotel-work-order-workflow/",
+        "https://staymaint.com/knowledge/hotel-maintenance-kpis/",
+        "https://staymaint.com/preventive-maintenance-hotel/",
+        "https://staymaint.com/hotel-work-order-system/",
+        "https://staymaint.com/hotel-asset-management/"
+      ],
+      "html_bytes": 45445,
+      "elapsed_ms": 80
+    },
+    {
+      "url": "https://staymaint.com/knowledge/hotel-preventive-maintenance-plan/",
+      "status": 200,
+      "title": "How to Build a Hotel Preventive Maintenance Plan | StayMaint",
+      "description": "Build a hotel preventive maintenance plan around an asset register, recurring procedures, technician ownership and recorded follow-up work.",
+      "canonical": "https://staymaint.com/knowledge/hotel-preventive-maintenance-plan/",
+      "lang": "en",
+      "h1": [
+        "How to Build a Hotel Preventive Maintenance Plan"
+      ],
+      "alternates": [
+        {
+          "locale": "en",
+          "href": "https://staymaint.com/knowledge/hotel-preventive-maintenance-plan/"
+        },
+        {
+          "locale": "th",
+          "href": "https://staymaint.com/th/knowledge/%E0%B8%A7%E0%B8%B2%E0%B8%87%E0%B9%81%E0%B8%9C%E0%B8%99%E0%B8%9A%E0%B8%B3%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B8%A3%E0%B8%B1%E0%B8%81%E0%B8%A9%E0%B8%B2%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/"
+        }
+      ],
+      "schemas": [
+        {
+          "@type": "Article",
+          "@id": "https://staymaint.com/knowledge/hotel-preventive-maintenance-plan/#page",
+          "url": "https://staymaint.com/knowledge/hotel-preventive-maintenance-plan/",
+          "name": "How to Build a Hotel Preventive Maintenance Plan",
+          "headline": "How to Build a Hotel Preventive Maintenance Plan",
+          "author": {
+            "@type": "Organization",
+            "name": "StayMaint",
+            "url": "https://staymaint.com"
+          },
+          "description": "Build a hotel preventive maintenance plan around an asset register, recurring procedures, technician ownership and recorded follow-up work.",
+          "inLanguage": "en",
+          "isPartOf": {
+            "@id": "https://staymaint.com/#website"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "StayMaint",
+              "item": "https://staymaint.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Knowledge Hub",
+              "item": "https://staymaint.com/knowledge/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "How to Build a Hotel Preventive Maintenance Plan",
+              "item": "https://staymaint.com/knowledge/hotel-preventive-maintenance-plan/"
+            }
+          ]
+        }
+      ],
+      "publicLinks": [
+        "https://staymaint.com/knowledge/hotel-preventive-maintenance-plan/#main-content",
+        "https://staymaint.com/",
+        "https://staymaint.com/knowledge/",
+        "https://staymaint.com/pricing/",
+        "https://staymaint.com/contact/?intent=demo",
+        "https://staymaint.com/",
+        "https://staymaint.com/knowledge/",
+        "https://staymaint.com/preventive-maintenance-hotel/",
+        "https://staymaint.com/hotel-maintenance-checklist/",
+        "https://staymaint.com/knowledge/hotel-maintenance-kpis/",
+        "https://staymaint.com/contact/?intent=demo"
+      ],
+      "html_bytes": 67814,
+      "elapsed_ms": 105
+    },
+    {
+      "url": "https://staymaint.com/knowledge/hotel-work-order-workflow/",
+      "status": 200,
+      "title": "A Hotel Maintenance Work Order Workflow for Shift Handover | StayMaint",
+      "description": "Follow a hotel maintenance work order from request to assignment, repair notes, completion evidence and shift handover using a practical workflow.",
+      "canonical": "https://staymaint.com/knowledge/hotel-work-order-workflow/",
+      "lang": "en",
+      "h1": [
+        "A Hotel Maintenance Work Order Workflow for Shift Handover"
+      ],
+      "alternates": [],
+      "schemas": [
+        {
+          "@type": "Article",
+          "@id": "https://staymaint.com/knowledge/hotel-work-order-workflow/#page",
+          "url": "https://staymaint.com/knowledge/hotel-work-order-workflow/",
+          "name": "A Hotel Maintenance Work Order Workflow for Shift Handover",
+          "headline": "A Hotel Maintenance Work Order Workflow for Shift Handover",
+          "author": {
+            "@type": "Organization",
+            "name": "StayMaint",
+            "url": "https://staymaint.com"
+          },
+          "description": "Follow a hotel maintenance work order from request to assignment, repair notes, completion evidence and shift handover using a practical workflow.",
+          "inLanguage": "en",
+          "isPartOf": {
+            "@id": "https://staymaint.com/#website"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "StayMaint",
+              "item": "https://staymaint.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Knowledge Hub",
+              "item": "https://staymaint.com/knowledge/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "A Hotel Maintenance Work Order Workflow for Shift Handover",
+              "item": "https://staymaint.com/knowledge/hotel-work-order-workflow/"
+            }
+          ]
+        }
+      ],
+      "publicLinks": [
+        "https://staymaint.com/knowledge/hotel-work-order-workflow/#main-content",
+        "https://staymaint.com/",
+        "https://staymaint.com/knowledge/",
+        "https://staymaint.com/pricing/",
+        "https://staymaint.com/contact/?intent=demo",
+        "https://staymaint.com/",
+        "https://staymaint.com/knowledge/",
+        "https://staymaint.com/hotel-work-order-system/",
+        "https://staymaint.com/hotel-maintenance-software/",
+        "https://staymaint.com/knowledge/hotel-maintenance-kpis/",
+        "https://staymaint.com/contact/?intent=demo"
+      ],
+      "html_bytes": 64966,
+      "elapsed_ms": 130
+    },
+    {
+      "url": "https://staymaint.com/knowledge/hotel-maintenance-kpis/",
+      "status": 200,
+      "title": "Hotel Maintenance KPIs and How to Define Them | StayMaint",
+      "description": "Define hotel maintenance completion, backlog and PM compliance consistently before comparing months, years or engineering teams.",
+      "canonical": "https://staymaint.com/knowledge/hotel-maintenance-kpis/",
+      "lang": "en",
+      "h1": [
+        "Hotel Maintenance KPIs and How to Define Them"
+      ],
+      "alternates": [],
+      "schemas": [
+        {
+          "@type": "Article",
+          "@id": "https://staymaint.com/knowledge/hotel-maintenance-kpis/#page",
+          "url": "https://staymaint.com/knowledge/hotel-maintenance-kpis/",
+          "name": "Hotel Maintenance KPIs and How to Define Them",
+          "headline": "Hotel Maintenance KPIs and How to Define Them",
+          "author": {
+            "@type": "Organization",
+            "name": "StayMaint",
+            "url": "https://staymaint.com"
+          },
+          "description": "Define hotel maintenance completion, backlog and PM compliance consistently before comparing months, years or engineering teams.",
+          "inLanguage": "en",
+          "isPartOf": {
+            "@id": "https://staymaint.com/#website"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "StayMaint",
+              "item": "https://staymaint.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Knowledge Hub",
+              "item": "https://staymaint.com/knowledge/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Hotel Maintenance KPIs and How to Define Them",
+              "item": "https://staymaint.com/knowledge/hotel-maintenance-kpis/"
+            }
+          ]
+        }
+      ],
+      "publicLinks": [
+        "https://staymaint.com/knowledge/hotel-maintenance-kpis/#main-content",
+        "https://staymaint.com/",
+        "https://staymaint.com/knowledge/",
+        "https://staymaint.com/pricing/",
+        "https://staymaint.com/contact/?intent=demo",
+        "https://staymaint.com/",
+        "https://staymaint.com/knowledge/",
+        "https://staymaint.com/hotel-engineering-report/",
+        "https://staymaint.com/hotel-cmms/",
+        "https://staymaint.com/knowledge/hotel-preventive-maintenance-plan/",
+        "https://staymaint.com/contact/?intent=demo"
+      ],
+      "html_bytes": 64481,
+      "elapsed_ms": 69
+    },
+    {
+      "url": "https://staymaint.com/th/knowledge/",
+      "status": 200,
+      "title": "คู่มืองานช่างและบำรุงรักษาโรงแรม | StayMaint",
+      "description": "แนวทางจัดแผน PM ส่งต่องาน และทบทวนข้อมูลฝ่ายช่าง พร้อมแม่แบบสำหรับปรับใช้ในโรงแรม",
+      "canonical": "https://staymaint.com/th/knowledge/",
+      "lang": "th",
+      "h1": [
+        "คู่มืองานช่างและบำรุงรักษาโรงแรม"
+      ],
+      "alternates": [
+        {
+          "locale": "en",
+          "href": "https://staymaint.com/knowledge/"
+        },
+        {
+          "locale": "th",
+          "href": "https://staymaint.com/th/knowledge/"
+        }
+      ],
+      "schemas": [
+        {
+          "@type": "WebPage",
+          "@id": "https://staymaint.com/th/knowledge/#page",
+          "url": "https://staymaint.com/th/knowledge/",
+          "name": "คู่มืองานช่างและบำรุงรักษาโรงแรม",
+          "description": "แนวทางจัดแผน PM ส่งต่องาน และทบทวนข้อมูลฝ่ายช่าง พร้อมแม่แบบเริ่มต้นสำหรับปรับใช้ในโรงแรม",
+          "inLanguage": "th",
+          "isPartOf": {
+            "@id": "https://staymaint.com/#website"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "StayMaint",
+              "item": "https://staymaint.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "คู่มืองานช่างและบำรุงรักษาโรงแรม",
+              "item": "https://staymaint.com/th/knowledge/"
+            }
+          ]
+        }
+      ],
+      "publicLinks": [
+        "https://staymaint.com/th/knowledge/#main-content",
+        "https://staymaint.com/",
+        "https://staymaint.com/th/knowledge/",
+        "https://staymaint.com/pricing/",
+        "https://staymaint.com/contact/?intent=demo",
+        "https://staymaint.com/knowledge/",
+        "https://staymaint.com/th/knowledge/%E0%B8%A7%E0%B8%B2%E0%B8%87%E0%B9%81%E0%B8%9C%E0%B8%99%E0%B8%9A%E0%B8%B3%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B8%A3%E0%B8%B1%E0%B8%81%E0%B8%A9%E0%B8%B2%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%9A%E0%B8%B3%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B8%A3%E0%B8%B1%E0%B8%81%E0%B8%A9%E0%B8%B2%E0%B9%80%E0%B8%8A%E0%B8%B4%E0%B8%87%E0%B8%9B%E0%B9%89%E0%B8%AD%E0%B8%87%E0%B8%81%E0%B8%B1%E0%B8%99%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+        "https://staymaint.com/hotel-work-order-system/",
+        "https://staymaint.com/hotel-asset-management/"
+      ],
+      "html_bytes": 52241,
+      "elapsed_ms": 61
+    },
+    {
+      "url": "https://staymaint.com/th/knowledge/วางแผนบำรุงรักษาโรงแรม/",
+      "status": 200,
+      "title": "วิธีวางแผนบำรุงรักษาโรงแรมให้เชื่อมกับงานของทีมช่าง | StayMaint",
+      "description": "เริ่มทำแผน PM โรงแรมจากทะเบียนเครื่องจักร ขั้นตอนที่ได้รับอนุมัติ รอบงาน ผู้รับผิดชอบ และการติดตามข้อบกพร่อง พร้อมแม่แบบ CSV",
+      "canonical": "https://staymaint.com/th/knowledge/%E0%B8%A7%E0%B8%B2%E0%B8%87%E0%B9%81%E0%B8%9C%E0%B8%99%E0%B8%9A%E0%B8%B3%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B8%A3%E0%B8%B1%E0%B8%81%E0%B8%A9%E0%B8%B2%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+      "lang": "th",
+      "h1": [
+        "วิธีวางแผนบำรุงรักษาโรงแรมให้เชื่อมกับงานของทีมช่าง"
+      ],
+      "alternates": [
+        {
+          "locale": "en",
+          "href": "https://staymaint.com/knowledge/hotel-preventive-maintenance-plan/"
+        },
+        {
+          "locale": "th",
+          "href": "https://staymaint.com/th/knowledge/%E0%B8%A7%E0%B8%B2%E0%B8%87%E0%B9%81%E0%B8%9C%E0%B8%99%E0%B8%9A%E0%B8%B3%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B8%A3%E0%B8%B1%E0%B8%81%E0%B8%A9%E0%B8%B2%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/"
+        }
+      ],
+      "schemas": [
+        {
+          "@type": "Article",
+          "@id": "https://staymaint.com/th/knowledge/%E0%B8%A7%E0%B8%B2%E0%B8%87%E0%B9%81%E0%B8%9C%E0%B8%99%E0%B8%9A%E0%B8%B3%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B8%A3%E0%B8%B1%E0%B8%81%E0%B8%A9%E0%B8%B2%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/#page",
+          "url": "https://staymaint.com/th/knowledge/%E0%B8%A7%E0%B8%B2%E0%B8%87%E0%B9%81%E0%B8%9C%E0%B8%99%E0%B8%9A%E0%B8%B3%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B8%A3%E0%B8%B1%E0%B8%81%E0%B8%A9%E0%B8%B2%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+          "name": "วิธีวางแผนบำรุงรักษาโรงแรมให้เชื่อมกับงานของทีมช่าง",
+          "headline": "วิธีวางแผนบำรุงรักษาโรงแรมให้เชื่อมกับงานของทีมช่าง",
+          "author": {
+            "@type": "Organization",
+            "name": "StayMaint",
+            "url": "https://staymaint.com"
+          },
+          "description": "เริ่มทำแผน PM โรงแรมจากทะเบียนเครื่องจักร ขั้นตอนที่ได้รับอนุมัติ รอบงาน ผู้รับผิดชอบ และการติดตามข้อบกพร่อง พร้อมแม่แบบ CSV",
+          "inLanguage": "th",
+          "isPartOf": {
+            "@id": "https://staymaint.com/#website"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "StayMaint",
+              "item": "https://staymaint.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "คู่มืองานช่างโรงแรม",
+              "item": "https://staymaint.com/th/knowledge/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "วิธีวางแผนบำรุงรักษาโรงแรมให้เชื่อมกับงานของทีมช่าง",
+              "item": "https://staymaint.com/th/knowledge/%E0%B8%A7%E0%B8%B2%E0%B8%87%E0%B9%81%E0%B8%9C%E0%B8%99%E0%B8%9A%E0%B8%B3%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B8%A3%E0%B8%B1%E0%B8%81%E0%B8%A9%E0%B8%B2%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/"
+            }
+          ]
+        }
+      ],
+      "publicLinks": [
+        "https://staymaint.com/th/knowledge/%E0%B8%A7%E0%B8%B2%E0%B8%87%E0%B9%81%E0%B8%9C%E0%B8%99%E0%B8%9A%E0%B8%B3%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B8%A3%E0%B8%B1%E0%B8%81%E0%B8%A9%E0%B8%B2%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/#main-content",
+        "https://staymaint.com/",
+        "https://staymaint.com/th/knowledge/",
+        "https://staymaint.com/pricing/",
+        "https://staymaint.com/contact/?intent=demo",
+        "https://staymaint.com/",
+        "https://staymaint.com/th/knowledge/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%9A%E0%B8%B3%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B8%A3%E0%B8%B1%E0%B8%81%E0%B8%A9%E0%B8%B2%E0%B9%80%E0%B8%8A%E0%B8%B4%E0%B8%87%E0%B8%9B%E0%B9%89%E0%B8%AD%E0%B8%87%E0%B8%81%E0%B8%B1%E0%B8%99%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+        "https://staymaint.com/th/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%88%E0%B8%B1%E0%B8%94%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%88%E0%B8%B1%E0%B8%81%E0%B8%A3%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1/",
+        "https://staymaint.com/knowledge/hotel-maintenance-kpis/",
+        "https://staymaint.com/contact/?intent=demo"
+      ],
+      "html_bytes": 81605,
+      "elapsed_ms": 91
+    }
+  ],
+  "probes": [
+    {
+      "path": "/__seo-regression-missing/",
+      "streamed_redirect": false,
+      "status": 404,
+      "noindex": true,
+      "location": null
+    },
+    {
+      "path": "/knowledge/missing/",
+      "streamed_redirect": false,
+      "status": 404,
+      "noindex": true,
+      "location": null
+    },
+    {
+      "path": "/auth/login/",
+      "streamed_redirect": false,
+      "status": 200,
+      "noindex": true,
+      "location": null
+    },
+    {
+      "path": "/offline/",
+      "streamed_redirect": false,
+      "status": 200,
+      "noindex": true,
+      "location": null
+    },
+    {
+      "path": "/demo/",
+      "streamed_redirect": false,
+      "status": 200,
+      "noindex": true,
+      "location": null
+    },
+    {
+      "path": "/dashboard/jobs-report/",
+      "streamed_redirect": false,
+      "status": 307,
+      "noindex": false,
+      "location": "https://staymaint.com/auth/login?redirect=%2Fdashboard%2Fjobs-report%2F"
+    },
+    {
+      "path": "/platform/",
+      "streamed_redirect": true,
+      "status": 200,
+      "noindex": true,
+      "location": null
+    },
+    {
+      "path": "/api/v1/jobs/",
+      "streamed_redirect": false,
+      "status": 401,
+      "noindex": false,
+      "location": null
+    },
+    {
+      "path": "/api/v1/platform/summary/",
+      "streamed_redirect": false,
+      "status": 401,
+      "noindex": false,
+      "location": null
+    }
+  ],
+  "caveat": "HTTP/HTML audit only. Index coverage, rankings and field Core Web Vitals require Search Console/CrUX data."
+}

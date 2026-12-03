@@ -1,0 +1,376 @@
+time="2026-12-03T08:36:03Z" level=warning msg="The \"GMAIL_CLIENT_ID\" variable is not set. Defaulting to a blank string."
+time="2026-12-03T08:36:03Z" level=warning msg="The \"DAILY_SUMMARY_RECIPIENTS\" variable is not set. Defaulting to a blank string."
+time="2026-12-03T08:36:03Z" level=warning msg="The \"GMAIL_REFRESH_TOKEN\" variable is not set. Defaulting to a blank string."
+time="2026-12-03T08:36:03Z" level=warning msg="The \"GMAIL_CLIENT_SECRET\" variable is not set. Defaulting to a blank string."
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.54kB done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 4.18kB done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:20-alpine
+#3 DONE 1.3s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 129B done
+#4 DONE 0.0s
+
+#5 [base 1/4] FROM docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 176.78MB 1.0s done
+#6 DONE 1.0s
+
+#7 [base 2/4] RUN apk add --no-cache libc6-compat ca-certificates && update-ca-certificates
+#7 CACHED
+
+#8 [base 3/4] WORKDIR /app
+#8 CACHED
+
+#9 [base 4/4] RUN addgroup --system --gid 1001 nodejs && adduser --system --uid 1001 --ingroup nodejs nextjs
+#9 CACHED
+
+#10 [deps 1/3] COPY . .
+#10 DONE 0.6s
+
+#11 [deps 2/3] RUN if [ -d "/app/frontend/Lastnext" ]; then         cp -a /app/frontend/Lastnext/. /app/;     fi
+#11 DONE 0.3s
+
+#12 [deps 3/3] RUN npm config delete proxy && npm config delete https-proxy &&     npm install --legacy-peer-deps --no-audit --no-fund
+#12 6.163 npm warn deprecated rimraf@2.7.1: Rimraf versions prior to v4 are no longer supported
+#12 6.861 npm warn deprecated lodash.isequal@4.5.0: This package is deprecated. Use require('node:util').isDeepStrictEqual instead.
+#12 6.986 npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
+#12 7.117 npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+#12 8.274 npm warn deprecated fstream@1.0.12: This package is no longer supported.
+#12 8.359 npm warn deprecated @types/jspdf@2.0.0: This is a stub types definition. jspdf provides its own type definitions, so you do not need this installed.
+#12 9.830 npm warn deprecated uuid@8.3.2: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
+#12 22.31 
+#12 22.31 added 575 packages in 21s
+#12 22.32 npm notice
+#12 22.32 npm notice New major version of npm available! 10.8.2 -> 12.2.3
+#12 22.32 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#12 22.32 npm notice To update run: npm install -g npm@12.2.3
+#12 22.32 npm notice
+#12 DONE 22.7s
+
+#13 [builder 1/7] COPY --from=deps /app/node_modules ./node_modules
+#13 CACHED
+
+#14 [builder 2/7] COPY --from=deps /app/package-lock.json ./package-lock.json
+#14 CACHED
+
+#15 [builder 3/7] COPY . .
+#15 DONE 1.1s
+
+#16 [builder 4/7] RUN if [ -d "/app/frontend/Lastnext" ]; then         cp -a /app/frontend/Lastnext/. /app/;     fi
+#16 DONE 0.3s
+
+#17 [builder 5/7] RUN echo "📁 Verifying source code..." &&     if [ -d "app" ] || [ -d "components" ] || [ -d "lib" ] || [ -f "next.config.js" ]; then         echo "✅ Source code structure verified";     else         echo "⚠️  Source code structure may be incomplete";     fi
+#17 0.264 📁 Verifying source code...
+#17 0.264 ✅ Source code structure verified
+#17 DONE 0.3s
+
+#18 [builder 6/7] RUN npm run build
+#18 0.945 
+#18 0.945 > pcms-frontend@0.2.0 build
+#18 0.945 > next build
+#18 0.945 
+#18 2.258    ▲ Next.js 15.5.29
+#18 2.259    - Experiments (use with caution):
+#18 2.259      · serverActions
+#18 2.259      ✓ webpackBuildWorker
+#18 2.259      ✓ webpackMemoryOptimizations
+#18 2.259 
+#18 2.384    Creating an optimized production build ...
+#18 703.3  ✓ Compiled successfully in 11.6min
+#18 703.3    Skipping linting
+#18 703.3    Checking validity of types ...
+#18 752.3    Collecting page data ...
+#18 769.0    Generating static pages (0/105) ...
+#18 770.7    Generating static pages (26/105) 
+#18 771.6    Generating static pages (52/105) 
+#18 773.9    Generating static pages (78/105) 
+#18 774.5 auth_session_diagnostic {
+#18 774.5   auth0_session_cookie_present: 'no',
+#18 774.5   auth0_session_cookie_bytes: 0,
+#18 774.5   session_open_succeeded: 'no',
+#18 774.5   required_user_id_present: 'no',
+#18 774.5   access_token_present: 'no',
+#18 774.5   access_token_expired: 'no',
+#18 774.5   server_session_lookup: 'failed'
+#18 774.5 }
+#18 774.5 auth_session_diagnostic {
+#18 774.5   auth0_session_cookie_present: 'no',
+#18 774.5   auth0_session_cookie_bytes: 0,
+#18 774.5   session_open_succeeded: 'no',
+#18 774.5   required_user_id_present: 'no',
+#18 774.5   access_token_present: 'no',
+#18 774.5   access_token_expired: 'no',
+#18 774.5   server_session_lookup: 'failed'
+#18 774.5 }
+#18 774.5 auth_session_diagnostic {
+#18 774.5   auth0_session_cookie_present: 'no',
+#18 774.5   auth0_session_cookie_bytes: 0,
+#18 774.5   session_open_succeeded: 'no',
+#18 774.5   required_user_id_present: 'no',
+#18 774.5   access_token_present: 'no',
+#18 774.5   access_token_expired: 'no',
+#18 774.5   server_session_lookup: 'failed'
+#18 774.5 }
+#18 774.5 auth_session_diagnostic {
+#18 774.5   auth0_session_cookie_present: 'no',
+#18 774.5   auth0_session_cookie_bytes: 0,
+#18 774.5   session_open_succeeded: 'no',
+#18 774.5   required_user_id_present: 'no',
+#18 774.5   access_token_present: 'no',
+#18 774.5   access_token_expired: 'no',
+#18 774.5   server_session_lookup: 'failed'
+#18 774.5 }
+#18 774.5 auth_server_session_unavailable { reason: 'store_unavailable' }
+#18 774.5 auth_server_session_unavailable { reason: 'store_unavailable' }
+#18 774.5 auth_server_session_unavailable { reason: 'store_unavailable' }
+#18 774.5 auth_server_session_unavailable { reason: 'store_unavailable' }
+#18 774.5 auth_server_session_unavailable { reason: 'store_unavailable' }
+#18 774.8 auth_session_diagnostic {
+#18 774.8   auth0_session_cookie_present: 'no',
+#18 774.8   auth0_session_cookie_bytes: 0,
+#18 774.8   session_open_succeeded: 'no',
+#18 774.8   required_user_id_present: 'no',
+#18 774.8   access_token_present: 'no',
+#18 774.8   access_token_expired: 'no',
+#18 774.8   server_session_lookup: 'failed'
+#18 774.8 }
+#18 774.8  ✓ Generating static pages (105/105)
+#18 777.6    Finalizing page optimization ...
+#18 777.6    Collecting build traces ...
+#18 795.9 
+#18 795.9 Route (app)                                                    Size  First Load JS
+#18 795.9 ┌ ƒ /                                                       19.3 kB         186 kB
+#18 795.9 ├ ƒ /_not-found                                                1 kB         104 kB
+#18 795.9 ├ ● /[slug]                                                  2.2 kB         114 kB
+#18 795.9 ├   ├ /hotel-maintenance-software
+#18 795.9 ├   ├ /hotel-engineering-management
+#18 795.9 ├   ├ /preventive-maintenance-hotel
+#18 795.9 ├   └ [+5 more paths]
+#18 795.9 ├ ƒ /ai-chat                                                3.69 kB         218 kB
+#18 795.9 ├ ƒ /api/areas                                                337 B         103 kB
+#18 795.9 ├ ƒ /api/areas/[areaId]                                       337 B         103 kB
+#18 795.9 ├ ƒ /api/auth                                                 337 B         103 kB
+#18 795.9 ├ ƒ /api/auth/[...auth0]                                      337 B         103 kB
+#18 795.9 ├ ƒ /api/auth/callback                                        337 B         103 kB
+#18 795.9 ├ ƒ /api/auth/error                                           337 B         103 kB
+#18 795.9 ├ ƒ /api/auth/login                                           337 B         103 kB
+#18 795.9 ├ ƒ /api/auth/logout                                          337 B         103 kB
+#18 795.9 ├ ƒ /api/auth/onboarding/complete                             337 B         103 kB
+#18 795.9 ├ ƒ /api/auth/onboarding/properties                           337 B         103 kB
+#18 795.9 ├ ƒ /api/auth/password/forgot                                 337 B         103 kB
+#18 795.9 ├ ƒ /api/auth/password/reset                                  337 B         103 kB
+#18 795.9 ├ ƒ /api/auth/session-compat                                  337 B         103 kB
+#18 795.9 ├ ƒ /api/auth/token                                           337 B         103 kB
+#18 795.9 ├ ƒ /api/auth/token/refresh                                   337 B         103 kB
+#18 795.9 ├ ƒ /api/billing/[action]                                     337 B         103 kB
+#18 795.9 ├ ƒ /api/contact                                              337 B         103 kB
+#18 795.9 ├ ƒ /api/dashboard/summary                                    337 B         103 kB
+#18 795.9 ├ ƒ /api/demo                                                 337 B         103 kB
+#18 795.9 ├ ƒ /api/demo/[jobId]                                         337 B         103 kB
+#18 795.9 ├ ƒ /api/demo/[jobId]/comments                                337 B         103 kB
+#18 795.9 ├ ƒ /api/demo/documents/[documentId]                          337 B         103 kB
+#18 795.9 ├ ƒ /api/demo/email-preview                                   337 B         103 kB
+#18 795.9 ├ ƒ /api/demo/images/[imageId]                                337 B         103 kB
+#18 795.9 ├ ƒ /api/demo/reset                                           337 B         103 kB
+#18 795.9 ├ ƒ /api/floorplans/[propertyId]                              337 B         103 kB
+#18 795.9 ├ ƒ /api/health                                               337 B         103 kB
+#18 795.9 ├ ƒ /api/invitations/[...path]                                337 B         103 kB
+#18 795.9 ├ ƒ /api/jobs                                                 337 B         103 kB
+#18 795.9 ├ ƒ /api/jobs/[jobId]                                         337 B         103 kB
+#18 795.9 ├ ƒ /api/jobs/[jobId]/assignment-candidates                   337 B         103 kB
+#18 795.9 ├ ƒ /api/jobs/[jobId]/comments                                337 B         103 kB
+#18 795.9 ├ ƒ /api/jobs/[jobId]/documents/[documentId]                  337 B         103 kB
+#18 795.9 ├ ƒ /api/jobs/dashboard                                       337 B         103 kB
+#18 795.9 ├ ƒ /api/jobs/my-jobs                                         337 B         103 kB
+#18 795.9 ├ ƒ /api/jobs/pending-images                                  337 B         103 kB
+#18 795.9 ├ ƒ /api/jobs/report-csv                                      337 B         103 kB
+#18 795.9 ├ ƒ /api/machines                                             337 B         103 kB
+#18 795.9 ├ ƒ /api/preventive-maintenance                               337 B         103 kB
+#18 795.9 ├ ƒ /api/preventive-maintenance/[pm_id]/complete              337 B         103 kB
+#18 795.9 ├ ƒ /api/preventive-maintenance/stats                         337 B         103 kB
+#18 795.9 ├ ƒ /api/profile/[userId]                                     337 B         103 kB
+#18 795.9 ├ ƒ /api/profile/me                                           337 B         103 kB
+#18 795.9 ├ ƒ /api/properties                                           337 B         103 kB
+#18 795.9 ├ ƒ /api/properties/[propertyId]                              337 B         103 kB
+#18 795.9 ├ ƒ /api/proxy-image                                          337 B         103 kB
+#18 795.9 ├ ƒ /api/rooms                                                337 B         103 kB
+#18 795.9 ├ ƒ /api/rooms/[roomId]                                       337 B         103 kB
+#18 795.9 ├ ƒ /api/search                                               337 B         103 kB
+#18 795.9 ├ ƒ /api/topics                                               337 B         103 kB
+#18 795.9 ├ ƒ /api/user-profiles                                        337 B         103 kB
+#18 795.9 ├ ƒ /api/users                                                337 B         103 kB
+#18 795.9 ├ ƒ /api/users/detailed                                       337 B         103 kB
+#18 795.9 ├ ƒ /api/utility/consumption                                  337 B         103 kB
+#18 795.9 ├ ƒ /api/v1/[...path]                                         337 B         103 kB
+#18 795.9 ├ ƒ /auth/access-pending                                    7.55 kB         123 kB
+#18 795.9 ├ ƒ /auth/error                                             1.72 kB         108 kB
+#18 795.9 ├ ƒ /auth/forgot-password                                   4.48 kB         138 kB
+#18 795.9 ├ ƒ /auth/login                                               12 kB         135 kB
+#18 795.9 ├ ƒ /auth/logout                                            4.24 kB         119 kB
+#18 795.9 ├ ƒ /auth/onboarding                                          337 B         103 kB
+#18 795.9 ├ ƒ /auth/register                                           2.1 kB         117 kB
+#18 795.9 ├ ƒ /auth/reset-password                                    4.71 kB         138 kB
+#18 795.9 ├ ƒ /auth/signin                                              522 B         103 kB
+#18 795.9 ├ ƒ /contact                                                9.96 kB         163 kB
+#18 795.9 ├ ƒ /dashboard                                              41.4 kB         666 kB
+#18 795.9 ├ ƒ /dashboard/areas                                        12.2 kB         218 kB
+#18 795.9 ├ ƒ /dashboard/billing                                        337 B         103 kB
+#18 795.9 ├ ƒ /dashboard/chartdashboad                                  337 B         103 kB
+#18 795.9 ├ ƒ /dashboard/chartdashboard                               5.49 kB         279 kB
+#18 795.9 ├ ƒ /dashboard/create-job                                   18.9 kB         292 kB
+#18 795.9 ├ ƒ /dashboard/createJob                                      337 B         103 kB
+#18 795.9 ├ ƒ /dashboard/floor-plan                                   6.88 kB         162 kB
+#18 795.9 ├ ƒ /dashboard/inventory                                    21.6 kB         249 kB
+#18 795.9 ├ ƒ /dashboard/jobs                                         14.1 kB         194 kB
+#18 795.9 ├ ƒ /dashboard/jobs-report                                  34.2 kB         556 kB
+#18 795.9 ├ ƒ /dashboard/jobs/[jobId]                                 15.8 kB         230 kB
+#18 795.9 ├ ƒ /dashboard/jobs/[jobId]/edit                            7.46 kB         163 kB
+#18 795.9 ├ ƒ /dashboard/jobs/[jobId]/print                           13.6 kB         182 kB
+#18 795.9 ├ ƒ /dashboard/jobs/by-area                                 10.4 kB         183 kB
+#18 795.9 ├ ƒ /dashboard/jobs/by-topic                                5.11 kB         407 kB
+#18 795.9 ├ ƒ /dashboard/machines                                     13.1 kB         233 kB
+#18 795.9 ├ ƒ /dashboard/machines/[machine_id]                          15 kB         180 kB
+#18 795.9 ├ ƒ /dashboard/maintenance-tasks                             8.5 kB         202 kB
+#18 795.9 ├ ƒ /dashboard/maintenance-tasks/[id]                       10.6 kB         203 kB
+#18 795.9 ├ ƒ /dashboard/maintenance-tasks/create                     4.66 kB         119 kB
+#18 795.9 ├ ƒ /dashboard/my-jobs                                      17.3 kB         294 kB
+#18 795.9 ├ ƒ /dashboard/myJobs                                         337 B         103 kB
+#18 795.9 ├ ƒ /dashboard/Preventive_maintenance                         337 B         103 kB
+#18 795.9 ├ ƒ /dashboard/preventive-maintenance                       15.4 kB         212 kB
+#18 795.9 ├ ƒ /dashboard/preventive-maintenance/[pm_id]               18.9 kB         230 kB
+#18 795.9 ├ ƒ /dashboard/preventive-maintenance/create                20.8 kB         230 kB
+#18 795.9 ├ ƒ /dashboard/preventive-maintenance/dashboard             13.2 kB         209 kB
+#18 795.9 ├ ƒ /dashboard/preventive-maintenance/edit/[pm_id]          9.35 kB         208 kB
+#18 795.9 ├ ƒ /dashboard/preventive-maintenance/plans                 10.1 kB         205 kB
+#18 795.9 ├ ƒ /dashboard/preventive-maintenance/plans/[plan_id]/edit    153 B         201 kB
+#18 795.9 ├ ƒ /dashboard/preventive-maintenance/plans/create            154 B         201 kB
+#18 795.9 ├ ƒ /dashboard/preventive-maintenance/schedule              14.6 kB         170 kB
+#18 795.9 ├ ƒ /dashboard/profile                                      12.3 kB         143 kB
+#18 795.9 ├ ƒ /dashboard/profile/edit/[id]                            8.83 kB         135 kB
+#18 795.9 ├ ƒ /dashboard/properties                                   5.82 kB         184 kB
+#18 795.9 ├ ƒ /dashboard/rooms                                        5.61 kB         179 kB
+#18 795.9 ├ ƒ /dashboard/rooms/[room_id]                              10.2 kB         174 kB
+#18 795.9 ├ ƒ /dashboard/rooms/by-topics                              9.67 kB         155 kB
+#18 795.9 ├ ƒ /dashboard/rooms/topic-mismatch                         14.1 kB         159 kB
+#18 795.9 ├ ƒ /dashboard/search                                       13.1 kB         182 kB
+#18 795.9 ├ ƒ /dashboard/settings/billing                             10.5 kB         196 kB
+#18 795.9 ├ ƒ /dashboard/settings/billing/success                     5.48 kB         159 kB
+#18 795.9 ├ ƒ /dashboard/settings/users                               19.6 kB         210 kB
+#18 795.9 ├ ƒ /dashboard/unauthorized                                   166 B         106 kB
+#18 795.9 ├ ƒ /dashboard/utility-consumption                          7.27 kB         281 kB
+#18 795.9 ├ ƒ /demo                                                   10.2 kB         174 kB
+#18 795.9 ├ ƒ /demo/create-job                                        10.3 kB         171 kB
+#18 795.9 ├ ƒ /demo/email-reports                                     6.11 kB         156 kB
+#18 795.9 ├ ƒ /demo/jobs                                                152 B         186 kB
+#18 795.9 ├ ƒ /demo/jobs/[jobId]                                      12.7 kB         187 kB
+#18 795.9 ├ ƒ /demo/my-jobs                                             152 B         186 kB
+#18 795.9 ├ ƒ /demo/report                                            10.9 kB         293 kB
+#18 795.9 ├ ƒ /demo/rooms                                             11.9 kB         165 kB
+#18 795.9 ├ ƒ /invitations/accept                                     11.8 kB         137 kB
+#18 795.9 ├ ƒ /knowledge                                               2.2 kB         114 kB
+#18 795.9 ├ ● /knowledge/[slug]                                        2.2 kB         114 kB
+#18 795.9 ├   ├ /knowledge/hotel-preventive-maintenance-plan
+#18 795.9 ├   ├ /knowledge/hotel-work-order-workflow
+#18 795.9 ├   └ /knowledge/hotel-maintenance-kpis
+#18 795.9 ├ ƒ /login                                                  2.47 kB         114 kB
+#18 795.9 ├ ƒ /offline                                                2.62 kB         117 kB
+#18 795.9 ├ ƒ /platform                                                 980 B         112 kB
+#18 795.9 ├ ƒ /platform/subscriptions                                   980 B         112 kB
+#18 795.9 ├ ƒ /platform/tenants                                         978 B         112 kB
+#18 795.9 ├ ƒ /platform/tenants/[tenantId]                            8.72 kB         133 kB
+#18 795.9 ├ ƒ /platform/usage                                           980 B         112 kB
+#18 795.9 ├ ƒ /platform/webhook-events                                  980 B         112 kB
+#18 795.9 ├ ƒ /pricing                                                2.17 kB         108 kB
+#18 795.9 ├ ƒ /report/[propertyId]/[roomId]                           5.76 kB         117 kB
+#18 795.9 ├ ○ /robots.txt                                               337 B         103 kB
+#18 795.9 ├ ○ /sitemap.xml                                              337 B         103 kB
+#18 795.9 ├ ● /th/[slug]                                               2.2 kB         114 kB
+#18 795.9 ├   ├ /th/ระบบบำรุงรักษาเชิงป้องกันโรงแรม
+#18 795.9 ├   ├ /th/ระบบจัดการเครื่องจักรโรงแรม
+#18 795.9 ├   ├ /th/รายงานงานช่างโรงแรม
+#18 795.9 ├   └ [+2 more paths]
+#18 795.9 ├ ƒ /th/knowledge                                            2.2 kB         114 kB
+#18 795.9 └ ● /th/knowledge/[slug]                                     2.2 kB         114 kB
+#18 795.9     └ /th/knowledge/วางแผนบำรุงรักษาโรงแรม
+#18 795.9 + First Load JS shared by all                                103 kB
+#18 795.9   ├ chunks/1255-d12e3b20009f42f0.js                         46.3 kB
+#18 795.9   ├ chunks/4bd1b696-100b9d70ed4e49c1.js                     54.2 kB
+#18 795.9   └ other shared chunks (total)                             2.26 kB
+#18 795.9 
+#18 795.9 
+#18 795.9 ƒ Middleware                                                36.5 kB
+#18 795.9 
+#18 795.9 ○  (Static)   prerendered as static content
+#18 795.9 ●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+#18 795.9 ƒ  (Dynamic)  server-rendered on demand
+#18 795.9 
+#18 796.0 npm notice
+#18 796.0 npm notice New major version of npm available! 10.8.2 -> 12.2.3
+#18 796.0 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#18 796.0 npm notice To update run: npm install -g npm@12.2.3
+#18 796.0 npm notice
+#18 DONE 796.0s
+
+#19 [builder 7/7] RUN npm prune --omit=dev && npm cache clean --force && rm -rf /tmp/.npm /root/.npm
+#19 10.88 
+#19 10.88 added 68 packages, and audited 608 packages in 10s
+#19 10.88 
+#19 10.88 158 packages are looking for funding
+#19 10.88   run `npm fund` for details
+#19 10.98 
+#19 10.98 18 vulnerabilities (7 moderate, 10 high, 1 critical)
+#19 10.98 
+#19 10.98 To address issues that do not require attention, run:
+#19 10.98   npm audit fix
+#19 10.98 
+#19 10.98 To address all issues possible (including breaking changes), run:
+#19 10.98   npm audit fix --force
+#19 10.98 
+#19 10.98 Some issues need review, and may require choosing
+#19 10.98 a different dependency.
+#19 10.98 
+#19 10.98 Run `npm audit` for details.
+#19 11.21 npm warn using --force Recommended protections disabled.
+#19 DONE 12.0s
+
+#20 [runner  4/10] RUN addgroup --system --gid 1001 nodejs && adduser --system --uid 1001 --ingroup nodejs nextjs
+#20 CACHED
+
+#21 [runner  5/10] COPY --from=builder --chown=nextjs:nodejs /app/package.json ./package.json
+#21 DONE 0.1s
+
+#22 [runner  6/10] COPY --from=builder --chown=nextjs:nodejs /app/node_modules ./node_modules
+#22 DONE 19.0s
+
+#23 [runner  7/10] COPY --from=builder --chown=nextjs:nodejs /app/.next ./.next
+#23 DONE 3.4s
+
+#24 [runner  8/10] COPY --from=builder --chown=nextjs:nodejs /app/public ./public
+#24 DONE 0.2s
+
+#25 [runner  9/10] COPY --from=builder --chown=nextjs:nodejs /app/app/entrypoint.sh /entrypoint.sh
+#25 DONE 0.1s
+
+#26 [runner 10/10] RUN chmod +x /entrypoint.sh
+#26 DONE 0.4s
+
+#27 exporting to image
+#27 exporting layers
+#27 exporting layers 18.7s done
+#27 writing image sha256:74713e5ec01124fab22b3e4524c2462bc4b1a8a047e15f15a4a28844145bd3ab
+#27 writing image sha256:74713e5ec01124fab22b3e4524c2462bc4b1a8a047e15f15a4a28844145bd3ab done
+#27 naming to docker.io/library/staymaint-frontend:seo-a93b5b8b done
+#27 DONE 18.7s
+
+#28 resolving provenance for metadata file
+#28 DONE 0.0s
+ staymaint-frontend:seo-a93b5b8b  Built

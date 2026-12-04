@@ -26,6 +26,7 @@ import { relatedMarketingLinks } from "@/app/lib/marketing-pages";
 import { ProductEvidence } from "@/app/components/marketing/ProductEvidence";
 import { PublicAnalytics } from "@/app/components/marketing/PublicAnalytics";
 import { Logo } from "@/app/components/branding/Logo";
+import { FooterSocialLinks } from "@/app/components/marketing/FooterSocialLinks";
 import { useT } from "@/app/lib/i18n/LocaleProvider";
 
 const features = [
@@ -383,6 +384,10 @@ export default function HomepageClient() {
                 The complete hotel engineering and maintenance solution for
                 modern hotels.
               </p>
+              <FooterSocialLinks
+                facebookUrl="https://www.facebook.com/staymaint"
+                youtubeUrl="https://www.youtube.com/channel/UCej1SgnIzPCz-xZIdn2G5Vg"
+              />
             </div>
 
             <div>

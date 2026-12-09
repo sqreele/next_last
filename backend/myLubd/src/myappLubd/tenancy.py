@@ -137,7 +137,7 @@ def get_billing_tenants(user):
     memberships = TenantMembership.objects.filter(user=user, is_active=True).filter(
         Q(role='company_admin')
         | Q(can_manage_company_billing=True, role__in={'property_admin', 'owner', 'admin', 'manager', 'billing'})
-        | Q(tenant__billing_model='legacy_plan', role__in={'admin', 'manager'})
+        | Q(tenant__billing_model__in={'legacy_plan', 'property_individual_v1'}, role__in={'admin', 'manager'})
     )
     return Tenant.objects.filter(pk__in=memberships.values('tenant_id')).distinct()
 

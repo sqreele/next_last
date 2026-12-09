@@ -100,7 +100,7 @@ class Tenant(models.Model):
         related_name='owned_tenants',
     )
     billing_email = models.EmailField(blank=True, null=True)
-    billing_model = models.CharField(max_length=32, default='legacy_plan', choices=[('legacy_plan', 'Legacy plan'), ('property_quantity_v1', 'Per property')])
+    billing_model = models.CharField(max_length=32, default='legacy_plan', choices=[('legacy_plan', 'Legacy plan'), ('property_quantity_v1', 'Per property'), ('property_individual_v1', 'Separate property invoices')])
     billing_currency = models.CharField(max_length=3, blank=True, default='')
     timezone = models.CharField(max_length=64, default='Asia/Bangkok')
     metadata = models.JSONField(default=dict, blank=True)
@@ -430,6 +430,26 @@ class PropertyBillingEnrollment(models.Model):
     paid_through_at = models.DateTimeField(null=True, blank=True)
     paid_subscription_id = models.CharField(max_length=255, blank=True)
     revision = models.PositiveIntegerField(default=0)
+
+
+class PropertySubscription(models.Model):
+    """One independently payable monthly Stripe contract for one Property."""
+
+    property = models.OneToOneField('Property', on_delete=models.PROTECT, related_name='individual_subscription')
+    external_customer_id = models.CharField(max_length=255)
+    external_subscription_id = models.CharField(max_length=255, unique=True, null=True, blank=True)
+    stripe_price_id = models.CharField(max_length=255)
+    unit_amount_minor = models.PositiveBigIntegerField()
+    currency = models.CharField(max_length=3, default='thb')
+    status = models.CharField(max_length=30, default='pending')
+    trial_ends_at = models.DateTimeField(null=True, blank=True)
+    provider_period_end_at = models.DateTimeField(null=True, blank=True)
+    cancel_at_period_end = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        constraints = [models.CheckConstraint(check=models.Q(unit_amount_minor__gt=0), name='individual_property_price_positive')]
 
 
 class BillingInvoiceAllocation(models.Model):

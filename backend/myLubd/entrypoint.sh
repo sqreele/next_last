@@ -34,7 +34,7 @@ chmod -R 755 /app/media
 chmod -R 755 /app/static
 
 # Run migrations (use --fake-initial to align with existing DB schemas)
-python manage.py migrate --no-input --fake-initial
+python manage.py migrate --no-input --fake-initial || exit 1
 
 # Collect static files
 python manage.py collectstatic --no-input

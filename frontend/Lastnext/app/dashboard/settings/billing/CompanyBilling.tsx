@@ -32,6 +32,8 @@ type Company = {
   amount_due_minor?: number; timezone?: string;
   cancel_at_period_end: boolean; properties: Property[]; can_modify: boolean;
   prices: { currency: string; unit_amount_minor: number }[]; pending_change: Change | null;
+  property_subscriptions?: { property_id: string; name: string; status: string; currency: string;
+    unit_amount_minor: number; next_billing_at: string | null; invoice: { id: number; amount_due: string } | null }[];
 };
 
 async function payload(response: Response, fallback = "billing.failed") {
@@ -80,6 +82,24 @@ export default function CompanyBilling({ tenantId, onChanged }: { tenantId: stri
     setAction(next); setSelection(ids); setDraftName(""); setQuote(null); setConfirmed(false); setError(null);
   }
   if (!company) return <Card><CardContent className="p-6"><p role={error ? "alert" : "status"}>{error ? (error.startsWith("billing.") ? t(error as DictKey) : error) : t("billing.companyLoading")}</p>{error && <Button variant="outline" onClick={() => void run(load)}>{t("billing.retry")}</Button>}</CardContent></Card>;
+  if (company.billing_model === "property_individual_v1") return <Card>
+    <CardHeader><CardTitle>{company.name}</CardTitle><CardDescription>{locale === "th" ? "ค่าบริการรายเดือน · แยกบิลและชำระแต่ละ Property" : "Monthly subscriptions · separate invoices and payments for each property"}</CardDescription></CardHeader>
+    <CardContent className="space-y-4">
+      {error && <Alert variant="destructive"><AlertDescription role="alert">{error}</AlertDescription></Alert>}
+      {(company.property_subscriptions || []).map((property) => <div key={property.property_id} className="flex flex-wrap items-center justify-between gap-4 rounded-lg border p-4">
+        <div className="space-y-1"><p className="font-medium">{property.name}</p>
+          <p className="text-xl font-semibold">{money(property.unit_amount_minor, property.currency)} <span className="text-sm font-normal">{t("billing.perMonth")}</span></p>
+          <Badge variant="secondary">{statusLabel(property.status)}</Badge>
+          <p className="text-sm text-muted-foreground">{t("billing.nextCycle")}: {formatBillingDateTime(property.next_billing_at, company.timezone, locale)}</p>
+        </div>
+        {property.invoice ? <Button disabled={busy} onClick={() => void run(async () => {
+          const data = await post("invoice-pay", { document_id: property.invoice!.id }); redirectToStripe(data.url);
+        })}>{t("billing.payInvoice")} · {money(Math.round(Number(property.invoice.amount_due) * 100), property.currency)}</Button>
+          : <p className="text-sm text-muted-foreground">{locale === "th" ? "ไม่มีบิลรอชำระของ Property นี้" : "No outstanding invoice for this property"}</p>}
+      </div>)}
+      <Button variant="outline" disabled={busy} onClick={() => void run(async () => { await post("invoice-refresh"); await load(); await onChanged(); })}><RefreshCw className="mr-2 h-4 w-4" />{t("billing.checkPayment")}</Button>
+    </CardContent>
+  </Card>;
   const modern = company.billing_model === "property_quantity_v1";
   const canChange = company.can_modify && company.enabled && !company.pending_change && !busy;
   const eligible = company.properties.filter((p) => !p.billable);

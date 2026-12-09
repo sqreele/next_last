@@ -325,3 +325,37 @@ References: [Stripe quantities](https://docs.stripe.com/billing/subscriptions/qu
 [invoice previews](https://docs.stripe.com/api/invoices/create_preview),
 [Next memory controls](https://nextjs.org/docs/app/guides/memory-usage),
 [jsPDF security release](https://github.com/parallax/jsPDF/releases/tag/v4.0.0).
+
+## Separate payments for each Property (test mode)
+
+`property_individual_v1` keeps Company ownership and memberships together while
+binding a distinct `PropertySubscription` to each Property. Each contract has
+quantity one and its own monthly THB invoice, payment link and receipt. The
+existing plan continues to define feature and capacity limits; its advertised
+USD price and the shared THB catalog are unchanged.
+
+After applying migration 0110, preview the explicitly selected Company manifest:
+
+```bash
+python manage.py setup_individual_property_billing \
+  --property PE17D8D2C --property PB749146D --amount-minor 60000
+```
+
+Add `--apply` only for an authorized change. The command requires all Company
+Properties, a bound manual-invoice contract, an issuer and billing profile, and
+a Stripe test key. It preserves the existing trial deadline, persists identities
+before remote creation, and reuses contracts on retries. After binding every
+replacement, it schedules cancellation of the former shared contract at its
+period end. Existing issued invoices remain unchanged and payable. Setup makes
+no payments, refunds, credit notes or live-mode charges.
+
+Billing shows each Property independently. Webhooks resolve the exact Property
+subscription before falling back to the Company or legacy flow; historical
+Company events cannot change Property state. Invoice refresh recovers each
+contract's history, and only paid recurring lines grant that Property paid
+coverage. Free trial invoices never grant paid coverage or send paid receipts.
+Credited/refunded periods require review before access can be restored.
+
+Rollback requires explicit review of any payments made after setup: stop the
+replacement renewals, restore the previous Company billing model and renewal
+setting, and retain all issued documents and provider identities for audit.

@@ -140,7 +140,7 @@ export default function BillingSettingsClient() {
       {tenants.length > 1 && <div className="space-y-2"><label htmlFor="billing-company" className="text-sm font-medium">{t("billing.company")}</label><select id="billing-company" className="w-full rounded-md border bg-background p-3" value={selectedTenantId} onChange={(event) => { setTenant(null); setBilling(null); setSelectedTenantId(event.target.value); }}><option value="">{t("billing.selectCompany")}</option>{tenants.map((item) => <option key={item.tenant_id} value={item.tenant_id}>{item.name}</option>)}</select></div>}
       {companyBillingAvailable && tenant && billing?.can_manage_billing && <CompanyBilling key={tenant.tenant_id} tenantId={tenant.tenant_id} onChanged={load} />}
 
-      {tenant?.billing_model !== "property_quantity_v1" && <Card>
+      {tenant?.billing_model !== "property_quantity_v1" && tenant?.billing_model !== "property_individual_v1" && <Card>
         <CardHeader><CardTitle>{t("billing.currentSubscription")}</CardTitle><CardDescription>{tenant?.name}</CardDescription></CardHeader>
         <CardContent className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <div><p className="text-xs text-muted-foreground">{t("billing.plan")}</p><p className="font-medium">{billing?.plan?.name || t("billing.noPlan")}</p></div>
@@ -164,7 +164,7 @@ export default function BillingSettingsClient() {
         </CardContent>
       </Card>}
 
-      {billing?.can_manage_billing && tenant?.billing_model !== "property_quantity_v1" && (
+      {billing?.can_manage_billing && tenant?.billing_model !== "property_quantity_v1" && tenant?.billing_model !== "property_individual_v1" && (
         <div className="grid gap-4 md:grid-cols-3">
           {plans.map((plan) => (
             <Card key={plan.id}>
@@ -179,7 +179,7 @@ export default function BillingSettingsClient() {
           ))}
         </div>
       )}
-      {companyBillingAvailable && tenant && billing?.can_manage_billing && <BillingDocuments key={tenant.tenant_id} tenantId={tenant.tenant_id} onRefresh={load} companyBilling={tenant.billing_model === "property_quantity_v1"} />}
+      {companyBillingAvailable && tenant && billing?.can_manage_billing && <BillingDocuments key={tenant.tenant_id} tenantId={tenant.tenant_id} onRefresh={load} companyBilling={tenant.billing_model === "property_quantity_v1" || tenant.billing_model === "property_individual_v1"} />}
     </div>
   );
 }

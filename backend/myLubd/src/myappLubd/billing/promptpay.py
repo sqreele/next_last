@@ -63,7 +63,7 @@ def create_promptpay_invoice(tenant, user, plan):
     local rollback. A failed finalize can be retried without a second contract.
     """
     _configure_stripe()
-    if tenant.billing_model == 'property_quantity_v1':
+    if tenant.billing_model in {'property_quantity_v1', 'property_individual_v1'}:
         raise StripeBillingError('company_checkout_required', 'Use the Company billing preview and confirmation flow.')
     issuer_details()
     with transaction.atomic():
@@ -123,6 +123,9 @@ def create_promptpay_invoice(tenant, user, plan):
 def refresh_invoices(tenant):
     """Bound history only; Stripe remains authoritative across reordered events."""
     _configure_stripe()
+    if tenant.billing_model == 'property_individual_v1':
+        from .property_service import refresh_invoices as refresh_properties
+        return refresh_properties(tenant)
     if tenant.billing_model == 'property_quantity_v1':
         from .reconciliation import reconcile_company
         return reconcile_company(tenant)
@@ -146,7 +149,14 @@ def refresh_invoices(tenant):
 
 def invoice_payment_url(document):
     _configure_stripe()
-    local = TenantSubscription.objects.get(tenant=document.tenant)
+    from ..models import PropertySubscription
+    account = PropertySubscription.objects.filter(property__tenant=document.tenant,
+        external_subscription_id=document.provider_subscription_id).select_related('property__tenant').first()
+    if account:
+        from .property_service import invoice_binding
+        local = invoice_binding(account)
+    else:
+        local = TenantSubscription.objects.get(tenant=document.tenant)
     invoice = stripe.Invoice.retrieve(document.provider_invoice_id)
     snapshot_invoice(invoice, local)
     if _value(invoice, 'status') != 'open':

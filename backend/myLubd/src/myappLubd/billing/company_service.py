@@ -135,6 +135,8 @@ def initial_customer_preview(local, price, quantity):
 
 
 def preview_change(tenant, user, action, property_ids=None, draft=None, payment_method='card'):
+    if tenant.billing_model == 'property_individual_v1':
+        raise StripeBillingError('property_billing_required', 'This Company pays each Property invoice separately.')
     require_enabled()
     require_company_admin(user, tenant)
     if action not in {'start', 'add', 'remove', 'cancel', 'reactivate'}:

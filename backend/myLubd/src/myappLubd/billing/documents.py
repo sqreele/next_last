@@ -118,7 +118,7 @@ def snapshot_invoice(invoice, subscription):
         document.amount_due_minor = max(0, int(_value(invoice, 'amount_due', document.amount_due_minor) or 0))
         document.amount_remaining_minor = 0 if document.paid_at else max(0, int(_value(invoice, 'amount_remaining', document.amount_remaining_minor) or 0))
         document.save(update_fields=['status', 'amount_paid_minor', 'paid_at', 'amount_due_minor', 'amount_remaining_minor'])
-    if document.paid_at:
+    if document.paid_at and document.amount_paid_minor > 0:
         transaction.on_commit(lambda invoice_id=document.pk: send_paid_receipt_email(invoice_id))
     return document
 
@@ -133,6 +133,7 @@ def document_summary(document):
         'issued_at': document.issued_at.isoformat(),
         'due_at': document.due_at.isoformat() if document.due_at else None,
         'paid_at': document.paid_at.isoformat() if document.paid_at else None,
+        'properties': document.property_manifest,
     }
 
 

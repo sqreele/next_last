@@ -6,7 +6,9 @@ const path = require('node:path');
 const { spawn } = require('node:child_process');
 const { chromium } = require('playwright');
 
-const baseURL = process.env.COMPANY_BILLING_PREVIEW_URL || 'http://127.0.0.1:3117';
+const previewURL = new URL(process.env.COMPANY_BILLING_PREVIEW_URL || 'http://127.0.0.1:3117');
+if (previewURL.pathname === '/') previewURL.pathname = '/dashboard/settings/billing/';
+const baseURL = previewURL.toString();
 if (!['127.0.0.1', 'localhost'].includes(new URL(baseURL).hostname)) {
   throw new Error('Company billing fixture tests require an isolated localhost harness.');
 }
@@ -39,6 +41,7 @@ const output = process.env.COMPANY_BILLING_SCREENSHOTS || '/tmp/staymaint-compan
       await context.addInitScript(locale => localStorage.setItem('pcms-locale', locale), locale);
       let confirmations = 0;
       let previews = 0;
+      const invoicePayments = [];
       let canModify = true;
       const initial = {
         tenant_id: 'TTEST', name: 'ABC Hotel Group', billing_model: 'property_quantity_v1', enabled: true,
@@ -77,9 +80,19 @@ const output = process.env.COMPANY_BILLING_SCREENSHOTS || '/tmp/staymaint-compan
           result = { ...quote, state: 'awaiting_payment' };
           company = { ...company, desired_quantity: 3, pending_change: result, billing_status: 'awaiting_payment', amount_due_minor: 1000,
             properties: company.properties.map((p) => p.property_id === 'P3' ? { ...p, billable: false, status: 'pending_payment' } : p) };
+        } else if (pathname.endsWith('/invoice-pay')) {
+          const body = route.request().postDataJSON();
+          assert.equal(body.tenant_id, 'TTEST');
+          assert.ok([11, 12].includes(body.document_id));
+          invoicePayments.push(body.document_id);
+          result = { url: `https://invoice.stripe.com/i/fixture-${body.document_id}` };
         } else throw new Error(`Unexpected billing request ${pathname}`);
         await route.fulfill({ status: 200, json: result });
       });
+      // Payment navigation remains entirely inside this fixture; no Stripe request.
+      await context.route('https://invoice.stripe.com/**', route => route.fulfill({
+        status: 200, contentType: 'text/html', body: '<p>Fixture hosted invoice</p>',
+      }));
       const page = await context.newPage();
       const errors = [];
       page.on('pageerror', (error) => errors.push(error.message));
@@ -133,6 +146,33 @@ const output = process.env.COMPANY_BILLING_SCREENSHOTS || '/tmp/staymaint-compan
       canModify = false; company = structuredClone(initial);
       await page.reload({ waitUntil: 'networkidle' });
       assert.equal(await page.getByRole('button', { name: copy.add, exact: true }).isDisabled(), true);
+      company = {
+        tenant_id: 'TTEST', name: 'Separate Property Invoices', billing_model: 'property_individual_v1', timezone: 'Asia/Bangkok',
+        property_subscriptions: [
+          { property_id: 'P1', name: 'Hotel Siam', status: 'active', currency: 'THB', unit_amount_minor: 60000,
+            next_billing_at: '2026-12-01T00:00:00Z', invoice: { id: 11, amount_due: '600.00' } },
+          { property_id: 'P2', name: 'Hotel Chinatown', status: 'past_due', currency: 'THB', unit_amount_minor: 80000,
+            next_billing_at: '2026-12-01T00:00:00Z', invoice: { id: 12, amount_due: '800.00' } },
+        ],
+      };
+      await page.reload({ waitUntil: 'networkidle' });
+      await page.getByText('Separate Property Invoices', { exact: true }).waitFor();
+      const payLabel = locale === 'th' ? /จ่ายบิลนี้/ : /Pay this invoice/;
+      const payButtons = page.getByRole('button', { name: payLabel });
+      assert.equal(await payButtons.count(), 2, 'Each Property has its own payment action');
+      for (const amount of [600, 800]) {
+        const formatted = new Intl.NumberFormat(locale === 'th' ? 'th-TH' : 'en-US', { style: 'currency', currency: 'THB' }).format(amount);
+        assert.ok((await page.locator('body').innerText()).includes(formatted));
+      }
+      assert.equal(await page.getByRole('button', { name: copy.add, exact: true }).count(), 0);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+      await payButtons.nth(0).click();
+      await page.waitForURL('https://invoice.stripe.com/i/fixture-11');
+      await page.goto(baseURL, { waitUntil: 'networkidle' });
+      await page.getByRole('button', { name: payLabel }).nth(1).click();
+      await page.waitForURL('https://invoice.stripe.com/i/fixture-12');
+      assert.deepEqual(invoicePayments, [11, 12], 'Each payment uses the selected Property invoice');
+      assert.equal(confirmations, 1, 'Separate invoice payments never confirm a shared Company change');
       assert.deepEqual(errors, []);
       await context.close();
       process.stdout.write(`Company dashboard, proration consent and restricted role: ${locale} ${width}px passed\n`);

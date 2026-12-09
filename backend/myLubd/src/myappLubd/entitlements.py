@@ -77,6 +77,11 @@ def get_tenant_entitlement(tenant, at=None) -> TenantEntitlement:
         return _result(EntitlementLevel.READ_ONLY, 'subscription_missing')
 
     status = subscription.status
+    if tenant.billing_model == 'property_individual_v1':
+        from .billing.property_service import operable_filter
+        if tenant.properties.filter(archived_at__isnull=True).filter(operable_filter(at)).exists():
+            return _result(EntitlementLevel.FULL, 'individual_property_coverage')
+        return _result(EntitlementLevel.READ_ONLY, 'individual_property_payment_required')
     if tenant.billing_model == 'property_quantity_v1':
         from .billing.coverage import company_entitlement
         return company_entitlement(tenant, at)

@@ -20,6 +20,7 @@ type Plan = { id: number; name: string; amount: string; billing_interval: string
 type Invoice = {
   id: number; number: string; receipt_number: string | null; status: string;
   currency: string; total: string; issued_at: string; due_at: string | null; paid_at: string | null;
+  properties?: { property_id: string; name: string }[];
 };
 const emptyProfile: Profile = { legal_name: "", address: "", tax_id: "", branch: "", email: "" };
 
@@ -188,6 +189,7 @@ export default function BillingDocuments({ tenantId, onRefresh, companyBilling =
         {!loading && invoices.length === 0 && <p className="text-sm text-muted-foreground">{t("billing.noInvoices")}</p>}
         {invoices.map((invoice) => <div key={invoice.id} className="flex flex-col gap-3 rounded-lg border p-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1"><p className="font-medium">{invoice.number} <span className="text-sm text-muted-foreground">{statusLabel(invoice.status)}</span></p>
+            {invoice.properties?.map((property) => <p key={property.property_id} className="text-sm font-medium">{property.name}</p>)}
             <p className="text-sm">{Number(invoice.total).toLocaleString(numberLocale, { minimumFractionDigits: 2 })} {invoice.currency} · {t("billing.issued")} {formatBillingDate(invoice.issued_at, locale)}</p>
             {invoice.due_at && <p className="text-xs text-muted-foreground">{t("billing.dueDate")} {formatBillingDate(invoice.due_at, locale)}</p>}
           </div>

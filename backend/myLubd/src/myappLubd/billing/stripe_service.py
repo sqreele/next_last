@@ -110,7 +110,7 @@ def get_or_create_stripe_customer(tenant, user):
 
 def create_checkout_session(tenant, user, plan):
     _configure_stripe()
-    if tenant.billing_model == 'property_quantity_v1':
+    if tenant.billing_model in {'property_quantity_v1', 'property_individual_v1'}:
         raise StripeBillingError('company_checkout_required', 'Use the Company billing preview and confirmation flow.')
     with transaction.atomic():
         subscription = TenantSubscription.objects.select_for_update().get(tenant=tenant)
@@ -140,6 +140,8 @@ def create_checkout_session(tenant, user, plan):
 
 def create_portal_session(tenant):
     _configure_stripe()
+    if tenant.billing_model == 'property_individual_v1':
+        raise StripeBillingError('property_billing_required', 'Pay each Property invoice separately from Billing.')
     try:
         customer_id = tenant.subscription.external_customer_id
     except TenantSubscription.DoesNotExist as exc:
@@ -547,6 +549,20 @@ def _process_invoice_failed(invoice, event_created):
 def _dispatch_event(event):
     event_type = _value(event, 'type')
     provider_object = _value(_value(event, 'data', {}), 'object')
+    if provider_object:
+        from .property_service import dispatch_event, MODEL as INDIVIDUAL_MODEL
+        if dispatch_event(event_type, provider_object):
+            return
+        # Old company invoices remain payable and auditable after the switch,
+        # but their events must not change independent Property contracts.
+        old_customer = _provider_id(_value(provider_object, 'customer'))
+        old_local = TenantSubscription.objects.filter(external_customer_id=old_customer,
+            tenant__billing_model=INDIVIDUAL_MODEL).select_related('tenant').first() if old_customer else None
+        if old_local:
+            from .documents import snapshot_invoice
+            if event_type.startswith('invoice.') and _invoice_subscription_id(provider_object) == old_local.external_subscription_id:
+                snapshot_invoice(stripe.Invoice.retrieve(_provider_id(provider_object)), old_local)
+            return
     if provider_object:
         customer_id = _provider_id(_value(provider_object, 'customer'))
         company = TenantSubscription.objects.filter(external_customer_id=customer_id, tenant__billing_model='property_quantity_v1').exists() if customer_id else False

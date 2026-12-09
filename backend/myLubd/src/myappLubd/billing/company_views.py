@@ -18,6 +18,9 @@ class CompanyOverviewView(APIView):
 
     def get(self, request):
         tenant = _billing_tenant(request, request.query_params.get('tenant_id'))
+        from .property_service import MODEL as INDIVIDUAL_MODEL, overview
+        if tenant.billing_model == INDIVIDUAL_MODEL:
+            return Response(overview(tenant))
         local = TenantSubscription.objects.get(tenant=tenant)
         enrollments = {row.property_id: row for row in local.property_enrollments.all()}
         now = timezone.now()

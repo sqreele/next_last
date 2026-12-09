@@ -38,7 +38,9 @@ def operable_property_filter(at=None):
     preserved_trial = Q(tenant__billing_model='property_quantity_v1',
         billing_enrollment__state='pending_payment', billing_enrollment__revision=1,
         billing_enrollment__subscription__trial_ends_at__gt=at)
-    return Q(tenant__billing_model='legacy_plan') | preserved_trial | Q(pk__in=current) | Q(pk__in=grace)
+    from .property_service import operable_filter
+    individual = Q(tenant__billing_model='property_individual_v1') & operable_filter(at)
+    return Q(tenant__billing_model='legacy_plan') | individual | preserved_trial | Q(pk__in=current) | Q(pk__in=grace)
 
 
 def company_entitlement(tenant, at):

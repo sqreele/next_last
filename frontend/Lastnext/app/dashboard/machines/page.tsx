@@ -52,6 +52,7 @@ interface Machine {
   serial_number?: string;
   location?: string;
   category?: string;
+  group_id?: string | null;
   status?: string;
   image_url?: string | null;
   image?: {
@@ -91,6 +92,7 @@ export default function MachinesListPage() {
   const [totalCount, setTotalCount] = useState(0);
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
+  const [selectedGroup, setSelectedGroup] = useState("");
   const requestIdRef = useRef(0);
 
   const { recordLoaderShown, clearLoadingAfterMinTime } =
@@ -220,6 +222,8 @@ export default function MachinesListPage() {
     setPage(1);
     setSearchTerm("");
     setSelectedCategory("all");
+    const group = new URLSearchParams(window.location.search).get("group");
+    setSelectedGroup(group ? `group:${group}` : "");
     if (!selectedProperty) {
       setLoading(false);
       return;
@@ -261,24 +265,30 @@ export default function MachinesListPage() {
     }
   }, [categories, selectedCategory]);
 
+  const groups = useMemo(() => Array.from(new Set(
+    allMachines.map((machine) => machine.group_id?.trim()).filter((group): group is string => Boolean(group)),
+  )).sort((a, b) => a.localeCompare(b)), [allMachines]);
+
   const filteredMachines = allMachines.filter((machine) => {
     const searchLower = searchTerm.toLowerCase();
     const matchesSearch =
       machine.name?.toLowerCase().includes(searchLower) ||
       machine.machine_id?.toLowerCase().includes(searchLower) ||
       machine.location?.toLowerCase().includes(searchLower) ||
-      machine.category?.toLowerCase().includes(searchLower);
+      machine.category?.toLowerCase().includes(searchLower) ||
+      machine.group_id?.toLowerCase().includes(searchLower);
 
     const matchesCategory =
       selectedCategory === "all" ||
       normalizeCategory(machine.category) === selectedCategory;
 
-    return matchesSearch && matchesCategory;
+    const matchesGroup = !selectedGroup || `group:${machine.group_id?.trim()}` === selectedGroup;
+    return matchesSearch && matchesCategory && matchesGroup;
   });
 
   useEffect(() => {
     setPage(1);
-  }, [searchTerm, selectedCategory]);
+  }, [searchTerm, selectedCategory, selectedGroup]);
 
   const paginatedMachines = useMemo(() => {
     const startIndex = (page - 1) * pageSize;
@@ -341,7 +351,7 @@ export default function MachinesListPage() {
           </div>
           <p className="text-muted-foreground mt-1">
             {totalCount} machine{totalCount !== 1 ? "s" : ""} total
-            {(searchTerm || selectedCategory !== "all") &&
+            {(searchTerm || selectedCategory !== "all" || selectedGroup) &&
               ` (${filteredMachines.length} filtered)`}
           </p>
         </div>
@@ -350,13 +360,13 @@ export default function MachinesListPage() {
       {/* Search and Filters */}
       <Card>
         <CardContent className="pt-6">
-          <div className="flex flex-col sm:flex-row gap-4">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap gap-4">
             {/* Search */}
             <div className="relative flex-1">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-muted-foreground" />
               <Input
                 type="text"
-                placeholder="Search by name, ID, location, or category..."
+                placeholder="Search by name, ID, location, category, or group..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 className="pl-10"
@@ -383,6 +393,19 @@ export default function MachinesListPage() {
                 </SelectContent>
               </Select>
             </div>
+
+            <Select value={selectedGroup || "all"} onValueChange={(value) => setSelectedGroup(value === "all" ? "" : value)}>
+              <SelectTrigger className="w-full sm:w-[200px]" aria-label="Group / System">
+                <SelectValue placeholder="All Groups / Systems" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">All Groups / Systems</SelectItem>
+                {selectedGroup && !groups.some((group) => `group:${group}` === selectedGroup) && (
+                  <SelectItem value={selectedGroup}>{selectedGroup.slice(6)}</SelectItem>
+                )}
+                {groups.map((group) => <SelectItem key={group} value={`group:${group}`}>{group}</SelectItem>)}
+              </SelectContent>
+            </Select>
 
             {/* View Toggle */}
             <div className="flex items-center gap-2 border rounded-md p-1">
@@ -417,11 +440,11 @@ export default function MachinesListPage() {
       {filteredMachines.length === 0 ? (
         <FeedbackState
           variant={
-            searchTerm || selectedCategory !== "all" ? "no-results" : "empty"
+            searchTerm || selectedCategory !== "all" || selectedGroup ? "no-results" : "empty"
           }
           title="No equipment found"
           description={
-            searchTerm || selectedCategory !== "all"
+            searchTerm || selectedCategory !== "all" || selectedGroup
               ? "Try adjusting your search or filter criteria."
               : "No equipment is available for this property."
           }
@@ -500,6 +523,10 @@ export default function MachinesListPage() {
                       </div>
                     )}
 
+                    {machine.group_id?.trim() && (
+                      <p className="break-words text-sm text-muted-foreground">Group / System: <span className="font-medium text-foreground">{machine.group_id}</span></p>
+                    )}
+
                     {machine.location && (
                       <div className="flex items-center gap-2 text-sm text-muted-foreground">
                         <MapPin className="h-4 w-4 text-muted-foreground shrink-0" />
@@ -570,6 +597,7 @@ export default function MachinesListPage() {
                         <p className="mt-0.5 font-mono text-xs text-muted-foreground">
                           {machine.machine_id}
                         </p>
+                        {machine.group_id?.trim() && <p className="mt-1 break-words text-xs text-muted-foreground">Group / System: {machine.group_id}</p>}
                         <div className="mt-2 flex flex-wrap gap-1.5">
                           {machine.category ? (
                             <Badge variant="secondary" className="text-xs">
@@ -624,6 +652,7 @@ export default function MachinesListPage() {
                     <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
                       Category
                     </th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Group / System</th>
                     <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
                       Location
                     </th>
@@ -719,6 +748,7 @@ export default function MachinesListPage() {
                             ) : null}
                           </div>
                         </td>
+                        <td className="px-6 py-4 text-sm break-words">{machine.group_id?.trim() || "—"}</td>
                         <td className="px-6 py-4 whitespace-nowrap">
                           {machine.location ? (
                             <div className="flex items-center gap-2 text-sm text-muted-foreground">

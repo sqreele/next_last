@@ -76,6 +76,7 @@ interface Machine {
   description?: string;
   location?: string;
   category?: string;
+  group_id?: string | null;
   status?: string;
   property: {
     property_id: string;
@@ -705,6 +706,16 @@ export default function MachineDetailPage({
                 <Badge variant="secondary" className="text-sm">
                   {machine.category}
                 </Badge>
+              </div>
+            )}
+
+            {machine.group_id?.trim() && (
+              <div className="min-w-0">
+                <p className="text-sm text-muted-foreground mb-1">Group / System</p>
+                <p className="break-words font-medium text-foreground">{machine.group_id}</p>
+                <Link href={`/dashboard/machines?group=${encodeURIComponent(machine.group_id.trim())}`} className="mt-1 inline-block text-sm text-blue-600 underline">
+                  View equipment in this group
+                </Link>
               </div>
             )}
 

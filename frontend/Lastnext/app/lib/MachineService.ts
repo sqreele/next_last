@@ -6,6 +6,7 @@ import type { ServiceResponse } from "./preventiveMaintenanceModels";
 export interface Machine {
   machine_id: string;
   name: string;
+  group_id?: string | null;
   status: string;
   property_name?: string;
   maintenance_count?: number;

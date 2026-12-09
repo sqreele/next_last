@@ -1,0 +1,20 @@
+{% extends "admin/base_site.html" %}
+{% block content %}
+  <p>Assign a shared group / system to these {{ equipment|length }} equipment item(s). This replaces each item's current Group ID.</p>
+  <ul>
+    {% for machine in equipment %}
+      <li>{{ machine.machine_id }} — {{ machine.name }} ({{ machine.property }}){% if machine.group_id %} — Current group: {{ machine.group_id }}{% endif %}</li>
+    {% endfor %}
+  </ul>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    {% for selected_id in selected_ids %}
+      <input type="hidden" name="{{ action_checkbox_name }}" value="{{ selected_id }}">
+    {% endfor %}
+    <input type="hidden" name="action" value="assign_group">
+    <input type="hidden" name="select_across" value="{{ select_across }}">
+    <input type="submit" name="apply_group" value="Assign group / system">
+    <a href="{{ cancel_url }}">Cancel</a>
+  </form>
+{% endblock %}

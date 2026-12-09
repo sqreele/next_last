@@ -75,6 +75,7 @@ export default function MachineDashboard({ propertyId, refreshVersion = 0 }: { p
   };
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState("all");
+  const [selectedGroup, setSelectedGroup] = useState("");
   const [selectedId, setSelectedId] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<{ key: string; label: string | null } | null>(null);
   const [snapshot, setSnapshot] = useState<{ machines: Machine[]; jobs: MachineJob[]; maintenance: Maintenance[] } | null>(null);
@@ -91,6 +92,7 @@ export default function MachineDashboard({ propertyId, refreshVersion = 0 }: { p
     setSelectedCategory(null);
     setQuery("");
     setStatus("all");
+    setSelectedGroup("");
     void Promise.all([
       new MachineService().getMachines(propertyId, controller.signal),
       loadAll<MachineJob>("/api/v1/jobs/dashboard/", propertyId, controller.signal),
@@ -117,8 +119,9 @@ export default function MachineDashboard({ propertyId, refreshVersion = 0 }: { p
   const frequencyNames: Record<string, string> = {
     weekly: text("รายสัปดาห์", "Weekly"), monthly: text("รายเดือน", "Monthly"), annual: text("รายปี", "Yearly"), yearly: text("รายปี", "Yearly"), quarterly: text("รายไตรมาส", "Quarterly"), daily: text("รายวัน", "Daily"),
   };
-  const visible = machines.filter((machine) => (status === "all" || machine.status === status) &&
-    [machine.machine_id, machine.name, machine.brand, machine.category, machine.location, machine.asset_tag]
+  const groups = Array.from(new Set(machines.map((machine) => machine.group_id?.trim()).filter((group): group is string => Boolean(group)))).sort((a, b) => a.localeCompare(b));
+  const visible = machines.filter((machine) => (status === "all" || machine.status === status) && (!selectedGroup || machine.group_id?.trim() === selectedGroup) &&
+    [machine.machine_id, machine.name, machine.brand, machine.category, machine.location, machine.asset_tag, machine.group_id]
       .some((value) => value?.toLowerCase().includes(query.trim().toLowerCase())));
   const categories = groupMachinesByCategory(visible);
   const categoryMachines = selectedCategory
@@ -145,7 +148,7 @@ export default function MachineDashboard({ propertyId, refreshVersion = 0 }: { p
       [text("งานเครื่องจักรที่เปิดอยู่", "Open machine jobs"), openMachineJobs.length],
       [text("แผน PM เกินกำหนด", "Overdue PM plans"), overdue.length],
     ].map(([label, value]) => <div key={label} className="rounded-xl bg-muted/50 p-3"><p className="text-xs text-muted-foreground">{label}</p><p className="mt-2 text-2xl font-bold">{loading ? "—" : value}</p></div>)}</div>
-    <div className="flex flex-col gap-3 sm:flex-row"><label className="relative flex-1"><span className="sr-only">{text("ค้นหาเครื่องจักร", "Search machines")}</span><Search className="absolute left-3 top-3 h-4 w-4 text-slate-400" /><Input type="search" value={query} onChange={(event) => { setQuery(event.target.value); setSelectedId(""); }} placeholder={text("ค้นหาชื่อ รหัส ยี่ห้อ หรือตำแหน่ง…", "Search name, ID, brand or location…")} className="pl-9" /></label><select aria-label={text("สถานะเครื่องจักร", "Machine status")} value={status} onChange={(event) => { setStatus(event.target.value); setSelectedId(""); }} className="min-h-10 rounded-lg border bg-card px-3 text-sm"><option value="all">{text("ทุกสถานะ", "All statuses")}</option>{Object.entries(statusNames).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></div>
+    <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap"><label className="relative flex-1"><span className="sr-only">{text("ค้นหาเครื่องจักร", "Search machines")}</span><Search className="absolute left-3 top-3 h-4 w-4 text-slate-400" /><Input type="search" value={query} onChange={(event) => { setQuery(event.target.value); setSelectedId(""); }} placeholder={text("ค้นหาชื่อ รหัส ยี่ห้อ ตำแหน่ง หรือกลุ่ม…", "Search name, ID, brand, location or group…")} className="pl-9" /></label><select aria-label={text("สถานะเครื่องจักร", "Machine status")} value={status} onChange={(event) => { setStatus(event.target.value); setSelectedId(""); }} className="min-h-10 rounded-lg border bg-card px-3 text-sm"><option value="all">{text("ทุกสถานะ", "All statuses")}</option>{Object.entries(statusNames).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select><select aria-label={text("กลุ่ม / ระบบ", "Group / System")} value={selectedGroup} onChange={(event) => { setSelectedGroup(event.target.value); setSelectedId(""); setSelectedCategory(null); }} className="min-h-10 min-w-0 rounded-lg border bg-card px-3 text-sm"><option value="">{text("ทุกกลุ่ม / ระบบ", "All groups / systems")}</option>{groups.map((group) => <option key={group} value={group}>{group}</option>)}</select></div>
     {loading ? <p role="status" className="p-4 text-sm text-muted-foreground">{text("กำลังโหลดเครื่องจักร…", "Loading machines…")}</p> : selectedCategory ? <div id="machine-category-machines" className="space-y-3">
       <div className="flex flex-wrap items-center gap-3">
         <button type="button" onClick={() => { setSelectedCategory(null); setSelectedId(""); }}
@@ -160,7 +163,7 @@ export default function MachineDashboard({ propertyId, refreshVersion = 0 }: { p
       const open = summaries.get(machine.machine_id)?.openJobs ?? 0;
       const latestJob = latestJobFor(machine.machine_id);
       return <button key={machine.machine_id} type="button" aria-expanded={selectedId === machine.machine_id} aria-controls="machine-dashboard-details" onClick={() => setSelectedId(machine.machine_id)} className={`min-w-0 rounded-xl border p-4 text-left transition [overflow-wrap:anywhere] hover:border-teal-400 ${selectedId === machine.machine_id ? "border-teal-500 bg-teal-500/10" : "border-border"}`}>
-        <p className="font-mono text-xs font-semibold text-teal-700">{machine.machine_id}</p><h3 className="mt-1 font-semibold">{machine.name}</h3><p className="mt-1 text-xs text-muted-foreground">{machine.category} · {machine.location}</p><div className="mt-3 flex flex-wrap justify-between gap-2 text-xs"><span className={machine.status === "active" ? "font-semibold text-emerald-700" : "font-semibold text-amber-800"}>{statusNames[machine.status] || machine.status}</span><span>{open} {text("งานเปิด", "open jobs")}</span></div><dl className="mt-3 space-y-2 border-t pt-3 text-xs">
+        <p className="font-mono text-xs font-semibold text-teal-700">{machine.machine_id}</p><h3 className="mt-1 font-semibold">{machine.name}</h3><p className="mt-1 text-xs text-muted-foreground">{machine.category} · {machine.location}</p>{machine.group_id?.trim() && <p className="mt-2 break-words text-xs font-medium text-teal-700">{text("กลุ่ม / ระบบ", "Group / System")}: {machine.group_id}</p>}<div className="mt-3 flex flex-wrap justify-between gap-2 text-xs"><span className={machine.status === "active" ? "font-semibold text-emerald-700" : "font-semibold text-amber-800"}>{statusNames[machine.status] || machine.status}</span><span>{open} {text("งานเปิด", "open jobs")}</span></div><dl className="mt-3 space-y-2 border-t pt-3 text-xs">
           <div><dt className="text-muted-foreground">{text("งานเครื่องล่าสุด", "Latest machine job")}</dt><dd className="mt-1 font-medium">{latestJob?.description || "—"}</dd></div>
           <div className="flex justify-between gap-2"><dt className="text-muted-foreground">{text("อัปเดตงานล่าสุด", "Last job update")}</dt><dd>{displayDate(latestJob?.updated_at || latestJob?.created_at)}</dd></div>
           <div className="flex justify-between gap-2"><dt className="text-muted-foreground">{text("บำรุงรักษาล่าสุด", "Last maintenance")}</dt><dd>{displayDate(lastMaintenanceFor(machine))}</dd></div>
@@ -181,6 +184,7 @@ export default function MachineDashboard({ propertyId, refreshVersion = 0 }: { p
         [text("ยี่ห้อ", "Brand"), selected.brand],
         ["Serial Number", selected.serial_number],
         [text("ประเภทเครื่อง", "Equipment category"), selected.category],
+        [text("กลุ่ม / ระบบ", "Group / System"), selected.group_id],
         [text("ตำแหน่ง", "Location"), selected.location],
         [text("สถานะเครื่อง", "Equipment status"), statusNames[selected.status] || selected.status],
         [text("บำรุงรักษาล่าสุด", "Last maintenance"), displayDate(lastMaintenanceFor(selected))],

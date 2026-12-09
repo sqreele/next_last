@@ -5,6 +5,10 @@ from django.utils.html import format_html
 from django.utils import timezone
 from django import forms
 from django.http import HttpResponse
+from django.core.exceptions import PermissionDenied
+from django.db import transaction
+from django.template.response import TemplateResponse
+from django.contrib.admin.helpers import ACTION_CHECKBOX_NAME
 from django.urls import reverse, path
 from django.conf import settings
 import csv
@@ -13,6 +17,14 @@ import qrcode
 import base64
 from ..models import Machine
 from .shared import CreatedAtMonthFilter, DatalistTextInput, InstallationDateMonthFilter
+
+
+class MachineGroupActionForm(forms.Form):
+    group_id = forms.CharField(
+        label='Group ID / System',
+        max_length=Machine._meta.get_field('group_id').max_length,
+        help_text='Enter a shared group or system name, for example: 1 system.',
+    )
 
 
 class MachineAdminForm(forms.ModelForm):
@@ -332,7 +344,34 @@ class MachineAdmin(OperationalPropertyAdminMixin, admin.ModelAdmin):
         except Exception as e:
             return HttpResponse(f"Error generating QR code: {str(e)}", status=500)
 
-    actions = ['schedule_maintenance', 'download_qr_codes', 'export_machines_csv']
+    actions = ['assign_group', 'schedule_maintenance', 'download_qr_codes', 'export_machines_csv']
+
+    @admin.action(description='Assign group / system to selected equipment', permissions=['change'])
+    def assign_group(self, request, queryset):
+        if not self.has_change_permission(request):
+            raise PermissionDenied
+        queryset = queryset.filter(pk__in=self.get_queryset(request).values('pk'))
+        form = MachineGroupActionForm(request.POST if 'apply_group' in request.POST else None)
+        if 'apply_group' in request.POST and form.is_valid():
+            group_id = form.cleaned_data['group_id']
+            with transaction.atomic():
+                machines = list(queryset)
+                queryset.update(group_id=group_id, updated_at=timezone.now())
+                for machine in machines:
+                    self.log_change(request, machine, f'Assigned group / system: {group_id}')
+            self.message_user(request, f'Assigned {len(machines)} equipment item(s) to group / system "{group_id}".')
+            return None
+        return TemplateResponse(request, 'admin/myappLubd/machine/assign_group.html', {
+            **self.admin_site.each_context(request),
+            'title': 'Assign equipment group / system',
+            'opts': self.model._meta,
+            'form': form,
+            'equipment': queryset,
+            'selected_ids': request.POST.getlist(ACTION_CHECKBOX_NAME),
+            'action_checkbox_name': ACTION_CHECKBOX_NAME,
+            'select_across': request.POST.get('select_across', '0'),
+            'cancel_url': reverse('admin:myappLubd_machine_changelist'),
+        })
 
     def export_machines_csv(self, request, queryset):
         """Export selected/filtered machines to CSV"""

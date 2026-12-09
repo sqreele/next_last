@@ -1,8 +1,8 @@
 # StayMaint Google Ads tracking implementation
 
-The integration is prepared but is not ready for activation. The actual Ads ID and signup label have not been supplied. Public registration uses Auth0, while Django only links pre-provisioned accounts. A successful login or identity link does not establish a new registration. The signup hook therefore exists only at the backend registration creation point, which is currently disabled in production. Confirm the intended registration source before activating signup tracking.
+GA4 is active after explicit analytics consent. Google Ads conversions are prepared but remain inactive. The actual Ads ID and signup label have not been supplied. Public registration uses Auth0, while Django only links pre-provisioned accounts. A successful login or identity link does not establish a new registration. The signup hook therefore exists only at the backend registration creation point, which is currently disabled in production. Confirm the intended registration source before activating signup tracking.
 
-The owner approved production deployment on 9 December 2026. Application commit `396d39c7` was pushed to `origin/feature/google-ads-tracking` and deployed with tracking disabled. See the production release record below. Existing unrelated edits in the original working tree are preserved. The release branch is based on the deployed SEO revision `9bc3c547`, retaining its public pages and metadata.
+The owner approved production deployment on 9 December 2026. Application commit `396d39c7` was pushed to `origin/feature/google-ads-tracking` and initially deployed with tracking disabled. GA4 was subsequently enabled through frontend runtime configuration after consent tests passed; backend tracking and Ads conversions remain disabled. See the production release record below. Existing unrelated edits in the original working tree are preserved. The release branch is based on the deployed SEO revision `9bc3c547`, retaining its public pages and metadata.
 
 ## Architecture and consent audit
 
@@ -35,7 +35,7 @@ Consent implementation follows [Google's Consent Mode guide](https://developers.
 
 | Variable | Purpose |
 | --- | --- |
-| `APP_ENV` | Must equal `production` on frontend and backend to activate tracking. Use `disabled`, `development`, or `staging` elsewhere. |
+| `APP_ENV` | Controls each component independently: frontend `production` permits consented browser tags; backend `production` permits backend receipt creation and claims. Current frontend value is `production`; backend remains `disabled`. Use `disabled`, `development`, or `staging` outside production. |
 | `GOOGLE_ADS_ID` | Actual Ads destination, formatted `AW-` followed by digits. `AW-XXXXXXXXXX` fails validation. |
 | `GOOGLE_ADS_SIGNUP_LABEL` | Signup label, pending user input. |
 | `GOOGLE_ADS_DEMO_LABEL` | Leave blank until the demo conversion label is provided. |
@@ -147,10 +147,10 @@ Results:
 ## Activation steps after deployment
 
 1. Obtain the actual Ads ID and signup label. Confirm the production registration source; connect `record_signup(user)` only to a backend-confirmed new registration transaction. Do not reinterpret login or identity linking as registration without an explicit product decision.
-2. Connect and verify a consent provider. Keep `APP_ENV=disabled` while preparing this release. Leave demo, lead, and purchase Ads labels empty.
+2. The existing public analytics preference is connected and verified for GA4. Connect explicit Ads consent before enabling Ads conversions. Leave all Ads labels empty until supplied.
 3. The independent tracking migration and production release are already deployed; unrelated workspace changes were excluded. Review any further code changes and rerun the relevant checks before another release.
 4. Retain the existing database backup and rollback images while validating activation.
-5. Set `APP_ENV=production` on frontend and backend only after signup semantics and consent are resolved. Supply the real Ads ID and signup label in the runtime environment. Recreate the relevant containers with the updated deployment environment; a plain restart does not reload a Compose `.env` change. These runtime values do not need a new client build. The current private release override explicitly sets `APP_ENV=disabled` and must also be updated when activation is authorized.
+5. Frontend `APP_ENV=production` is already configured for GA4. Keep backend `APP_ENV=disabled` until the registration source is confirmed. Supply the real Ads ID and signup label only after Ads consent is connected. Recreate the relevant containers with the updated deployment environment; a plain restart does not reload a Compose `.env` change. These runtime values do not need a new client build. The private release override contains the effective configuration and must be updated alongside the host environment.
 6. Use Google Tag Assistant on the canonical production domain. Verify one loader, four denied consent defaults before configuration, no Google requests before consent, and correct updates on acceptance and withdrawal. Use the consent provider's real controls rather than granting consent through the browser console for other users.
 7. Complete one controlled backend-confirmed registration. Verify one signup event and one Ads conversion addressed to the supplied signup label, with no user data. Refresh, navigate, retry collection, and use a second tab to verify no duplicate claim. Existing-user logins, rejected registration, unprovisioned Auth0 accounts, and registration-page views must produce no signup conversion.
 8. Confirm demo visits create only analytics `demo_view` and successful demo access creates `demo_start`; only accepted contact email responses create leads. Keep their Ads labels blank until each label is separately provided.
@@ -161,14 +161,14 @@ Set `APP_ENV=disabled` and recreate the relevant services with that environment 
 
 ## Production release on 9 December 2026
 
-The deployment is complete and healthy. Tracking remains explicitly disabled on frontend and backend. GA4 destination `G-7G6742V1NE` is configured, while Ads ID and conversion labels remain empty. Signup activation still requires a confirmed registration source and explicit Ads consent.
+The deployment is complete and healthy. GA4 destination `G-7G6742V1NE` now loads after explicit analytics consent. Ads ID and conversion labels remain empty, and backend receipt tracking remains disabled. Signup activation still requires a confirmed registration source and explicit Ads consent.
 
 - Application commit: `396d39c7`, on `feature/google-ads-tracking`, based on deployed SEO revision `9bc3c547`.
 - Frontend image: `staymaint-frontend:tracking-396d39c7` (`sha256:17546bf391e1756e1e45304b5d1a1d53d791f704b0ebcb24ef8ca92696732e95`).
 - Backend image: `staymaint-backend:tracking-396d39c7` (`sha256:a5a4d73c9393a1e0104800af57f8204d3652620039c25800db5472ce106d0342`).
 - Migration `conversion_tracking.0001_initial` was applied after a compressed database backup; Django system checks passed afterward.
 - All 433 frontend tests and 104 selected backend tests passed. Lint, TypeScript, migration consistency checks, and the production build passed.
-- The exact image passed a 22-page public/SEO crawl and a four-route browser smoke test before the switch. The same production checks passed afterward, with no page errors or Google tracking requests, including after allowing the existing analytics preference in the temporary browser.
+- The exact image passed a 22-page public/SEO crawl and a four-route browser smoke test before the switch. The initial disabled-mode production checks also passed with no page errors or Google tracking requests, including after allowing the existing analytics preference. The later GA4 activation verification is recorded below.
 - All original frontend/backend environment values were preserved apart from tracking configuration. Database, Redis, Nginx, and demo container IDs remained unchanged. The temporary preview was removed.
 - The production disk had only about 2.7 GB free before preparation. Removing unused Docker build cache reclaimed 2.643 GB while retaining containers, images, rollback images, and database volumes.
 
@@ -186,3 +186,16 @@ docker compose -p next_last \
 ```
 
 The receipt migration is additive and can remain applied during application rollback. Do not restore the full database merely to roll back these application images.
+
+
+## GA4 activation and tag detection
+
+The initial Google installer warning was caused by frontend `APP_ENV=disabled`, which blocked all Google loaders. The frontend was recreated with `APP_ENV=production` and `GOOGLE_ANALYTICS_ID=G-7G6742V1NE`; the application image did not change and no rebuild or database operation was needed. Backend tracking remains disabled, and all Google Ads IDs and labels remain blank.
+
+A preview using the production hostname context, with Google network calls stubbed, verified no loader before consent, exactly one correct loader after consent, consent revocation, GPC overriding a stored grant, and no Ads conversion. The subsequent isolated production browser session verified zero Google requests before consent, a real HTTP 200 response for the GA4 loader after consent, one loader, a queued `demo_view` event, and no Ads conversion or page error. This verifies browser tag loading, not Google Analytics reporting or account ownership.
+
+Evidence: [consent preview](tracking/ga4-consent-preview.json) and [production GA4 verification](tracking/ga4-live-verification.json).
+
+For Google Tag Assistant, open `https://staymaint.com/`, choose **Allow conversion measurement** in the existing analytics preference controls, then inspect the connected tag `G-7G6742V1NE`. Visit `/demo/` to test its analytics event. With basic consent behavior, a fresh scanner or browser that has not granted consent will not load the tag; this is expected. Do not bypass consent to make an automatic scanner detect the loader. See [Google's consent debugging guidance](https://developers.google.com/tag-platform/security/guides/consent-debugging).
+
+The private `ga4-disabled-rollback-compose.private.json` override retains the prior disabled frontend environment. Recreate only the frontend with that override to disable GA4 again while retaining the deployed image. The temporary GA4 preview container was removed after verification.

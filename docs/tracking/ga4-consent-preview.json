@@ -1,0 +1,9 @@
+{
+  "beforeConsentGoogleScripts": 0,
+  "afterConsentGoogleScripts": 1,
+  "ga4Id": "G-7G6742V1NE",
+  "adsConversions": 0,
+  "revocation": "denied",
+  "globalPrivacyControlBlocksStoredGrant": true,
+  "googleNetworkStubbed": true
+}

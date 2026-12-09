@@ -1,6 +1,6 @@
 # StayMaint Google Ads tracking implementation
 
-GA4 is active after explicit analytics consent. Google Ads conversions are prepared but remain inactive. The actual Ads ID and signup label have not been supplied. Public registration uses Auth0, while Django only links pre-provisioned accounts. A successful login or identity link does not establish a new registration. The signup hook therefore exists only at the backend registration creation point, which is currently disabled in production. Confirm the intended registration source before activating signup tracking.
+GA4 is active after explicit analytics consent. Google Ads conversions are prepared but remain inactive. The supplied signup destination is `AW-875711646/plzHCITsrMgdEJ6ZyaED`. Public registration uses Auth0, while Django only links pre-provisioned accounts. A successful login or identity link does not establish a new registration. The owner confirmed that signup means successful creation of a new StayMaint account in the backend. A `User.post_save` hook records a receipt only after the creating database transaction commits. Auth0 linking, login, and existing-account updates do not create receipts. Explicit Ads consent remains required before sending an Ads conversion.
 
 The owner approved production deployment on 9 December 2026. Application commit `396d39c7` was pushed to `origin/feature/google-ads-tracking` and initially deployed with tracking disabled. GA4 was subsequently enabled through frontend runtime configuration after consent tests passed; backend tracking and Ads conversions remain disabled. See the production release record below. Existing unrelated edits in the original working tree are preserved. The release branch is based on the deployed SEO revision `9bc3c547`, retaining its public pages and metadata.
 
@@ -36,8 +36,8 @@ Consent implementation follows [Google's Consent Mode guide](https://developers.
 | Variable | Purpose |
 | --- | --- |
 | `APP_ENV` | Controls each component independently: frontend `production` permits consented browser tags; backend `production` permits backend receipt creation and claims. Current frontend value is `production`; backend remains `disabled`. Use `disabled`, `development`, or `staging` outside production. |
-| `GOOGLE_ADS_ID` | Actual Ads destination, formatted `AW-` followed by digits. `AW-XXXXXXXXXX` fails validation. |
-| `GOOGLE_ADS_SIGNUP_LABEL` | Signup label, pending user input. |
+| `GOOGLE_ADS_ID` | Supplied Ads destination: `AW-875711646`. IDs are validated as `AW-` followed by digits. |
+| `GOOGLE_ADS_SIGNUP_LABEL` | Supplied signup label: `plzHCITsrMgdEJ6ZyaED`. |
 | `GOOGLE_ADS_DEMO_LABEL` | Leave blank until the demo conversion label is provided. |
 | `GOOGLE_ADS_LEAD_LABEL` | Leave blank until the lead conversion label is provided. |
 | `GOOGLE_ADS_PURCHASE_LABEL` | Leave blank until the purchase conversion label is provided. |
@@ -53,7 +53,7 @@ Variables are read at runtime on the server. A small allowlisted configuration o
 | --- | --- | --- |
 | `demo_view` | Global route observer sees exactly `/demo` or `/demo/`. | Always analytics only. |
 | `demo_start` | `DemoProvider.refresh` successfully reads `/api/demo/`. | Requires its own demo label. |
-| `sign_up` | `RegisterView.post` completes account and session creation, then records a receipt. | Requires signup label and a confirmed production registration source. Auth0 login and identity linking never emit this event. |
+| `sign_up` | A new StayMaint `User` row is created and its enclosing transaction commits; the app signal records one receipt for that user. | Uses the supplied signup label only after explicit Ads consent. Auth0 login and identity linking never create this receipt. |
 | `generate_lead` | Backend accepts the contact email and returns an opaque receipt; client handles HTTP 201 with that receipt. | Requires its own lead label. Honeypot and duplicate responses contain no conversion receipt. |
 | `purchase` | Signature-verified Stripe `invoice.paid` webhook completes billing validation and records a live, paid, positive-value, non-offline invoice bound to a local tenant. | Requires its own purchase label. Test-mode payments are excluded. |
 
@@ -99,11 +99,12 @@ Backend paths are relative to `backend/myLubd/src/myappLubd/`:
 
 - `conversion_tracking/models.py`: durable conversion receipts in an independent Django app.
 - `analytics.py`: verified receipt creation, tenant authorization, and atomic claims.
-- `conversion_tracking/apps.py`, `conversion_tracking/__init__.py`, and `conversion_tracking/migrations/__init__.py`: app registration.
+- `conversion_tracking/apps.py`, `conversion_tracking/__init__.py`, and `conversion_tracking/migrations/__init__.py`: app and signal registration.
+- `conversion_tracking/signals.py`: creates signup receipts after a new account transaction commits; skips fixtures, demo, and non-production environments.
 - `conversion_tracking/migrations/0001_initial.py`: creates the receipt table without depending on unrelated billing changes.
 - `../myLubd/settings.py`: adds the isolated app to installed apps.
 - `urls.py`: authenticated receipt endpoint.
-- `view_modules/authentication.py`: backend registration success hook.
+- `view_modules/authentication.py`: the earlier legacy-only hook was removed in favor of the account creation signal, preventing premature or duplicate recording.
 - `billing/stripe_service.py`: records verified payments after webhook processing.
 - `contact.py`: opaque receipt only after accepted email delivery.
 - `tests_analytics.py`: consent channel claims, authorization, receipt expiry, stage gates, and payment verification tests.
@@ -146,7 +147,7 @@ Results:
 
 ## Activation steps after deployment
 
-1. Obtain the actual Ads ID and signup label. Confirm the production registration source; connect `record_signup(user)` only to a backend-confirmed new registration transaction. Do not reinterpret login or identity linking as registration without an explicit product decision.
+1. The Ads ID, signup label, and registration definition are confirmed. Use only receipts for a newly created backend StayMaint account after commit; login and identity linking remain excluded.
 2. The existing public analytics preference is connected and verified for GA4. Connect explicit Ads consent before enabling Ads conversions. Leave all Ads labels empty until supplied.
 3. The independent tracking migration and production release are already deployed; unrelated workspace changes were excluded. Review any further code changes and rerun the relevant checks before another release.
 4. Retain the existing database backup and rollback images while validating activation.
@@ -161,7 +162,7 @@ Set `APP_ENV=disabled` and recreate the relevant services with that environment 
 
 ## Production release on 9 December 2026
 
-The deployment is complete and healthy. GA4 destination `G-7G6742V1NE` now loads after explicit analytics consent. Ads ID and conversion labels remain empty, and backend receipt tracking remains disabled. Signup activation still requires a confirmed registration source and explicit Ads consent.
+The deployment is complete and healthy. GA4 destination `G-7G6742V1NE` now loads after explicit analytics consent. Ads ID and conversion labels remain empty, and backend receipt tracking remains disabled. The registration source is confirmed as backend account creation. Ads delivery still requires explicit Ads consent.
 
 - Application commit: `396d39c7`, on `feature/google-ads-tracking`, based on deployed SEO revision `9bc3c547`.
 - Frontend image: `staymaint-frontend:tracking-396d39c7` (`sha256:17546bf391e1756e1e45304b5d1a1d53d791f704b0ebcb24ef8ca92696732e95`).
@@ -199,3 +200,12 @@ Evidence: [consent preview](tracking/ga4-consent-preview.json) and [production G
 For Google Tag Assistant, open `https://staymaint.com/`, choose **Allow conversion measurement** in the existing analytics preference controls, then inspect the connected tag `G-7G6742V1NE`. Visit `/demo/` to test its analytics event. With basic consent behavior, a fresh scanner or browser that has not granted consent will not load the tag; this is expected. Do not bypass consent to make an automatic scanner detect the loader. See [Google's consent debugging guidance](https://developers.google.com/tag-platform/security/guides/consent-debugging).
 
 The private `ga4-disabled-rollback-compose.private.json` override retains the prior disabled frontend environment. Recreate only the frontend with that override to disable GA4 again while retaining the deployed image. The temporary GA4 preview container was removed after verification.
+
+
+## Confirmed signup conversion
+
+The owner supplied conversion `AW-875711646/plzHCITsrMgdEJ6ZyaED` and confirmed that signup means a newly created StayMaint account in the backend. The signup receipt hook now runs from the new-account signal after database commit, covering normal admin/API creation without changing authentication or account creation behavior. An existing-user save or login does not count. Rolled-back creation, fixture loads, demo mode, and non-production creation do not count. Unique receipt source keys and atomic channel claims remain the duplicate protection.
+
+A receipt belongs to the newly created user, not the administrator who created it. The conversion is delivered when that user authenticates and grants the relevant consent within the existing 24-hour receipt window. Creating the account does not immediately send a request to Google. The backend regression run passed 55 tests, including the commit, rollback, existing-user, and demo/staging cases. An offline gtag spy confirmed the exact supplied `send_to`, one conversion per receipt, and no demo, lead, or purchase Ads conversion with their labels empty. No synthetic conversion was sent to Google.
+
+The existing analytics preference does not grant Ads consent. A separate consent choice or CMP connection is still needed; no Ads permission is inferred from analytics consent. The owner has been asked whether to add a separate Ads preference, connect an existing CMP, or leave Ads inactive under the original UI constraint.

@@ -2,7 +2,7 @@
 
 The integration is prepared but is not ready for activation. The actual Ads ID and signup label have not been supplied. Public registration uses Auth0, while Django only links pre-provisioned accounts. A successful login or identity link does not establish a new registration. The signup hook therefore exists only at the backend registration creation point, which is currently disabled in production. Confirm the intended registration source before activating signup tracking.
 
-No production deployment has been performed. Existing unrelated edits in the original working tree are preserved. The release branch is based on the deployed SEO revision `9bc3c547`, retaining its public pages and metadata.
+The owner approved production deployment on 9 December 2026. Application commit `396d39c7` was pushed to `origin/feature/google-ads-tracking` and deployed with tracking disabled. See the production release record below. Existing unrelated edits in the original working tree are preserved. The release branch is based on the deployed SEO revision `9bc3c547`, retaining its public pages and metadata.
 
 ## Architecture and consent audit
 
@@ -144,16 +144,45 @@ Results:
 - Lint passed with 182 existing warnings and no errors. TypeScript checking passed. `git diff --check` passed.
 - Production build passed on the isolated production-based release with `STAYMAINT_LOW_MEMORY_BUILD=1` and a 768 MB Node heap. Earlier attempts on the older checkout failed from memory pressure; the deployed SEO revision preserves its improved route splitting.
 
-## Deployment steps requiring approval
+## Activation steps after deployment
 
 1. Obtain the actual Ads ID and signup label. Confirm the production registration source; connect `record_signup(user)` only to a backend-confirmed new registration transaction. Do not reinterpret login or identity linking as registration without an explicit product decision.
 2. Connect and verify a consent provider. Keep `APP_ENV=disabled` while preparing this release. Leave demo, lead, and purchase Ads labels empty.
-3. Review the independent conversion tracking migration and leave unrelated workspace changes out of this release. Run checks against the final release checkout, then request production deployment approval.
-4. After approval, back up the database, apply the `conversion_tracking` migration, and deploy the reviewed backend and frontend release together. This document's commands are instructions, not a deployment already performed.
-5. Set `APP_ENV=production` on frontend and backend only after signup semantics and consent are resolved. Supply the real Ads ID and signup label in the runtime environment. Restart services as part of the approved release; changing these server runtime values does not require embedding them in a new client build.
+3. The independent tracking migration and production release are already deployed; unrelated workspace changes were excluded. Review any further code changes and rerun the relevant checks before another release.
+4. Retain the existing database backup and rollback images while validating activation.
+5. Set `APP_ENV=production` on frontend and backend only after signup semantics and consent are resolved. Supply the real Ads ID and signup label in the runtime environment. Recreate the relevant containers with the updated deployment environment; a plain restart does not reload a Compose `.env` change. These runtime values do not need a new client build. The current private release override explicitly sets `APP_ENV=disabled` and must also be updated when activation is authorized.
 6. Use Google Tag Assistant on the canonical production domain. Verify one loader, four denied consent defaults before configuration, no Google requests before consent, and correct updates on acceptance and withdrawal. Use the consent provider's real controls rather than granting consent through the browser console for other users.
 7. Complete one controlled backend-confirmed registration. Verify one signup event and one Ads conversion addressed to the supplied signup label, with no user data. Refresh, navigate, retry collection, and use a second tab to verify no duplicate claim. Existing-user logins, rejected registration, unprovisioned Auth0 accounts, and registration-page views must produce no signup conversion.
 8. Confirm demo visits create only analytics `demo_view` and successful demo access creates `demo_start`; only accepted contact email responses create leads. Keep their Ads labels blank until each label is separately provided.
 9. Keep purchase conversions inactive while billing remains test-only. After a separately approved live billing release and purchase label, verify a controlled paid invoice has its Stripe transaction ID, exact value, and currency and that retrying the webhook does not duplicate the receipt.
 
-Set `APP_ENV=disabled` and restart the relevant services to disable this integration. Revoke consent to stop subsequent browser events. Preserve receipt rows for deduplication and leave existing application flows intact.
+Set `APP_ENV=disabled` and recreate the relevant services with that environment to disable this integration. Revoke consent to stop subsequent browser events. Preserve receipt rows for deduplication and leave existing application flows intact.
+
+
+## Production release on 9 December 2026
+
+The deployment is complete and healthy. Tracking remains explicitly disabled on frontend and backend. GA4 destination `G-7G6742V1NE` is configured, while Ads ID and conversion labels remain empty. Signup activation still requires a confirmed registration source and explicit Ads consent.
+
+- Application commit: `396d39c7`, on `feature/google-ads-tracking`, based on deployed SEO revision `9bc3c547`.
+- Frontend image: `staymaint-frontend:tracking-396d39c7` (`sha256:17546bf391e1756e1e45304b5d1a1d53d791f704b0ebcb24ef8ca92696732e95`).
+- Backend image: `staymaint-backend:tracking-396d39c7` (`sha256:a5a4d73c9393a1e0104800af57f8204d3652620039c25800db5472ce106d0342`).
+- Migration `conversion_tracking.0001_initial` was applied after a compressed database backup; Django system checks passed afterward.
+- All 433 frontend tests and 104 selected backend tests passed. Lint, TypeScript, migration consistency checks, and the production build passed.
+- The exact image passed a 22-page public/SEO crawl and a four-route browser smoke test before the switch. The same production checks passed afterward, with no page errors or Google tracking requests, including after allowing the existing analytics preference in the temporary browser.
+- All original frontend/backend environment values were preserved apart from tracking configuration. Database, Redis, Nginx, and demo container IDs remained unchanged. The temporary preview was removed.
+- The production disk had only about 2.7 GB free before preparation. Removing unused Docker build cache reclaimed 2.643 GB while retaining containers, images, rollback images, and database volumes.
+
+[Sanitized deployment verification](tracking/deployment-verification.json) contains the results. Full local build/audit artifacts, a database backup, and private release/rollback Compose overrides are retained in `/tmp/staymaint-tracking-artifacts/`; these private files must stay outside Git.
+
+This rollout preserves the live backend baseline by layering only the tracking app and reviewed hooks over its previous image. Existing billing changes in that baseline are not included in the tracking source commit. Preserve this baseline image or first reconcile that existing production billing source before rebuilding the backend entirely from the tracking branch.
+
+Rollback images are `staymaint-frontend:rollback-before-tracking-396d39c7` and `staymaint-backend:rollback-before-tracking-396d39c7`. The private rollback override preserves the previous runtime environment. To roll back application images under the same Compose project:
+
+```sh
+docker compose -p next_last \
+  -f /root/next_last/docker-compose.yml \
+  -f /tmp/staymaint-tracking-artifacts/rollback-compose.private.json \
+  up -d --no-deps --no-build --wait backend frontend
+```
+
+The receipt migration is additive and can remain applied during application rollback. Do not restore the full database merely to roll back these application images.

@@ -1,0 +1,75 @@
+{
+  "date_utc": "2026-12-09",
+  "application_commit": "396d39c7",
+  "branch": "feature/google-ads-tracking",
+  "frontend_tests_passed": 433,
+  "backend_tests_passed": 104,
+  "lint_errors": 0,
+  "lint_warnings": 182,
+  "production_build": "passed",
+  "migration": "conversion_tracking.0001_initial applied",
+  "production_public_pages_checked": 22,
+  "production_public_audit_issues": [],
+  "production_browser": {
+    "pages": [
+      {
+        "path": "/",
+        "status": 200
+      },
+      {
+        "path": "/contact/",
+        "status": 200
+      },
+      {
+        "path": "/demo/",
+        "status": 200
+      },
+      {
+        "path": "/auth/register/",
+        "status": 200
+      }
+    ],
+    "pageErrors": [],
+    "googleRequests": [],
+    "trackingDisabled": true
+  },
+  "containers": [
+    {
+      "service": "/nextjs-frontend",
+      "image": "staymaint-frontend:tracking-396d39c7",
+      "health": "healthy",
+      "preservedOriginalEnvironment": true,
+      "trackingDisabled": true
+    },
+    {
+      "service": "/django-backend",
+      "image": "staymaint-backend:tracking-396d39c7",
+      "health": "healthy",
+      "preservedOriginalEnvironment": true,
+      "trackingDisabled": true
+    },
+    {
+      "service": "/nginx",
+      "containerUnchanged": true
+    },
+    {
+      "service": "/db",
+      "containerUnchanged": true
+    },
+    {
+      "service": "/redis-cache",
+      "containerUnchanged": true
+    },
+    {
+      "service": "/django-demo-backend",
+      "containerUnchanged": true
+    },
+    {
+      "service": "/db-demo",
+      "containerUnchanged": true
+    }
+  ],
+  "backup_created": true,
+  "rollback_images_retained": true,
+  "preview_removed": true
+}

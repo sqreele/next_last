@@ -21,6 +21,7 @@ export function PublicAnalytics({ locale = "en" }: { locale?: "en" | "th" }) {
   }, [pathname]);
   function choose(next: string) {
     try { localStorage.setItem(ANALYTICS_CONSENT_KEY, next); setConsent(next); } catch { setConsent("denied"); }
+    window.dispatchEvent(new Event('staymaint:analytics-consent'));
   }
   return <aside aria-label={thai ? "ตัวเลือกการวัดผล" : "Analytics preferences"} className="mx-auto flex max-w-7xl flex-wrap items-center gap-3 px-4 py-5 text-xs text-muted-foreground">
     <p>{thai ? "การวัดผลปุ่มและแบบฟอร์มเป็นทางเลือก ไม่ส่งข้อมูลที่กรอกในฟอร์ม" : "Optional button and form measurement. Form contents are excluded."}</p>

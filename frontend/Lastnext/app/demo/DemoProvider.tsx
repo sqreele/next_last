@@ -2,6 +2,8 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 
+import { trackDemoStart } from "@/app/lib/analytics/tracking.mjs";
+
 import type { DemoJob, DemoSnapshot, DemoStatus } from "./types";
 import { useDemoLanguage } from "./DemoLanguageProvider";
 
@@ -36,6 +38,7 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
     try {
       const response = await fetch("/api/demo/", { cache: "no-store" });
       setSnapshot(await responseJson(response, text("บริการ Demo ไม่พร้อมใช้งาน", "Demo service is unavailable")));
+      trackDemoStart();
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : text("ไม่สามารถโหลดข้อมูล Demo ได้", "Unable to load demo data"));
     } finally {

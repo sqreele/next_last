@@ -660,6 +660,8 @@ def process_webhook_event(event):
                 receipt.processed_at = None
                 receipt.save(update_fields=['status', 'error_code', 'processed_at'])
             _dispatch_event(event)
+            from ..analytics import record_stripe_payment, safely_record
+            safely_record(record_stripe_payment, event)
             receipt.status = 'processed'
             receipt.error_code = None
             receipt.processed_at = timezone.now()

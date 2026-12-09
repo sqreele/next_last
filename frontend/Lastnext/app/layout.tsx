@@ -14,6 +14,8 @@ import { LocaleProvider } from '@/app/lib/i18n/LocaleProvider';
 import { cookies, headers } from 'next/headers';
 import { DEFAULT_LOCALE, SUPPORTED_LOCALES, type Locale } from '@/app/lib/i18n/dictionary';
 import { PropertyAccessGuard } from '@/app/components/auth/PropertyAccessGuard';
+import { GoogleTracking } from '@/app/components/analytics/GoogleTracking';
+import { getTrackingConfig } from '@/app/lib/analytics/config';
 import './globals.css';
 // Bilingual UI font (Thai + English)
 const lineSeed = localFont({
@@ -142,6 +144,7 @@ export default async function RootLayout({ children }: RootLayoutProps) {
         >
           Skip to main content
         </a>
+        <Suspense fallback={null}><GoogleTracking config={getTrackingConfig()} /></Suspense>
         <SWRProvider>
           <ThemeProvider>
           <LocaleProvider initialLocale={initialLocale}>

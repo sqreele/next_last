@@ -75,6 +75,8 @@ class RegisterView(APIView):
                 refresh_token=str(refresh),
                 expires_at=timezone.now() + timedelta(days=30),
             )
+            from ..analytics import record_signup, safely_record
+            safely_record(record_signup, user)
             logger.info("Local user registered successfully: user_id=%s", user.id)
             return Response(
                 {

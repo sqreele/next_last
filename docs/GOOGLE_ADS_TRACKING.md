@@ -1,0 +1,159 @@
+# StayMaint Google Ads tracking implementation
+
+The integration is prepared but is not ready for activation. The actual Ads ID and signup label have not been supplied. Public registration uses Auth0, while Django only links pre-provisioned accounts. A successful login or identity link does not establish a new registration. The signup hook therefore exists only at the backend registration creation point, which is currently disabled in production. Confirm the intended registration source before activating signup tracking.
+
+No production deployment has been performed. Existing unrelated edits in the original working tree are preserved. The release branch is based on the deployed SEO revision `9bc3c547`, retaining its public pages and metadata.
+
+## Architecture and consent audit
+
+The frontend uses Next.js 15 App Router and a shared `app/layout.tsx`. Django REST Framework handles account access, contact email delivery, demo data, and Stripe webhooks. Auth0 authentication uses a server session in Redis and an opaque browser cookie.
+
+The original checkout contained no active GA4, GTM, gtag.js, or consent UI. The deployed SEO revision additionally contains `PublicAnalytics`, whose existing buttons persist an analytics preference in `staymaint-public-analytics`, respect DNT/GPC, and emit local marketing events without loading a collector. The release preserves this UI and connects its analytics preference to Consent Mode. Ads storage and Ads user data remain denied unless a separate explicit Ads consent choice is supplied. `@vercel/analytics` is installed but has no active component import. Hosting-injected tags and external Google account settings still require Tag Assistant inspection before activation.
+
+The new global component returns no UI. It installs Consent Mode v2 defaults with `analytics_storage`, `ad_storage`, `ad_user_data`, and `ad_personalization` denied. It uses basic consent behavior: Google scripts are not loaded until a configured destination has the necessary consent. Ads measurement requires both ad storage and ad user data consent; personalization stays disabled. Analytics requires analytics storage consent.
+
+The existing public analytics preference is restored after hydration and propagated on same-tab choices and cross-tab storage changes. DNT and GPC override grants. For a separately approved Ads consent provider, dispatch this event after an explicit user choice and whenever that choice changes:
+
+```javascript
+window.dispatchEvent(new CustomEvent('staymaint:consent', {
+  detail: {
+    analytics_storage: 'granted', // Use the user's actual choice for every field.
+    ad_storage: 'granted',
+    ad_user_data: 'granted',
+    ad_personalization: 'denied',
+  },
+}));
+```
+
+Send `denied` for rejected or withdrawn categories. There is no implicit acceptance and no new banner. The existing public preference grants analytics only; Ads conversions remain inactive without explicit Ads consent. Previous backend receipts can be claimed within 24 hours when consent is later granted; demo access can be tracked when consent arrives while the successfully loaded demo remains open. Failed contact submissions and submissions made without eligible consent are not queued.
+
+Google receives only fixed event names, a fixed sanitized page location and title, opaque conversion receipt IDs, and the Stripe invoice ID, amount, and currency for purchases. The utility does not forward form fields, email, names, Auth0 identifiers, hotel names, operational records, query strings, page titles, or referrer URLs. Automatic page views, enhanced conversions, Google signals, URL passthrough, and advertising personalization are disabled in this integration. If GA4 is configured, disable Enhanced Measurement and automatic user-provided data collection in the Google property as well; external account settings cannot be controlled by these source changes.
+
+Consent implementation follows [Google's Consent Mode guide](https://developers.google.com/tag-platform/security/guides/consent).
+
+## Environment variables
+
+| Variable | Purpose |
+| --- | --- |
+| `APP_ENV` | Must equal `production` on frontend and backend to activate tracking. Use `disabled`, `development`, or `staging` elsewhere. |
+| `GOOGLE_ADS_ID` | Actual Ads destination, formatted `AW-` followed by digits. `AW-XXXXXXXXXX` fails validation. |
+| `GOOGLE_ADS_SIGNUP_LABEL` | Signup label, pending user input. |
+| `GOOGLE_ADS_DEMO_LABEL` | Leave blank until the demo conversion label is provided. |
+| `GOOGLE_ADS_LEAD_LABEL` | Leave blank until the lead conversion label is provided. |
+| `GOOGLE_ADS_PURCHASE_LABEL` | Leave blank until the purchase conversion label is provided. |
+| `GOOGLE_ANALYTICS_ID` | Optional GA4 measurement ID, formatted `G-…`. Analytics-only events use the supplied destination `G-7G6742V1NE`, recorded in the root `.env` and frontend environment example. |
+
+The frontend also requires `NODE_ENV=production`, HTTPS, and the exact hostname `staymaint.com` or `www.staymaint.com`. A production Next.js build alone does not activate staging tracking.
+
+Variables are read at runtime on the server. A small allowlisted configuration object is passed to the client through Next.js server component props. No new `NEXT_PUBLIC_*` variables or secrets are exposed, and no build arguments are required. Docker Compose explicitly forwards these frontend variables; the backend receives `APP_ENV` through its existing root `.env` configuration.
+
+## Event triggers
+
+| Event | Trigger | Google Ads status |
+| --- | --- | --- |
+| `demo_view` | Global route observer sees exactly `/demo` or `/demo/`. | Always analytics only. |
+| `demo_start` | `DemoProvider.refresh` successfully reads `/api/demo/`. | Requires its own demo label. |
+| `sign_up` | `RegisterView.post` completes account and session creation, then records a receipt. | Requires signup label and a confirmed production registration source. Auth0 login and identity linking never emit this event. |
+| `generate_lead` | Backend accepts the contact email and returns an opaque receipt; client handles HTTP 201 with that receipt. | Requires its own lead label. Honeypot and duplicate responses contain no conversion receipt. |
+| `purchase` | Signature-verified Stripe `invoice.paid` webhook completes billing validation and records a live, paid, positive-value, non-offline invoice bound to a local tenant. | Requires its own purchase label. Test-mode payments are excluded. |
+
+Stripe billing is currently restricted to test keys in Django settings and billing services. This restriction is preserved. Live purchase conversions remain inactive until a separately approved live billing implementation exists. USD and THB use authoritative minor-unit totals divided by 100; unsupported currencies fail closed. Trials, zero-value invoices, checkout redirects, and success query parameters never create purchase receipts.
+
+Signup and purchase receipts are claimed by the authenticated browser through a same-origin Next.js proxy. Purchases require billing access to the receipt's tenant. The global component checks on route entry and consent updates; billing routes also check every 15 seconds for delayed payment webhooks. An eligible billing user must return to the app within the 24-hour receipt window for a browser conversion to be sent. Renewal invoices also qualify as purchases if they meet the same verification rules.
+
+Each Ads conversion is sent as:
+
+```javascript
+gtag('event', 'conversion', {
+  send_to: conversionId + '/' + conversionLabel,
+  transaction_id: opaqueReceiptOrStripeInvoiceId,
+  // Verified purchases also include value and currency.
+});
+```
+
+Missing or invalid labels disable the respective Ads conversion without disabling eligible GA4 events. The utility loads one Google script and reuses a discovered gtag.js or GTM loader. The supplied `gtm.js?id=G-7G6742V1NE` snippet is supported by [Google's current unified tag documentation](https://developers.google.com/tag-platform/gtagjs); the prepared integration uses the compatible gtag.js loader and does not add the raw snippet separately, preserving consent defaults and duplicate prevention.
+
+## Duplicate prevention and delivery limits
+
+Backend signup and purchase receipts have unique source keys. Database row locks atomically claim analytics and Ads delivery independently, preventing duplicate claims across tabs, users, retries, navigation, and page refreshes. Persistent browser markers provide an additional guard for every event. Contact retries are suppressed by the existing backend duplicate check and do not receive a second receipt. Demo view and demo start are recorded once per browser storage lifetime, including repeated navigation and React rerenders.
+
+Delivery is intentionally at most once. Claims and browser markers are written before enqueueing a Google event. A blocked script, lost HTTP response after a claim, or a receipt-recording failure can lose a conversion; no delivery guarantee or automatic retry is claimed. Disabled browser storage fails closed. Clearing browser storage can allow a new demo event; signup and purchase database claims still prevent replay. Keep receipt source rows for deduplication rather than deleting them to retry conversions. Analytics failures do not interrupt registration, contact handling, demo access, or billing.
+
+## Modified files
+
+Frontend paths are relative to `frontend/Lastnext/`:
+
+- `app/layout.tsx`: mounts the global observer with runtime configuration.
+- `app/components/analytics/GoogleTracking.tsx`: consent bridge, route observer, and backend receipt collection.
+- `app/components/marketing/PublicAnalytics.tsx`: propagates the existing preference choice without changing its UI.
+- `app/lib/analytics/config.ts`: server-only runtime configuration.
+- `app/lib/analytics/tracking.mjs`: reusable Google tag, consent, event, privacy, and deduplication utility.
+- `app/lib/analytics/tracking.d.mts`: utility types.
+- `app/api/analytics/events/route.ts`: authenticated same-origin receipt proxy and configuration gates.
+- `app/demo/DemoProvider.tsx`: demo access success hook.
+- `app/contact/ContactPageClient.tsx`: accepted lead hook.
+- `env.example`: configuration template.
+- `tests/google-tracking.test.mjs`: tracking behavior tests.
+
+Backend paths are relative to `backend/myLubd/src/myappLubd/`:
+
+- `conversion_tracking/models.py`: durable conversion receipts in an independent Django app.
+- `analytics.py`: verified receipt creation, tenant authorization, and atomic claims.
+- `conversion_tracking/apps.py`, `conversion_tracking/__init__.py`, and `conversion_tracking/migrations/__init__.py`: app registration.
+- `conversion_tracking/migrations/0001_initial.py`: creates the receipt table without depending on unrelated billing changes.
+- `../myLubd/settings.py`: adds the isolated app to installed apps.
+- `urls.py`: authenticated receipt endpoint.
+- `view_modules/authentication.py`: backend registration success hook.
+- `billing/stripe_service.py`: records verified payments after webhook processing.
+- `contact.py`: opaque receipt only after accepted email delivery.
+- `tests_analytics.py`: consent channel claims, authorization, receipt expiry, stage gates, and payment verification tests.
+- `tests_contact.py`: checks the successful response receipt.
+
+Repository files: the local root `.env` records the supplied GA4 destination without enabling `APP_ENV`; `docker-compose.yml` forwards runtime configuration, and `docs/GOOGLE_ADS_TRACKING.md` provides this handoff. Some touched files already contained unrelated edits; preserve and review those separately. The separate `conversion_tracking` migration depends only on committed core migration 0109, so unrelated billing migration 0110 is not included in this release.
+
+## Verification
+
+From `frontend/Lastnext/`:
+
+```sh
+npm test
+npm run lint
+npm run typecheck
+STAYMAINT_LOW_MEMORY_BUILD=1 npm run build
+```
+
+Focused tracking checks:
+
+```sh
+node --test tests/google-tracking.test.mjs tests/contact-page.test.mjs tests/contact-route.test.mjs tests/public-demo.test.mjs tests/public-seo.test.mjs
+```
+
+From an isolated backend test environment containing the edited source:
+
+```sh
+python manage.py test myappLubd.tests_analytics myappLubd.tests_contact myappLubd.tests_auth0_identity myappLubd.tests_auth_hardening myappLubd.tests_stripe_billing
+```
+
+Use a separate test database. Ensure Django's test mode is enabled if invoking `call_command` directly. The running backend container may use a different checkout; running tests against that checkout does not validate these edits.
+
+Results:
+
+- All 433 frontend tests passed in the production-based isolated release; the initial sandbox date/time failure was caused by `spawnSync EPERM`.
+- All 104 selected backend tests passed against an isolated copy of the edited source and a separate PostgreSQL test database. The test database was destroyed afterward.
+- The five focused frontend test files passed. Tracking tests were rerun successfully after the final utility change.
+- Lint passed with 182 existing warnings and no errors. TypeScript checking passed. `git diff --check` passed.
+- Production build passed on the isolated production-based release with `STAYMAINT_LOW_MEMORY_BUILD=1` and a 768 MB Node heap. Earlier attempts on the older checkout failed from memory pressure; the deployed SEO revision preserves its improved route splitting.
+
+## Deployment steps requiring approval
+
+1. Obtain the actual Ads ID and signup label. Confirm the production registration source; connect `record_signup(user)` only to a backend-confirmed new registration transaction. Do not reinterpret login or identity linking as registration without an explicit product decision.
+2. Connect and verify a consent provider. Keep `APP_ENV=disabled` while preparing this release. Leave demo, lead, and purchase Ads labels empty.
+3. Review the independent conversion tracking migration and leave unrelated workspace changes out of this release. Run checks against the final release checkout, then request production deployment approval.
+4. After approval, back up the database, apply the `conversion_tracking` migration, and deploy the reviewed backend and frontend release together. This document's commands are instructions, not a deployment already performed.
+5. Set `APP_ENV=production` on frontend and backend only after signup semantics and consent are resolved. Supply the real Ads ID and signup label in the runtime environment. Restart services as part of the approved release; changing these server runtime values does not require embedding them in a new client build.
+6. Use Google Tag Assistant on the canonical production domain. Verify one loader, four denied consent defaults before configuration, no Google requests before consent, and correct updates on acceptance and withdrawal. Use the consent provider's real controls rather than granting consent through the browser console for other users.
+7. Complete one controlled backend-confirmed registration. Verify one signup event and one Ads conversion addressed to the supplied signup label, with no user data. Refresh, navigate, retry collection, and use a second tab to verify no duplicate claim. Existing-user logins, rejected registration, unprovisioned Auth0 accounts, and registration-page views must produce no signup conversion.
+8. Confirm demo visits create only analytics `demo_view` and successful demo access creates `demo_start`; only accepted contact email responses create leads. Keep their Ads labels blank until each label is separately provided.
+9. Keep purchase conversions inactive while billing remains test-only. After a separately approved live billing release and purchase label, verify a controlled paid invoice has its Stripe transaction ID, exact value, and currency and that retrying the webhook does not duplicate the receipt.
+
+Set `APP_ENV=disabled` and restart the relevant services to disable this integration. Revoke consent to stop subsequent browser events. Preserve receipt rows for deduplication and leave existing application flows intact.

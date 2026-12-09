@@ -46,7 +46,8 @@ class ContactSubmissionTests(SimpleTestCase):
     def test_valid_submission_sends_email(self, send):
         response = self.post()
         self.assertEqual(response.status_code, status.HTTP_201_CREATED)
-        self.assertEqual(response.data, {'detail': 'Message sent.'})
+        self.assertEqual(response.data['detail'], 'Message sent.')
+        self.assertRegex(response.data['conversion_receipt'], r'^[a-f0-9]{32}$')
         send.assert_called_once()
         self.assertEqual(send.call_args.args[0]['email'], 'john@example.com')
 

@@ -22,6 +22,7 @@ from .billing.views import (
 )
 from .billing.company_views import CompanyOverviewView, CompanyPreviewView, CompanyConfirmView, CompanyOperationView
 from .line_integration import LineWebhookView
+from .analytics import ConversionEventsView
 from .contact import ContactSubmissionView
 from .demo_api import DemoImageView, DemoJobCommentView, DemoJobView, DemoResetView, DemoSnapshotView, DemoDocumentView
 from .demo_email_preview import DemoEmailPreviewView
@@ -68,6 +69,7 @@ urlpatterns = [
     # Static file serving (fallback when Django's built-in serving fails)
     path('static/<path:file_path>', views.serve_static_file, name='serve_static_file'),
 
+    path('api/v1/analytics/events/', ConversionEventsView.as_view(), name='conversion-events'),
     path('api/v1/billing/checkout/', StripeCheckoutView.as_view(), name='stripe-checkout'),
     path('api/v1/billing/company/', CompanyOverviewView.as_view(), name='company-billing'),
     path('api/v1/billing/preview/', CompanyPreviewView.as_view(), name='company-billing-preview'),

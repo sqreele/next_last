@@ -2,6 +2,7 @@
 
 import hashlib
 import logging
+import uuid
 from html import escape
 
 from django.conf import settings
@@ -199,4 +200,5 @@ class ContactSubmissionView(APIView):
             )
 
         logger.info('Contact email accepted for delivery category=%s', payload['category'])
-        return Response({'detail': 'Message sent.'}, status=status.HTTP_201_CREATED)
+        receipt = uuid.uuid4().hex
+        return Response({'detail': 'Message sent.', 'conversion_receipt': receipt}, status=status.HTTP_201_CREATED)

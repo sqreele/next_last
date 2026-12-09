@@ -177,6 +177,8 @@ The deployment is complete and healthy. GA4 destination `G-7G6742V1NE` now loads
 
 This rollout preserves the live backend baseline by layering only the tracking app and reviewed hooks over its previous image. Existing billing changes in that baseline are not included in the tracking source commit. Preserve this baseline image or first reconcile that existing production billing source before rebuilding the backend entirely from the tracking branch.
 
+The later [workspace reconciliation](WORKSPACE_RECONCILIATION.md) commits that billing source alongside migration 0110 and merges the released tracking source into the main branch. The reconciled main source therefore closes this baseline gap for a future full backend build; the deployment description above remains the historical image-overlay record.
+
 Rollback images are `staymaint-frontend:rollback-before-tracking-396d39c7` and `staymaint-backend:rollback-before-tracking-396d39c7`. The private rollback override preserves the previous runtime environment. To roll back application images under the same Compose project:
 
 ```sh

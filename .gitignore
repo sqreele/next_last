@@ -19,3 +19,6 @@ before_merge_*.sql
 frontend/Lastnext/.playwright/
 frontend/Lastnext/playwright-report/
 frontend/Lastnext/test-results/
+
+# Nested Git worktrees are local checkouts, not project source.
+/.worktrees/

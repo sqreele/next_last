@@ -117,5 +117,5 @@ class Command(BaseCommand):
         if not has_demo_data:
             call_command('seed_presentation_demo', property_id=PROPERTY_ID, apply=True, verbosity=0)
         technicians = list(User.objects.filter(username__in=['demo-somchai', 'demo-narin', 'demo-krit']).order_by('username'))
-        seed_demo_machines(property_obj, technicians)
+        seed_demo_machines(property_obj, technicians, reset=options['reset'])
         self.stdout.write(self.style.SUCCESS('Public demo database is ready.'))

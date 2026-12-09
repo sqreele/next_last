@@ -6,6 +6,7 @@ import { trackDemoStart } from "@/app/lib/analytics/tracking.mjs";
 
 import type { DemoJob, DemoSnapshot, DemoStatus } from "./types";
 import { useDemoLanguage } from "./DemoLanguageProvider";
+import { mergeDemoMachine } from "./machine-snapshot.mjs";
 
 type DemoContextValue = {
   snapshot: DemoSnapshot | null;
@@ -50,7 +51,7 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
 
   const createJob = useCallback(async (body: FormData) => {
     const job = await responseJson(await fetch("/api/demo/", { method: "POST", body }), text("ไม่สามารถสร้างงานได้", "Unable to create job")) as DemoJob;
-    setSnapshot((current) => current ? { ...current, jobs: [job, ...current.jobs] } : current);
+    setSnapshot((current) => current ? mergeDemoMachine({ ...current, jobs: [job, ...current.jobs] }, job.machine) : current);
     return job;
   }, [text]);
 
@@ -67,7 +68,7 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
       body = JSON.stringify({ status });
     }
     const job = await responseJson(await fetch(`/api/demo/${encodeURIComponent(jobId)}/`, { method: "PATCH", headers, body }), text("ไม่สามารถอัปเดตงานได้", "Unable to update job")) as DemoJob;
-    setSnapshot((current) => current ? { ...current, jobs: current.jobs.map((item) => item.id === job.id ? job : item) } : current);
+    setSnapshot((current) => current ? mergeDemoMachine({ ...current, jobs: current.jobs.map((item) => item.id === job.id ? job : item) }, job.machine) : current);
     return job;
   }, [text]);
 

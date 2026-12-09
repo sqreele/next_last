@@ -9,7 +9,7 @@ from .models import DemoJobMachine, Job, JobComment, Machine, PreventiveMaintena
 
 
 @transaction.atomic
-def seed_demo_machines(property_obj, technicians):
+def seed_demo_machines(property_obj, technicians, reset=False):
     now = timezone.now()
     # All identifiers and supplier details below are fictional demonstration data.
     specs = [
@@ -22,17 +22,19 @@ def seed_demo_machines(property_obj, technicians):
     ]
     machines = {}
     for index, (code, name, category, location, brand, status, description) in enumerate(specs):
-        machines[code], _ = Machine.objects.update_or_create(
+        machines[code], created_machine = Machine.objects.update_or_create(
             property=property_obj, machine_id=f'DEMO-{code}-001',
             defaults={
                 'name': name, 'category': category, 'location': location, 'brand': brand,
                 'status': status, 'description': description,
                 'serial_number': f'DEMO-SN-{code}-001', 'asset_tag': f'CT-EQ-{index + 1:03d}',
                 'installation_date': (now - timedelta(days=730 + index * 90)).date(),
-                'last_maintenance_date': now - timedelta(days=7 + index * 3),
                 'warranty_end_date': (now + timedelta(days=180 - index * 120)).date(),
             },
         )
+        if created_machine or reset or machines[code].last_maintenance_date is None:
+            machines[code].last_maintenance_date = now - timedelta(days=7 + index * 3)
+            Machine.objects.filter(pk=machines[code].pk).update(last_maintenance_date=machines[code].last_maintenance_date)
 
     work = [
         ('HVAC', 'Preventive Monthly', 'completed', 'medium', 7, 'ล้างคอยล์ร้อนและตรวจแรงดันน้ำยา', 'ล้างคอยล์ ตรวจแรงดัน 120 psi และกระแสไฟ 18 A ทดสอบเดินเครื่องปกติ'),

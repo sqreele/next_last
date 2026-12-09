@@ -4,6 +4,7 @@ from django.conf import settings
 from django.core.management import call_command
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db import transaction
+from django.db.models import Q
 from django.http import FileResponse, Http404
 from django.utils import timezone
 from django.utils.crypto import get_random_string
@@ -60,6 +61,13 @@ def _serialize_machine(machine):
         'status', 'description', 'asset_tag', 'installation_date',
         'last_maintenance_date', 'warranty_end_date',
     )}
+
+
+def _record_machine_completion(machine_pk, completed_at):
+    if completed_at is not None:
+        Machine.objects.filter(pk=machine_pk).filter(
+            Q(last_maintenance_date__isnull=True) | Q(last_maintenance_date__lt=completed_at),
+        ).update(last_maintenance_date=completed_at)
 
 
 def _serialize_job(job):
@@ -282,6 +290,7 @@ class DemoSnapshotView(APIView):
                 Job.objects.bulk_create([job])
                 if machine:
                     DemoJobMachine.objects.create(job=job, machine=machine)
+                    _record_machine_completion(machine.pk, job.completed_at)
                 for document in documents:
                     doc = DemoJobDocument(job=job, name=Path(document.name).name[:200], size=document.size)
                     doc.file.save(f'{uuid.uuid4().hex}.pdf', document, save=False)
@@ -374,6 +383,9 @@ class DemoJobView(APIView):
         try:
             with transaction.atomic():
                 Job.all_objects.filter(pk=job.pk).update(**updates)
+                machine_link = getattr(job, 'demo_machine', None)
+                if requested_status == 'completed' and machine_link:
+                    _record_machine_completion(machine_link.machine_id, now)
                 if after_upload is not None:
                     JobImage.objects.create(
                         job=job, image=after_upload, image_type='after', uploaded_by=job.user,

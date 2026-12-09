@@ -1,0 +1,111 @@
+{
+  "dateUTC": "2026-12-09",
+  "sourceRevision": "7763764e",
+  "frontendTestsPassed": 435,
+  "backendTestsPassed": 333,
+  "billingBrowserLocales": [
+    "en",
+    "th"
+  ],
+  "billingBrowserWidths": [
+    320,
+    390,
+    1280
+  ],
+  "productionBuildPassed": true,
+  "publicBuildConfigurationPreserved": true,
+  "runtimeDependencyManifestsMatched": true,
+  "temporaryBuildSwapRemoved": true,
+  "previewContainerRemoved": true,
+  "previewPagesChecked": 22,
+  "livePagesChecked": 22,
+  "publicAuditIssues": [],
+  "liveApiChecks": [
+    {
+      "path": "/api/health/",
+      "status": 200
+    },
+    {
+      "path": "/api/demo/",
+      "status": 200,
+      "machines": 6,
+      "jobs": 20,
+      "machineMaintenanceFieldsPresent": true
+    },
+    {
+      "path": "/api/v1/health/",
+      "status": 401,
+      "unauthenticatedAccessDenied": true
+    },
+    {
+      "path": "/api/v1/users/",
+      "status": 401,
+      "unauthenticatedAccessDenied": true
+    }
+  ],
+  "consentCheck": {
+    "dateUTC": "2026-12-09T11:01:43.625Z",
+    "googleNetworkStubbed": true,
+    "ga4Id": "G-7G6742V1NE",
+    "beforeConsentGoogleRequests": 0,
+    "loaderHttpStatus": 200,
+    "loaderCount": 1,
+    "demoViewQueued": true,
+    "adsConversions": 0,
+    "pageErrors": []
+  },
+  "services": [
+    {
+      "service": "/nextjs-frontend",
+      "image": "staymaint-frontend:reconciled-7763764e",
+      "imageId": "sha256:9c9f4003ff692ea9569fc438101c6c9b9d3db3740e76ba065d961c2181f58ef2",
+      "health": "healthy",
+      "originalEnvironmentPreserved": true,
+      "revision": "7763764e"
+    },
+    {
+      "service": "/django-backend",
+      "image": "staymaint-backend:reconciled-7763764e",
+      "imageId": "sha256:49d4945492c366bff734fc4ef385e28b323ae1e20aa5860c6fd6078cc151799a",
+      "health": "healthy",
+      "originalEnvironmentPreserved": true,
+      "revision": "7763764e"
+    },
+    {
+      "service": "/django-demo-backend",
+      "image": "staymaint-backend:reconciled-7763764e",
+      "imageId": "sha256:49d4945492c366bff734fc4ef385e28b323ae1e20aa5860c6fd6078cc151799a",
+      "health": "healthy",
+      "originalEnvironmentPreserved": true,
+      "revision": "7763764e"
+    },
+    {
+      "service": "/db",
+      "containerUnchanged": true
+    },
+    {
+      "service": "/db-demo",
+      "containerUnchanged": true
+    },
+    {
+      "service": "/redis-cache",
+      "containerUnchanged": true
+    },
+    {
+      "service": "/nginx",
+      "containerUnchanged": true
+    }
+  ],
+  "productionHadNoPendingMigration": true,
+  "demoMigrationsApplied": [
+    "myappLubd.0108_pm_recurrence_source_job",
+    "myappLubd.0109_pm_recurrence_source_pm",
+    "conversion_tracking.0001_initial",
+    "myappLubd.0110_individual_property_billing"
+  ],
+  "postDeploymentMigrationPlansEmpty": true,
+  "productionAndDemoBackupsCreated": true,
+  "billingContractSetupExecuted": false,
+  "paymentExecuted": false,
+  "productionUserCreatedForTesting": false
+}

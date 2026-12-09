@@ -4,6 +4,8 @@ The main workspace's pending billing, equipment grouping, and demo changes are p
 
 This reconciliation changes repository source and history only. It does not deploy another production release, apply a production migration, alter billing contracts, enable Ads consent, or send a test conversion.
 
+The owner subsequently authorized deployment of this reconciled source. That completed rollout and its verification are recorded in [the production release report](RECONCILED_PRODUCTION_RELEASE.md).
+
 ## Retained work
 
 | Area | Commit | Result |

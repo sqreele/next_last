@@ -84,12 +84,18 @@ no-trailing-slash `proxy_pass` behavior. Validate actual health endpoints:
 
 ```bash
 curl -I https://staymaint.com
-curl -I https://staymaint.com/api/v1/health/
+curl -I https://staymaint.com/api/health/
 curl -I https://hotelcarepro.com
 
 docker exec nginx wget -S --spider http://frontend:3000/api/health
-docker exec nginx wget -S --spider http://backend:8000/api/v1/health/
+docker exec nginx wget --header='X-Forwarded-Proto: https' -S --spider http://backend:8000/api/v1/health/
 ```
+
+The public `/api/v1/` BFF requires authentication, including `/api/v1/health/`;
+an anonymous 401 there is expected. Use `/api/health/` for public frontend health
+and the internal backend probe above for backend health. The current release,
+private runtime override, and retained rollback images are documented in
+[the reconciled production release report](docs/RECONCILED_PRODUCTION_RELEASE.md).
 
 ## Manual resilience checks
 

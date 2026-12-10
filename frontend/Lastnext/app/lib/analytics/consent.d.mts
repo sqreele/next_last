@@ -1,0 +1,10 @@
+import type { Consent } from './tracking.mjs';
+export type ConsentCategory = 'analytics' | 'ads';
+export type ConsentPreferences = { analytics: 'granted' | 'denied'; ads: 'granted' | 'denied'; restricted: boolean };
+type ConsentStorage = Pick<Storage, 'getItem' | 'setItem'>;
+type BrowserPrivacy = { doNotTrack?: string | null; globalPrivacyControl?: boolean };
+export const ADS_CONSENT_KEY: string;
+export const CONSENT_PREFERENCES_EVENT: string;
+export function readConsentPreferences(storage?: ConsentStorage | null, privacy?: BrowserPrivacy): ConsentPreferences;
+export function writeConsentPreference(storage: ConsentStorage, category: ConsentCategory, value: 'granted' | 'denied'): boolean;
+export function googleConsentForPreferences(preferences?: Partial<ConsentPreferences>): Consent;

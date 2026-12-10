@@ -3,6 +3,7 @@
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { ANALYTICS_CONSENT_KEY } from '@/app/lib/conversion-events.mjs';
+import { ADS_CONSENT_KEY, CONSENT_PREFERENCES_EVENT, readConsentPreferences, googleConsentForPreferences } from '@/app/lib/analytics/consent.mjs';
 import {
   initializeTracking, updateTrackingConsent, trackingChannels, trackEvent, trackDemoView,
   type Consent, type TrackingConfig, type Payment,
@@ -35,24 +36,23 @@ export function GoogleTracking({ config }: { config: TrackingConfig }) {
       void collect();
     };
     const syncPublicConsent = () => {
-      let granted = false;
-      try { granted = localStorage.getItem(ANALYTICS_CONSENT_KEY) === 'granted'; } catch { /* Denied without storage. */ }
-      onConsent(new CustomEvent('staymaint:consent', { detail: {
-        analytics_storage: granted ? 'granted' : 'denied',
-        // The existing public preference authorizes analytics only.
-        ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
-      } }));
+      let preferences;
+      try { preferences = readConsentPreferences(localStorage, navigator); }
+      catch { preferences = readConsentPreferences(null, navigator); }
+      onConsent(new CustomEvent('staymaint:consent', { detail: googleConsentForPreferences(preferences) }));
     };
-    const onStorage = (event: StorageEvent) => { if (!event.key || event.key === ANALYTICS_CONSENT_KEY) syncPublicConsent(); };
+    const onStorage = (event: StorageEvent) => {
+      if (!event.key || event.key === ANALYTICS_CONSENT_KEY || event.key === ADS_CONSENT_KEY) syncPublicConsent();
+    };
     window.addEventListener('staymaint:consent', onConsent);
-    window.addEventListener('staymaint:analytics-consent', syncPublicConsent);
+    window.addEventListener(CONSENT_PREFERENCES_EVENT, syncPublicConsent);
     window.addEventListener('storage', onStorage);
     syncPublicConsent();
     // Covers verified payments arriving after the browser returns from Stripe.
     const timer = pathname.startsWith('/dashboard/settings/billing') ? window.setInterval(() => void collect(), 15000) : undefined;
     return () => {
       window.removeEventListener('staymaint:consent', onConsent);
-      window.removeEventListener('staymaint:analytics-consent', syncPublicConsent);
+      window.removeEventListener(CONSENT_PREFERENCES_EVENT, syncPublicConsent);
       window.removeEventListener('storage', onStorage);
       window.clearInterval(timer);
     };

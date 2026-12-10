@@ -190,7 +190,7 @@ export default function UtilityConsumptionView() {
     return buildPrimaryYearSeries(monthFilteredRows, primaryYear);
   }, [monthFilteredRows, primaryYear]);
   const electricitySeries = primaryYearSeries.map((point) => ({ label: point.label, value: point.totalkwh }));
-  const waterSeries = primaryYearSeries.map((point) => ({ label: point.label, value: point.water }));
+  const waterSeries = primaryYearSeries.map((point) => ({ label: point.label, value: point.water_unit }));
 
   const isEmpty = !loading && !error && selectedProperty && rows.length === 0;
 

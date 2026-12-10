@@ -18,6 +18,7 @@ export type MetricKey =
   | 'offpeakkwh'
   | 'totalelectricity'
   | 'water'
+  | 'water_unit'
   | 'nightsale';
 
 export interface UtilityConsumptionRow {
@@ -29,5 +30,6 @@ export interface UtilityConsumptionRow {
   totalelectricity: number;
   electricity_cost_budget: number;
   water: number;
+  water_unit: number;
   nightsale: number;
 }

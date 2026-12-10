@@ -13,7 +13,7 @@ export default function UtilityBreakdown({ summary }: { summary: UtilitySummary 
     },
     {
       label: t("utility.water"),
-      values: [`${number.format(summary.water)} m³`],
+      values: [`${number.format(summary.water)} THB`, `${t("utility.waterUnit")}: ${number.format(summary.water_unit)} m³`],
     },
   ];
 

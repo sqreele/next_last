@@ -3010,8 +3010,17 @@ class UtilityConsumption(models.Model):
         help_text="Budgeted electricity cost for the month"
     )
     
-    # Water field
+    # Water fields
     water = models.DecimalField(
+        verbose_name="Water Amount",
+        max_digits=10,
+        decimal_places=2,
+        null=True,
+        blank=True,
+        help_text="Total water cost"
+    )
+    water_unit = models.DecimalField(
+        verbose_name="Water Unit",
         max_digits=10,
         decimal_places=2,
         null=True,

@@ -19,7 +19,7 @@ test("page renders the professional header and KPI summary", () => {
   assert.match(view, /<SummaryCards/);
   assert.match(summary, /utility\.electricityCost/);
   assert.match(summary, /utility\.electricityConsumption/);
-  assert.match(summary, /utility\.waterConsumption/);
+  assert.match(summary, /utility\.waterUnit/);
   assert.match(summary, /utility\.budgetVariance/);
 });
 
@@ -71,10 +71,12 @@ test("cost comparison uses only the common THB currency", () => {
 
 test("table headings carry engineering units while cells preserve raw values", () => {
   assert.match(table, /utility\.totalKwh[\s\S]*\(kWh\)/);
-  assert.match(table, /utility\.water[\s\S]*\(m³\)/);
+  assert.match(table, /utility\.water[\s\S]*\(THB\)/);
+  assert.match(table, /utility\.waterUnit[\s\S]*\(m³\)/);
   assert.match(table, /utility\.electricityCost[\s\S]*\(THB\)/);
   assert.match(table, /number\.format\(row\.totalkwh\)/);
   assert.match(table, /number\.format\(row\.water\)/);
+  assert.match(table, /number\.format\(row\.water_unit\)/);
 });
 
 test("unsupported utility types and fabricated occupancy KPIs are absent", () => {
@@ -117,4 +119,32 @@ test("mobile layout keeps filters and records available without accidental overf
   assert.match(table, /md:hidden/);
   assert.match(table, /hidden max-h-\[32rem\] overflow-auto md:block/);
   assert.doesNotMatch(view, /overflow-x-auto/);
+});
+
+const ts = (await import("typescript")).default;
+const { outputText } = ts.transpileModule(utilityData, {
+  compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2020 },
+});
+const helpers = await import(`data:text/javascript;base64,${Buffer.from(outputText).toString("base64")}`);
+
+test("water amount and unit are normalized, summed, and charted independently", () => {
+  const rows = [
+    helpers.coerceUtilityConsumptionRow({ month: "January", year: 2026, water: "1500.50", water_unit: "30.25" }),
+    helpers.coerceUtilityConsumptionRow({ month: "February", year: 2026, water: "2000", water_unit: "40" }),
+  ];
+  const totals = helpers.calculateSummary(rows);
+  assert.equal(totals.water, 3500.5);
+  assert.equal(totals.water_unit, 70.25);
+  const [january] = helpers.buildPrimaryYearSeries(rows, 2026);
+  assert.equal(january.water, 1500.5);
+  assert.equal(january.water_unit, 30.25);
+  assert.equal(helpers.buildYoYSeries(rows, [2026], "water_unit")[0]["2026"], 30.25);
+  assert.match(view, /value: point\.water_unit/);
+});
+
+test("legacy records without water units do not treat the water amount as volume", () => {
+  const row = helpers.coerceUtilityConsumptionRow({ month: "January", year: 2026, water: "1500" });
+  assert.equal(row.water, 1500);
+  assert.equal(row.water_unit, 0);
+  assert.equal(helpers.calculateSummary([row]).water_unit, 0);
 });

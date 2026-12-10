@@ -11,6 +11,7 @@ export interface UtilitySummary {
   totalkwh: number;
   totalelectricity: number;
   water: number;
+  water_unit: number;
   variance: number;
 }
 
@@ -32,7 +33,12 @@ const cards = [
   { key: "totalElectricity", labelKey: "utility.electricityCost", unit: "THB" },
   {
     key: "water",
-    labelKey: "utility.waterConsumption",
+    labelKey: "utility.water",
+    unit: "THB",
+  },
+  {
+    key: "waterUnit",
+    labelKey: "utility.waterUnit",
     unit: "m³",
   },
   {
@@ -126,13 +132,13 @@ function CardComparisonLine({
       ? current.totalkwh
       : cardKey === "totalElectricity"
         ? current.totalelectricity
-        : current.water;
+        : cardKey === "waterUnit" ? current.water_unit : current.water;
   const prev =
     cardKey === "totalKwh"
       ? previous.totalkwh
       : cardKey === "totalElectricity"
         ? previous.totalelectricity
-        : previous.water;
+        : cardKey === "waterUnit" ? previous.water_unit : previous.water;
 
   const insight = describeRelativeCountChange(cur, prev);
 
@@ -163,6 +169,7 @@ export default function SummaryCards({
     totalKwh: formatNumber(summary.totalkwh, numberLocale),
     totalElectricity: formatNumber(summary.totalelectricity, numberLocale),
     water: formatNumber(summary.water, numberLocale),
+    waterUnit: formatNumber(summary.water_unit, numberLocale),
     variance: formatNumber(summary.variance, numberLocale),
   } as const;
 
@@ -176,7 +183,7 @@ export default function SummaryCards({
           {comparisonScopeNote}
         </p>
       ) : null}
-      <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-4">
+      <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-5">
         {cards.map((card) => (
           <div
             key={card.key}

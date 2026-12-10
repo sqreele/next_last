@@ -23,6 +23,7 @@ class UtilityConsumptionAdmin(OperationalPropertyAdminMixin, admin.ModelAdmin):
         'totalelectricity',
         'electricity_cost_budget',
         'water',
+        'water_unit',
         'nightsale',
         'created_by',
         'created_at',
@@ -44,7 +45,7 @@ class UtilityConsumptionAdmin(OperationalPropertyAdminMixin, admin.ModelAdmin):
             'fields': ('totalkwh', 'onpeakkwh', 'offpeakkwh', 'totalelectricity', 'electricity_cost_budget')
         }),
         ('Other Utilities', {
-            'fields': ('water', 'nightsale')
+            'fields': ('water', 'water_unit', 'nightsale')
         }),
         ('Metadata', {
             'fields': ('created_by', 'created_at', 'updated_at')
@@ -77,7 +78,8 @@ class UtilityConsumptionAdmin(OperationalPropertyAdminMixin, admin.ModelAdmin):
             'Off Peak kWh',
             'Total Electricity',
             'Electricity Cost Budget',
-            'Water',
+            'Water Amount',
+            'Water Unit',
             'Night Sale',
             'Created By',
             'Created By Email',
@@ -98,6 +100,7 @@ class UtilityConsumptionAdmin(OperationalPropertyAdminMixin, admin.ModelAdmin):
                 consumption.totalelectricity or 0,
                 consumption.electricity_cost_budget or 0,
                 consumption.water or 0,
+                consumption.water_unit or 0,
                 consumption.nightsale or 0,
                 consumption.created_by.username if consumption.created_by else '',
                 consumption.created_by.email if consumption.created_by else '',

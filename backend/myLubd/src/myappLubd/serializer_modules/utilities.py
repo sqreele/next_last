@@ -29,6 +29,7 @@ class UtilityConsumptionSerializer(serializers.ModelSerializer):
     totalelectricity = serializers.DecimalField(**_UTILITY_DECIMAL_KWARGS)
     electricity_cost_budget = serializers.DecimalField(**_UTILITY_DECIMAL_KWARGS)
     water = serializers.DecimalField(**_UTILITY_DECIMAL_KWARGS)
+    water_unit = serializers.DecimalField(**_UTILITY_DECIMAL_KWARGS)
     nightsale = serializers.DecimalField(**_UTILITY_DECIMAL_KWARGS)
 
     class Meta:
@@ -47,6 +48,7 @@ class UtilityConsumptionSerializer(serializers.ModelSerializer):
             'totalelectricity',
             'electricity_cost_budget',
             'water',
+            'water_unit',
             'nightsale',
             'created_at',
             'updated_at',
@@ -80,7 +82,7 @@ class UtilityConsumptionSerializer(serializers.ModelSerializer):
 
         for field in (
             'totalkwh', 'onpeakkwh', 'offpeakkwh', 'totalelectricity',
-            'electricity_cost_budget', 'water', 'nightsale',
+            'electricity_cost_budget', 'water', 'water_unit', 'nightsale',
         ):
             value = data.get(field)
             if value is not None and value < 0:
@@ -100,6 +102,7 @@ class UtilityConsumptionListSerializer(serializers.ModelSerializer):
     totalelectricity = serializers.DecimalField(**_UTILITY_DECIMAL_KWARGS)
     electricity_cost_budget = serializers.DecimalField(**_UTILITY_DECIMAL_KWARGS)
     water = serializers.DecimalField(**_UTILITY_DECIMAL_KWARGS)
+    water_unit = serializers.DecimalField(**_UTILITY_DECIMAL_KWARGS)
     nightsale = serializers.DecimalField(**_UTILITY_DECIMAL_KWARGS)
 
     class Meta:
@@ -117,6 +120,7 @@ class UtilityConsumptionListSerializer(serializers.ModelSerializer):
             'totalelectricity',
             'electricity_cost_budget',
             'water',
+            'water_unit',
             'nightsale',
             'created_at',
             'updated_at'

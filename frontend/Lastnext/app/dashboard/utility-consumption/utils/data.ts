@@ -27,6 +27,7 @@ export function coerceUtilityConsumptionRow(
     totalelectricity: toFiniteNumber(r.totalelectricity),
     electricity_cost_budget: toFiniteNumber(r.electricity_cost_budget),
     water: toFiniteNumber(r.water),
+    water_unit: toFiniteNumber(r.water_unit),
     nightsale: toFiniteNumber(r.nightsale),
   };
 }
@@ -67,6 +68,7 @@ export const metricOptions: Array<{ labelKey: string; value: MetricKey }> = [
   { labelKey: 'utility.metricOffPeakKwh', value: 'offpeakkwh' },
   { labelKey: 'utility.metricElectricityCost', value: 'totalelectricity' },
   { labelKey: 'utility.metricWater', value: 'water' },
+  { labelKey: 'utility.metricWaterUnit', value: 'water_unit' },
   { labelKey: 'utility.metricNightSale', value: 'nightsale' },
 ];
 
@@ -136,6 +138,7 @@ export function buildPrimaryYearSeries(rows: UtilityConsumptionRow[], year: numb
       totalelectricity: row ? toFiniteNumber(row.totalelectricity) : null,
       electricity_cost_budget: row ? toFiniteNumber(row.electricity_cost_budget) : null,
       water: row ? toFiniteNumber(row.water) : null,
+      water_unit: row ? toFiniteNumber(row.water_unit) : null,
       nightsale: row ? toFiniteNumber(row.nightsale) : null,
       totalkwh: row ? toFiniteNumber(row.totalkwh) : null,
     };
@@ -159,15 +162,17 @@ export function calculateSummary(rows: UtilityConsumptionRow[]) {
       acc.totalelectricity += toFiniteNumber(row.totalelectricity);
       acc.electricity_cost_budget += toFiniteNumber(row.electricity_cost_budget);
       acc.water += toFiniteNumber(row.water);
+      acc.water_unit += toFiniteNumber(row.water_unit);
       return acc;
     },
-    { totalkwh: 0, totalelectricity: 0, electricity_cost_budget: 0, water: 0 }
+    { totalkwh: 0, totalelectricity: 0, electricity_cost_budget: 0, water: 0, water_unit: 0 }
   );
 
   return {
     totalkwh: totals.totalkwh,
     totalelectricity: totals.totalelectricity,
     water: totals.water,
+    water_unit: totals.water_unit,
     variance: totals.totalelectricity - totals.electricity_cost_budget,
   };
 }

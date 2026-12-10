@@ -1,6 +1,6 @@
 # Independent Google Ads consent
 
-The owner approved the separate Ads controls on 10 December 2026. Rollout verification is pending. Existing analytics consent does not grant Ads consent. Google Ads measurement defaults off, has separate allow/off buttons in English and Thai, and follows DNT/GPC. Granting Ads permits ad storage and ad user data for measurement; ad personalization remains denied. No form contents, identities, or hotel operational data are included.
+The owner approved the separate Ads controls on 10 December 2026. Application commit `50eb60e4` is deployed and healthy at `https://staymaint.com`. Existing analytics consent does not grant Ads consent. Google Ads measurement defaults off, has separate allow/off buttons in English and Thai, and follows DNT/GPC. Granting Ads permits ad storage and ad user data for measurement; ad personalization remains denied. No form contents, identities, or hotel operational data are included.
 
 ## Modified files
 
@@ -29,3 +29,22 @@ Rebuild the frontend because its consent UI changed. Package the committed sourc
 For manual verification, use an isolated browser and Google Tag Assistant. Before consent there should be no Google loader; analytics alone must not grant Ads. Explicit Ads permission can configure AW, while personalized ads remain off. A real newly created user must authenticate and consent before their receipt expires to deliver one signup conversion. Do not create synthetic paid conversions to test account reporting. Google Ads account receipt/reporting and campaign serving status require separate account-side inspection.
 
 Consent mapping follows [Google Consent Mode guidance](https://developers.google.com/tag-platform/security/guides/consent).
+
+## Production result on 10 December 2026
+
+Commit `50eb60e4` was pushed to `origin/room-property-canonicalization-live` and deployed as `staymaint-frontend:ads-consent-50eb60e4` (image `sha256:22ffb5f8eb4b5b86565c365c3b9d66ed60b307ebb794b770dc6e8b4c849db8c6`). All 441 frontend tests passed; lint passed with zero errors and 182 existing warnings. All seven isolated browser cases passed. The production build, including TypeScript validation, passed. Exact-image preview and deployed browser checks passed on the actual English and Thai marketing routes. Both public/SEO audits passed 22 pages without issues.
+
+Every original service environment was preserved. Only the frontend container changed; backend, isolated demo backend, both databases, Redis, and Nginx retained their container IDs and are healthy. Live health/demo endpoints return 200; anonymous authenticated API probes retain the expected 401. No backend migration ran. Temporary build swap and the preview container were removed. No synthetic Google conversion or production test account was created. The browser checks stubbed both Google and receipt API calls; they validate browser behavior rather than Google Ads account reporting.
+
+[Sanitized verification](releases/ads-consent-50eb60e4-verification.json) records these checks. Full build logs, runtime-preserving Compose overrides, and other private artifacts remain outside Git under `/tmp/staymaint-ads-consent-20261210/`. Keep the private files confidential and retain them while this release is active.
+
+The active frontend override is `release-compose.private.json` in that directory. The preceding frontend image is retained as `staymaint-frontend:rollback-before-ads-consent-50eb60e4`. Frontend-only rollback, when authorized, is:
+
+```sh
+docker compose -p next_last \
+  -f /root/next_last/docker-compose.yml \
+  -f /tmp/staymaint-ads-consent-20261210/rollback-compose.private.json \
+  up -d --no-deps --no-build --wait --wait-timeout 120 frontend
+```
+
+A future rollout must retain the current independent-consent implementation and full runtime configuration. Do not substitute an earlier tracking worktree or apply a bare Compose recreation that loses the active override.

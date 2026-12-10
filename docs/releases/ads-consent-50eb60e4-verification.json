@@ -1,0 +1,186 @@
+{
+  "sourceRevision": "50eb60e4db46a39035fd42e2b456c07ad52369a3",
+  "services": [
+    {
+      "name": "nextjs-frontend",
+      "healthy": true,
+      "environmentPreserved": true,
+      "containerUnchanged": false,
+      "image": "staymaint-frontend:ads-consent-50eb60e4"
+    },
+    {
+      "name": "django-backend",
+      "healthy": true,
+      "environmentPreserved": true,
+      "containerUnchanged": true,
+      "image": "staymaint-backend:reconciled-7763764e"
+    },
+    {
+      "name": "django-demo-backend",
+      "healthy": true,
+      "environmentPreserved": true,
+      "containerUnchanged": true,
+      "image": "staymaint-backend:reconciled-7763764e"
+    },
+    {
+      "name": "db",
+      "healthy": true,
+      "environmentPreserved": true,
+      "containerUnchanged": true,
+      "image": "postgres:17-alpine"
+    },
+    {
+      "name": "db-demo",
+      "healthy": true,
+      "environmentPreserved": true,
+      "containerUnchanged": true,
+      "image": "postgres:17-alpine"
+    },
+    {
+      "name": "redis-cache",
+      "healthy": true,
+      "environmentPreserved": true,
+      "containerUnchanged": true,
+      "image": "redis:7-alpine"
+    },
+    {
+      "name": "nginx",
+      "healthy": true,
+      "environmentPreserved": true,
+      "containerUnchanged": true,
+      "image": "nginx:stable-alpine"
+    }
+  ],
+  "apiSmoke": [
+    {
+      "path": "/api/health/",
+      "status": 200
+    },
+    {
+      "path": "/api/demo/",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/health/",
+      "status": 401
+    },
+    {
+      "path": "/api/v1/users/",
+      "status": 401
+    }
+  ],
+  "frontendImageId": "sha256:22ffb5f8eb4b5b86565c365c3b9d66ed60b307ebb794b770dc6e8b4c849db8c6",
+  "unitTestsPassed": 441,
+  "lintErrors": 0,
+  "existingLintWarnings": 182,
+  "productionBuildPassed": true,
+  "temporarySwapRemoved": true,
+  "googleNetworkStubbedDuringBrowserTests": true,
+  "productionUsersCreated": false,
+  "consentFixtures": {
+    "results": [
+      {
+        "locale": "en",
+        "width": 320,
+        "independentConsent": true,
+        "duplicatePrevention": true,
+        "crossTabWithdrawal": true
+      },
+      {
+        "locale": "en",
+        "width": 1280,
+        "independentConsent": true,
+        "duplicatePrevention": true,
+        "crossTabWithdrawal": true
+      },
+      {
+        "locale": "th",
+        "width": 320,
+        "independentConsent": true,
+        "duplicatePrevention": true,
+        "crossTabWithdrawal": true
+      },
+      {
+        "locale": "th",
+        "width": 1280,
+        "independentConsent": true,
+        "duplicatePrevention": true,
+        "crossTabWithdrawal": true
+      },
+      {
+        "privacy": {
+          "gpc": true
+        },
+        "storedGrantsOverridden": true
+      },
+      {
+        "privacy": {
+          "dnt": true
+        },
+        "storedGrantsOverridden": true
+      },
+      {
+        "failedStorageWriteDenied": true
+      }
+    ],
+    "googleNetworkStubbed": true,
+    "productionUsersCreated": false
+  },
+  "previewConsent": {
+    "target": "http://127.0.0.1:3499",
+    "googleNetworkStubbed": true,
+    "receiptApiStubbed": true,
+    "productionUsersCreated": false,
+    "results": [
+      {
+        "locale": "en",
+        "defaultOff": true,
+        "analyticsIndependent": true,
+        "signupOnce": true,
+        "adsWithdrawal": true,
+        "personalizationOff": true
+      },
+      {
+        "locale": "th",
+        "defaultOff": true,
+        "analyticsIndependent": true,
+        "signupOnce": true,
+        "adsWithdrawal": true,
+        "personalizationOff": true
+      }
+    ]
+  },
+  "liveConsent": {
+    "target": "https://staymaint.com",
+    "googleNetworkStubbed": true,
+    "receiptApiStubbed": true,
+    "productionUsersCreated": false,
+    "results": [
+      {
+        "locale": "en",
+        "defaultOff": true,
+        "analyticsIndependent": true,
+        "signupOnce": true,
+        "adsWithdrawal": true,
+        "personalizationOff": true
+      },
+      {
+        "locale": "th",
+        "defaultOff": true,
+        "analyticsIndependent": true,
+        "signupOnce": true,
+        "adsWithdrawal": true,
+        "personalizationOff": true
+      }
+    ]
+  },
+  "previewPublicSeo": {
+    "pages": 22,
+    "issues": []
+  },
+  "livePublicSeo": {
+    "pages": 22,
+    "issues": []
+  },
+  "temporaryPreviewRemoved": true
+}

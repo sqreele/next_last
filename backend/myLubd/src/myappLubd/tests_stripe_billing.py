@@ -27,6 +27,7 @@ from .billing.stripe_service import (
 
 
 TEST_SETTINGS = {
+    'STRIPE_MODE': 'test',
     'STRIPE_SECRET_KEY': 'sk_test_unit',
     'STRIPE_PUBLISHABLE_KEY': 'pk_test_unit',
     'STRIPE_WEBHOOK_SECRET': 'whsec_unit',

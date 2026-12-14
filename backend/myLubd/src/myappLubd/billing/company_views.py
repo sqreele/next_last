@@ -8,6 +8,7 @@ from rest_framework.views import APIView
 
 from ..models import BillingChange, BillingInvoice, BillingPrice, Property, TenantSubscription
 from .company_service import MODEL, change_summary, confirm_change, preview_change
+from .stripe_service import stripe_livemode
 from .permissions import HasBillingAccess
 from .serializers import CompanyConfirmSerializer, CompanyPreviewSerializer
 from .views import _billing_tenant, _provider_action
@@ -37,7 +38,7 @@ class CompanyOverviewView(APIView):
                     enrollment.state == 'billable' or (enrollment.state == 'pending_payment' and local.billing_quantity == local.desired_quantity and local.billing_quantity > 0))),
                 'paid': paid, 'archived': bool(prop.archived_at),
                 'paid_through_at': enrollment.paid_through_at.isoformat() if enrollment and enrollment.paid_through_at else None})
-        prices = list(BillingPrice.objects.filter(is_active=True, livemode=False).values('currency', 'unit_amount_minor'))
+        prices = list(BillingPrice.objects.filter(is_active=True, livemode=stripe_livemode()).values('currency', 'unit_amount_minor'))
         current_price = BillingPrice.objects.filter(stripe_price_id=local.stripe_price_id).first()
         unit = current_price.unit_amount_minor if current_price else (2000 if tenant.billing_model != MODEL else None)
         admin = request.user.is_superuser or tenant.memberships.filter(user=request.user, role='company_admin', is_active=True).exists()

@@ -115,8 +115,11 @@ if SUBSCRIPTION_ENFORCEMENT_MODE not in {'off', 'observe', 'enforce'}:
     )
     SUBSCRIPTION_ENFORCEMENT_MODE = 'off'
 
-# Stripe Billing v1 is configured for test mode. Secrets remain server-side;
+# Stripe mode is explicit and defaults to test. Secrets remain server-side;
 # an empty configuration keeps non-billing application paths operational.
+STRIPE_MODE = os.getenv('STRIPE_MODE', 'test').strip().lower()
+if STRIPE_MODE not in {'test', 'live'}:
+    raise ValueError('STRIPE_MODE must be test or live.')
 STRIPE_SECRET_KEY = os.getenv('STRIPE_SECRET_KEY', '').strip()
 STRIPE_PUBLISHABLE_KEY = os.getenv('STRIPE_PUBLISHABLE_KEY', '').strip()
 STRIPE_WEBHOOK_SECRET = os.getenv('STRIPE_WEBHOOK_SECRET', '').strip()
@@ -145,10 +148,12 @@ STRIPE_PROMPTPAY_PRICE_MAP = {
     'enterprise': os.getenv('STRIPE_PROMPTPAY_PRICE_ENTERPRISE', '').strip(),
 }
 
-if STRIPE_SECRET_KEY and not STRIPE_SECRET_KEY.startswith('sk_test_'):
-    raise ValueError('Stripe Billing v1 requires a Stripe test-mode secret key.')
-if STRIPE_PUBLISHABLE_KEY and not STRIPE_PUBLISHABLE_KEY.startswith('pk_test_'):
-    raise ValueError('Stripe Billing v1 requires a Stripe test-mode publishable key.')
+if STRIPE_SECRET_KEY and not STRIPE_SECRET_KEY.startswith(f'sk_{STRIPE_MODE}_'):
+    raise ValueError('STRIPE_SECRET_KEY does not match STRIPE_MODE.')
+if STRIPE_PUBLISHABLE_KEY and not STRIPE_PUBLISHABLE_KEY.startswith(f'pk_{STRIPE_MODE}_'):
+    raise ValueError('STRIPE_PUBLISHABLE_KEY does not match STRIPE_MODE.')
+if STRIPE_MODE == 'live' and (not STRIPE_SECRET_KEY or not STRIPE_WEBHOOK_SECRET):
+    raise ValueError('Live Stripe requires a secret key and webhook signing secret.')
 if STRIPE_WEBHOOK_SECRET and not STRIPE_WEBHOOK_SECRET.startswith('whsec_'):
     raise ValueError('STRIPE_WEBHOOK_SECRET must be a Stripe webhook signing secret.')
 _configured_stripe_prices = [

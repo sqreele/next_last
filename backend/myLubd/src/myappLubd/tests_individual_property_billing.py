@@ -10,7 +10,7 @@ from django.utils import timezone
 from rest_framework.test import APITestCase
 
 from .billing.property_service import MODEL, dispatch_event, operable_filter, sync_invoice, sync_subscription
-from .billing.stripe_service import StripeBillingError, _dispatch_event
+from .billing.stripe_service import StripeBillingError, _dispatch_event, stripe_livemode
 from .models import (BillingInvoice, BillingInvoiceAllocation, BillingProfile, Property,
     PropertySubscription, SubscriptionPlan, Tenant, TenantMembership, TenantSubscription, User)
 from .tests_stripe_billing import TEST_SETTINGS
@@ -143,10 +143,10 @@ class IndividualPropertyBillingTests(APITestCase):
         PropertySubscription.objects.all().delete()
         self.tenant.billing_model = 'legacy_plan'
         self.tenant.save()
-        old = {'id': 'sub_old', 'customer': 'cus_individual', 'livemode': False, 'status': 'past_due',
+        old = {'id': 'sub_old', 'customer': 'cus_individual', 'livemode': stripe_livemode(), 'status': 'past_due',
             'collection_method': 'send_invoice', 'metadata': {'tenant_id': self.tenant.tenant_id},
             'items': {'data': [{'price': {'product': 'prod_old'}}]}}
-        price_dict = {'id': 'price_600', 'livemode': False, 'active': True, 'currency': 'thb', 'unit_amount': 60000}
+        price_dict = {'id': 'price_600', 'livemode': stripe_livemode(), 'active': True, 'currency': 'thb', 'unit_amount': 60000}
         # StripeObject supports both dict and attribute access, as real SDK results do.
         import stripe
         price = stripe.StripeObject.construct_from(price_dict, 'sk_test_unit')

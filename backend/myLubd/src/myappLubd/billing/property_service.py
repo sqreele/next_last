@@ -3,13 +3,13 @@ from types import SimpleNamespace
 
 import stripe
 from django.db import transaction
-from django.db.models import Q
+from django.db.models import F, Q
 from django.utils import timezone
 
 from ..models import BillingInvoice, BillingInvoiceAllocation, PropertySubscription
 from .documents import snapshot_invoice
 from .stripe_service import (
-    StripeBillingError, _configure_stripe, _invoice_subscription_id, _provider_id,
+    StripeBillingError, _configure_stripe, mode_matches, _invoice_subscription_id, _provider_id,
     _subscription_period, _timestamp_to_datetime, _value, map_stripe_status,
 )
 
@@ -25,7 +25,7 @@ def invoice_binding(account):
 def validate_subscription(remote, account):
     metadata = _value(remote, 'metadata') or {}
     items = _value(_value(remote, 'items', {}), 'data', [])
-    if (_value(remote, 'livemode', True)
+    if (not mode_matches(remote)
             or _provider_id(_value(remote, 'customer')) != account.external_customer_id
             or (account.external_subscription_id and _provider_id(remote) != account.external_subscription_id)
             or _value(metadata, 'tenant_id') != account.property.tenant.tenant_id
@@ -149,6 +149,7 @@ def operable_filter(at=None):
     paid = BillingInvoiceAllocation.objects.filter(
         paid_at__isnull=False, period_start_at__lte=at, period_end_at__gt=at,
         invoice__status='paid', invoice__credited_minor=0,
+        invoice__provider_subscription_id=F('property__individual_subscription__external_subscription_id'),
     ).values('property_id')
     return Q(individual_subscription__trial_ends_at__gt=at,
              individual_subscription__status='trialing') | Q(pk__in=paid)

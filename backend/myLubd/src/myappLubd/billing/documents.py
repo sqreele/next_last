@@ -12,7 +12,7 @@ from django.utils import timezone
 from rest_framework import serializers
 
 from ..models import BillingInvoice, BillingProfile, BillingIssuerSettings
-from .stripe_service import StripeBillingError, _invoice_subscription_id, _provider_id, _timestamp_to_datetime, _value
+from .stripe_service import StripeBillingError, require_stripe_mode, _invoice_subscription_id, _provider_id, _timestamp_to_datetime, _value
 
 logger = logging.getLogger('billing.documents')
 
@@ -44,6 +44,7 @@ def snapshot_invoice(invoice, subscription):
     Finalized identity, line items and totals are frozen; subsequent provider
     reads update payment status only, so profile edits never rewrite old bills.
     """
+    require_stripe_mode(invoice)
     if (
         _provider_id(_value(invoice, 'customer')) != subscription.external_customer_id
         or _invoice_subscription_id(invoice) != subscription.external_subscription_id

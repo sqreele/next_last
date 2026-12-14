@@ -1,4 +1,4 @@
-"""Explicit, retryable test-mode switch from one company bill to separate bills."""
+"""Explicit, retryable configured-mode switch from one company bill to separate bills."""
 import stripe
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
@@ -8,11 +8,11 @@ from django.conf import settings
 from myappLubd.models import BillingProfile, Property, PropertySubscription, Tenant
 from myappLubd.billing.documents import issuer_details
 from myappLubd.billing.property_service import MODEL, sync_subscription, sync_invoice
-from myappLubd.billing.stripe_service import _configure_stripe, _provider_id, _value
+from myappLubd.billing.stripe_service import _configure_stripe, mode_matches, _provider_id, _value
 
 
 class Command(BaseCommand):
-    help = 'Prepare separate monthly THB Property invoices in Stripe test mode. Dry run by default.'
+    help = 'Prepare separate monthly THB Property invoices in the configured Stripe mode. Dry run by default.'
 
     def add_arguments(self, parser):
         parser.add_argument('--property', action='append', required=True, dest='properties')
@@ -37,14 +37,12 @@ class Command(BaseCommand):
         if not options['apply']:
             return
         _configure_stripe()
-        if not settings.STRIPE_SECRET_KEY.startswith('sk_test_'):
-            raise CommandError('Only Stripe test mode is supported.')
         issuer_details()
         if not BillingProfile.objects.filter(tenant=tenant).exists():
             raise CommandError('Save the Company legal billing profile first.')
         old = stripe.Subscription.retrieve(local.external_subscription_id)
         items = _value(_value(old, 'items', {}), 'data', [])
-        if (_value(old, 'livemode', True) or _provider_id(_value(old, 'customer')) != local.external_customer_id
+        if (not mode_matches(old) or _provider_id(_value(old, 'customer')) != local.external_customer_id
                 or len(items) != 1 or _value(old, 'collection_method') != 'send_invoice'
                 or _value(_value(old, 'metadata') or {}, 'tenant_id') != tenant.tenant_id):
             raise CommandError('Existing contract identity or payment method requires review.')
@@ -56,9 +54,9 @@ class Command(BaseCommand):
             price = stripe.Price.create(product=product, currency='thb', unit_amount=options['amount_minor'],
                 recurring={'interval': 'month'},
                 idempotency_key=f'individual-price-{tenant.tenant_id}-thb-{options["amount_minor"]}-v1')
-        if (_value(price, 'livemode', True) or _value(price, 'currency') != 'thb'
+        if (not mode_matches(price) or _value(price, 'currency') != 'thb'
                 or _value(price, 'unit_amount') != options['amount_minor'] or not _value(price, 'active')):
-            raise CommandError('The Stripe price is not the approved active test-mode THB amount.')
+            raise CommandError('The Stripe price is not the approved active configured-mode THB amount.')
         for prop in props:
             with transaction.atomic():
                 # Serialize setup calls; create the account before any remote

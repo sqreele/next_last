@@ -19,7 +19,7 @@ from ..models import (
 )
 from .documents import issuer_details
 from .stripe_service import (
-    StripeBillingError, _configure_stripe, _invoice_subscription_id, _provider_id,
+    StripeBillingError, _configure_stripe, mode_matches, stripe_livemode, _invoice_subscription_id, _provider_id,
     _subscription_period, _timestamp_to_datetime, _value, get_or_create_stripe_customer,
 )
 
@@ -49,8 +49,6 @@ def require_enabled():
     if not getattr(settings, 'COMPANY_BILLING_ENABLED', False):
         raise StripeBillingError('company_billing_disabled', 'Company billing is not enabled for this release.')
     _configure_stripe()
-    if not str(settings.STRIPE_SECRET_KEY).startswith('sk_test_'):
-        raise StripeBillingError('test_mode_required', 'This release supports Stripe test mode only.')
 
 
 def require_company_admin(user, tenant):
@@ -65,12 +63,12 @@ def catalog_price(method):
     if not currency:
         raise StripeBillingError('invalid_payment_method', 'Select card or PromptPay.')
     try:
-        price = BillingPrice.objects.get(currency=currency, is_active=True, livemode=False)
+        price = BillingPrice.objects.get(currency=currency, is_active=True, livemode=stripe_livemode())
     except BillingPrice.DoesNotExist as exc:
         raise StripeBillingError('price_not_configured', f'No approved {currency.upper()} property price is configured.') from exc
     remote = stripe.Price.retrieve(price.stripe_price_id)
     recurring = _value(remote, 'recurring') or {}
-    if (price.livemode or _value(remote, 'livemode', True)
+    if (price.livemode != stripe_livemode() or not mode_matches(remote)
             or _value(remote, 'currency') != currency
             or _value(remote, 'unit_amount') != price.unit_amount_minor
             or (currency == 'usd' and price.unit_amount_minor != 2000)
@@ -80,7 +78,7 @@ def catalog_price(method):
             or _value(recurring, 'interval') != 'month'
             or _value(recurring, 'interval_count', 1) != 1
             or _value(recurring, 'usage_type', 'licensed') != 'licensed'):
-        raise StripeBillingError('invalid_company_price', 'The approved price does not match an active test-mode monthly property price.')
+        raise StripeBillingError('invalid_company_price', 'The approved price does not match an active monthly property price in the configured mode.')
     return price
 
 
@@ -91,9 +89,9 @@ def manifest(subscription):
 
 
 def validate_remote(remote, local, price=None, allow_new=False):
-    if (_value(remote, 'livemode', True)
+    if (not mode_matches(remote)
             or _provider_id(_value(remote, 'customer')) != local.external_customer_id):
-        raise StripeBillingError('stripe_customer_mismatch', 'Subscription customer or test mode does not match.')
+        raise StripeBillingError('stripe_customer_mismatch', 'Subscription customer or Stripe mode does not match.')
     if not allow_new and _provider_id(remote) != local.external_subscription_id:
         raise StripeBillingError('stripe_subscription_mismatch', 'Subscription identity does not match.')
     items = _value(_value(remote, 'items', {}), 'data', [])
@@ -122,7 +120,7 @@ def assert_no_debt(local):
 
 def initial_customer_preview(local, price, quantity):
     customer = stripe.Customer.retrieve(local.external_customer_id)
-    if (_value(customer, 'livemode', True) or _value(_value(customer, 'metadata') or {}, 'tenant_id') != local.tenant.tenant_id):
+    if (not mode_matches(customer) or _value(_value(customer, 'metadata') or {}, 'tenant_id') != local.tenant.tenant_id):
         raise StripeBillingError('stripe_customer_mismatch', 'Customer identity must be verified before quoting.')
     invoice = complete_invoice_lines(stripe.Invoice.create_preview(
         customer=local.external_customer_id, currency=price.currency,
@@ -380,7 +378,7 @@ def _execute_change(change):
     if change.action == 'start' or change.quote.get('new_contract'):
         customer = get_or_create_stripe_customer(change.tenant, change.actor)
         customer_record = stripe.Customer.retrieve(customer)
-        if (_value(customer_record, 'livemode', True)
+        if (not mode_matches(customer_record)
                 or _value(_value(customer_record, 'metadata') or {}, 'tenant_id') != change.tenant.tenant_id):
             raise StripeBillingError('stripe_customer_mismatch', 'Existing Customer identity must be verified before updating billing details.')
         from .promptpay import update_stripe_profile
@@ -568,8 +566,8 @@ def reconcile_company_invoice(invoice):
     if _value(invoice, 'status') == 'draft':
         return
     operation = invoice_manifest_operation(invoice, local)
-    if _value(invoice, 'currency') != operation.price.currency or _value(invoice, 'livemode', True):
-        raise StripeBillingError('invalid_invoice', 'Invoice currency or test mode does not match.')
+    if _value(invoice, 'currency') != operation.price.currency or not mode_matches(invoice):
+        raise StripeBillingError('invalid_invoice', 'Invoice currency or Stripe mode does not match.')
     invoice = complete_invoice_lines(invoice)
     document = snapshot_invoice(invoice, local)
     document.credited_minor = sum(int(_value(invoice, key, 0) or 0) for key in ('pre_payment_credit_notes_amount', 'post_payment_credit_notes_amount'))

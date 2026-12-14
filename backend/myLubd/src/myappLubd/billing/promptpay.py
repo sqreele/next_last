@@ -7,7 +7,7 @@ from django.db import transaction
 from ..models import BillingProfile, SubscriptionPlan, TenantSubscription
 from .documents import issuer_details, snapshot_invoice
 from .stripe_service import (
-    StripeBillingError, _configure_stripe, _provider_id, _subscription_price_id,
+    StripeBillingError, _configure_stripe, require_stripe_mode, _provider_id, _subscription_price_id,
     _value, get_or_create_stripe_customer,
 )
 
@@ -17,6 +17,7 @@ def promptpay_price(plan):
     if not plan.is_active or not price_id:
         raise StripeBillingError('plan_not_available', 'This plan has no configured PromptPay price.')
     price = stripe.Price.retrieve(price_id)
+    require_stripe_mode(price)
     recurring = _value(price, 'recurring') or {}
     expected_interval = {'monthly': 'month', 'annual': 'year'}.get(plan.billing_interval)
     if (

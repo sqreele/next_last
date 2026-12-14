@@ -62,10 +62,27 @@ def _provider_id(value):
     return _value(value, 'id')
 
 
+def stripe_livemode():
+    return getattr(settings, 'STRIPE_MODE', 'test') == 'live'
+
+
+def mode_matches(obj):
+    # Legacy test fixtures omit livemode; a live object must explicitly say True.
+    return _value(obj, 'livemode', False) is stripe_livemode()
+
+
+def require_stripe_mode(obj):
+    if not mode_matches(obj):
+        raise StripeBillingError('stripe_mode_mismatch', 'Stripe object does not match the configured mode.')
+
+
 def _configure_stripe():
     secret_key = str(getattr(settings, 'STRIPE_SECRET_KEY', '') or '')
     if not secret_key:
         raise StripeBillingError('stripe_not_configured', 'Billing is not configured.')
+    mode = 'live' if stripe_livemode() else 'test'
+    if not secret_key.startswith(f'sk_{mode}_'):
+        raise StripeBillingError('stripe_mode_mismatch', 'Stripe key does not match the configured mode.')
     stripe.api_key = secret_key
 
 
@@ -174,7 +191,9 @@ def construct_webhook_event(payload, signature):
     webhook_secret = str(getattr(settings, 'STRIPE_WEBHOOK_SECRET', '') or '')
     if not webhook_secret:
         raise StripeBillingError('stripe_webhook_not_configured', 'Webhook is not configured.')
-    return stripe.Webhook.construct_event(payload, signature, webhook_secret)
+    event = stripe.Webhook.construct_event(payload, signature, webhook_secret)
+    require_stripe_mode(event)
+    return event
 
 
 def map_stripe_status(provider_status):
@@ -259,6 +278,7 @@ def validate_stripe_subscription_identity(
     Checkout Session or invoice).  Existing local provider IDs are never
     reassigned when any authoritative reference disagrees.
     """
+    require_stripe_mode(provider_subscription)
     provider_subscription_id = _provider_id(_value(provider_subscription, 'id'))
     customer_id = _provider_id(_value(provider_subscription, 'customer'))
     expected_customer_id = _provider_id(expected_customer_id)
@@ -645,6 +665,10 @@ def _record_failed_webhook_event(event_id, event_type, error_code):
 
 
 def process_webhook_event(event):
+    require_stripe_mode(event)
+    obj = _value(_value(event, 'data', {}), 'object')
+    if obj is not None:
+        require_stripe_mode(obj)
     event_id = str(_value(event, 'id', '') or '')
     event_type = str(_value(event, 'type', '') or '')
     if not event_id or not event_type:

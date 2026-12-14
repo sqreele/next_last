@@ -1,0 +1,268 @@
+{
+  "sourceRevision": "1fff50a8f3b481ebeb65a85bb9a6b41b29a46d76",
+  "services": [
+    {
+      "name": "nextjs-frontend",
+      "healthy": true,
+      "environmentPreserved": true,
+      "containerUnchanged": false,
+      "image": "staymaint-frontend:ads-loader-1fff50a8"
+    },
+    {
+      "name": "django-backend",
+      "healthy": true,
+      "environmentPreserved": true,
+      "containerUnchanged": true,
+      "image": "staymaint-backend:water-36358178"
+    },
+    {
+      "name": "django-demo-backend",
+      "healthy": true,
+      "environmentPreserved": true,
+      "containerUnchanged": true,
+      "image": "staymaint-backend:water-36358178"
+    },
+    {
+      "name": "db",
+      "healthy": true,
+      "environmentPreserved": true,
+      "containerUnchanged": true,
+      "image": "postgres:17-alpine"
+    },
+    {
+      "name": "db-demo",
+      "healthy": true,
+      "environmentPreserved": true,
+      "containerUnchanged": true,
+      "image": "postgres:17-alpine"
+    },
+    {
+      "name": "redis-cache",
+      "healthy": true,
+      "environmentPreserved": true,
+      "containerUnchanged": true,
+      "image": "redis:7-alpine"
+    },
+    {
+      "name": "nginx",
+      "healthy": true,
+      "environmentPreserved": true,
+      "containerUnchanged": true,
+      "image": "nginx:stable-alpine"
+    }
+  ],
+  "apiSmoke": [
+    {
+      "path": "/api/health/",
+      "status": 200
+    },
+    {
+      "path": "/api/demo/",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/health/",
+      "status": 401
+    },
+    {
+      "path": "/api/v1/users/",
+      "status": 401
+    }
+  ],
+  "frontendImageId": "sha256:58d9599536b0f2a7fbe47ca361ca85b1e2740b9a251a24cdd4812b6a39639e73",
+  "unitTestsPassed": 445,
+  "lintErrors": 0,
+  "existingLintWarnings": 182,
+  "productionBuildPassed": true,
+  "temporarySwapRemoved": true,
+  "googleNetworkStubbedDuringBrowserTests": true,
+  "productionUsersCreated": false,
+  "browserFixtures": {
+    "results": [
+      {
+        "locale": "en",
+        "width": 320,
+        "independentConsent": true,
+        "duplicatePrevention": true,
+        "crossTabWithdrawal": true
+      },
+      {
+        "locale": "en",
+        "width": 1280,
+        "independentConsent": true,
+        "duplicatePrevention": true,
+        "crossTabWithdrawal": true
+      },
+      {
+        "locale": "th",
+        "width": 320,
+        "independentConsent": true,
+        "duplicatePrevention": true,
+        "crossTabWithdrawal": true
+      },
+      {
+        "locale": "th",
+        "width": 1280,
+        "independentConsent": true,
+        "duplicatePrevention": true,
+        "crossTabWithdrawal": true
+      },
+      {
+        "adsOnlyUsesPrimaryLoader": true,
+        "analyticsRemainsDenied": true
+      },
+      {
+        "privacy": {
+          "gpc": true
+        },
+        "storedGrantsOverridden": true
+      },
+      {
+        "privacy": {
+          "dnt": true
+        },
+        "storedGrantsOverridden": true
+      },
+      {
+        "failedStorageWriteDenied": true
+      }
+    ],
+    "googleNetworkStubbed": true,
+    "productionUsersCreated": false
+  },
+  "googleScriptStatus": {
+    "results": [
+      {
+        "id": "AW-875711646",
+        "status": 404,
+        "contentType": "text/html; charset=UTF-8"
+      },
+      {
+        "id": "G-7G6742V1NE",
+        "status": 200,
+        "contentType": "application/javascript; charset=UTF-8"
+      }
+    ],
+    "measurementSent": false
+  },
+  "previewRealGoogle": {
+    "target": "http://127.0.0.1:3499",
+    "primaryLoaderPassed": true,
+    "realGoogleScripts": true,
+    "measurementRequestsBlocked": true,
+    "receiptApiStubbedEmpty": true,
+    "blockedExternalRequests": 0,
+    "scripts": [
+      {
+        "path": "/gtag/js",
+        "id": "G-7G6742V1NE",
+        "status": 200
+      }
+    ],
+    "failedScripts": [
+      {
+        "path": "/gtag/js",
+        "id": "AW-875711646",
+        "error": "net::ERR_BLOCKED_BY_ORB"
+      }
+    ],
+    "runtimeTags": [
+      "G-7G6742V1NE"
+    ],
+    "adsConsent": "granted",
+    "analyticsConfigured": false,
+    "productionUsersCreated": false
+  },
+  "liveRealGoogle": {
+    "target": "https://staymaint.com",
+    "primaryLoaderPassed": true,
+    "realGoogleScripts": true,
+    "measurementRequestsBlocked": true,
+    "receiptApiStubbedEmpty": true,
+    "blockedExternalRequests": 1,
+    "scripts": [
+      {
+        "path": "/gtag/js",
+        "id": "G-7G6742V1NE",
+        "status": 200
+      }
+    ],
+    "failedScripts": [
+      {
+        "path": "/gtag/js",
+        "id": "AW-875711646",
+        "error": "net::ERR_BLOCKED_BY_ORB"
+      }
+    ],
+    "runtimeTags": [
+      "G-7G6742V1NE"
+    ],
+    "adsConsent": "granted",
+    "analyticsConfigured": false,
+    "productionUsersCreated": false
+  },
+  "previewConsent": {
+    "target": "http://127.0.0.1:3499",
+    "googleNetworkStubbed": true,
+    "receiptApiStubbed": true,
+    "productionUsersCreated": false,
+    "results": [
+      {
+        "locale": "en",
+        "defaultOff": true,
+        "analyticsIndependent": true,
+        "signupOnce": true,
+        "adsWithdrawal": true,
+        "personalizationOff": true
+      },
+      {
+        "locale": "th",
+        "defaultOff": true,
+        "analyticsIndependent": true,
+        "signupOnce": true,
+        "adsWithdrawal": true,
+        "personalizationOff": true
+      }
+    ]
+  },
+  "liveConsent": {
+    "target": "https://staymaint.com",
+    "googleNetworkStubbed": true,
+    "receiptApiStubbed": true,
+    "productionUsersCreated": false,
+    "results": [
+      {
+        "locale": "en",
+        "defaultOff": true,
+        "analyticsIndependent": true,
+        "signupOnce": true,
+        "adsWithdrawal": true,
+        "personalizationOff": true
+      },
+      {
+        "locale": "th",
+        "defaultOff": true,
+        "analyticsIndependent": true,
+        "signupOnce": true,
+        "adsWithdrawal": true,
+        "personalizationOff": true
+      }
+    ]
+  },
+  "previewSeo": {
+    "pages": 22,
+    "issues": []
+  },
+  "liveSeo": {
+    "pages": 22,
+    "issues": []
+  },
+  "localDispatch": {
+    "visibleStatus": "Google Ads consent: Allowed",
+    "conversionRequestGenerated": true,
+    "measurementRequestsBlockedBeforeNetwork": true,
+    "backendReceiptApiStubbedEmpty": true,
+    "googleAdsReceiptConfirmed": false
+  },
+  "temporaryPreviewRemoved": true
+}

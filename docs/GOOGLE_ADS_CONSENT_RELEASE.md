@@ -1,6 +1,6 @@
 # Independent Google Ads consent
 
-The owner approved the separate Ads controls on 10 December 2026. Application commit `50eb60e4` is deployed and healthy at `https://staymaint.com`. Existing analytics consent does not grant Ads consent. Google Ads measurement defaults off, has separate allow/off buttons in English and Thai, and follows DNT/GPC. Granting Ads permits ad storage and ad user data for measurement; ad personalization remains denied. No form contents, identities, or hotel operational data are included.
+The owner approved the separate Ads controls on 10 December 2026. The initial consent release used commit `50eb60e4`; the current frontend includes the loader correction `1fff50a8`, deployed and healthy on 14 December 2026 at `https://staymaint.com`. Existing analytics consent does not grant Ads consent. Google Ads measurement defaults off, has separate allow/off buttons in English and Thai, and follows DNT/GPC. Granting Ads permits ad storage and ad user data for measurement; ad personalization remains denied. No form contents, identities, or hotel operational data are included.
 
 ## Modified files
 
@@ -57,6 +57,21 @@ The frontend correction uses the site's primary Google tag as the single applica
 
 A separate real-network diagnostic, `node scripts/check-google-loader.cjs`, loads actual Google JavaScript while replacing receipt claims with an empty response and blocking all external measurement requests. `GOOGLE_LOADER_PREVIEW=http://127.0.0.1:3499` targets the loopback image; `GOOGLE_LOADER_REPORT` selects a JSON evidence path. This checks the library actually loads, unlike a noop Google stub. Unit and isolated browser coverage include Ads-only consent without GA4 configuration.
 
-There is a remaining account-side uncertainty: even when the primary library loads, Google attempts a separate AW destination script that also fails. This is not proof that the supplied ID is incorrect or that the account is suspended. Its ownership, destination association, and tag availability require inspection in the Google account. Do not claim Ads receipt verification or campaign eligibility from the browser tests. Check the Google tag's Destinations and the conversion's current installation instructions; preserve the supplied ID/label unless the owner provides corrected values. See [Google tag management](https://support.google.com/google-ads/answer/12329709?hl=en).
+Google still attempts a secondary AW script that fails. Further inspection found the AW destination in the primary Google script's public configuration. With the corrected primary loader, an isolated browser generated the expected `/pagead/conversion/875711646/` request. Every measurement request was aborted in the browser before network dispatch, so no synthetic conversion was delivered to Google. The secondary-script failure alone therefore does not establish a broken Ads destination. Account receipt verification and campaign serving remain separate account-side checks. Preserve the supplied IDs and label; no account configuration was changed. See [Google tag management](https://support.google.com/google-ads/answer/12329709?hl=en).
 
-Rollout of this correction is pending verification.
+## Loader correction production result
+
+Frontend commit `1fff50a8` was pushed and deployed as `staymaint-frontend:ads-loader-1fff50a8`, image `sha256:58d9599536b0f2a7fbe47ca361ca85b1e2740b9a251a24cdd4812b6a39639e73`. Tests passed: 445 unit tests, eight isolated browser cases, lint with zero errors and 182 existing warnings, production build including TypeScript, and 22-page preview/live public SEO audits. The unit suite needed execution outside the restricted sandbox because the timezone test spawns child processes; it then passed in full.
+
+Both the exact image and deployed site loaded the real primary Google script with HTTP 200 after Ads-only consent while leaving Analytics unconfigured. Isolated English/Thai signup checks passed with Google and receipt API stubs. The live isolated dispatch check confirmed visible `Google Ads consent: Allowed`, the exact supplied destination, and locally generated Ads requests that were blocked before transmission. This proves local loading and request construction, not Google Ads account receipt or reporting.
+
+All seven services are healthy. Their complete runtime environments are unchanged; only the frontend container was recreated. The backend and isolated demo backend remain at `36358178`, including the existing water-utility change. Database, Redis, Nginx, authentication, billing and demo services were not recreated or migrated. The temporary swap and preview container were removed.
+
+[Sanitized release evidence](releases/ads-loader-1fff50a8-verification.json) records the checks. Private artifacts and environment-preserving overrides are under `/tmp/staymaint-ads-loader-20261214/`. The active override is `release-compose.private.json`; do not apply a bare Compose recreation that drops it. The rollback image `staymaint-frontend:rollback-before-ads-loader-1fff50a8` retains the preceding frontend. Frontend-only rollback, when authorized:
+
+```sh
+docker compose -p next_last \
+  -f /root/next_last/docker-compose.yml \
+  -f /tmp/staymaint-ads-loader-20261214/rollback-compose.private.json \
+  up -d --no-deps --no-build --wait --wait-timeout 120 frontend
+```

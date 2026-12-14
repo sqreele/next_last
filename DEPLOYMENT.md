@@ -1,6 +1,6 @@
 # Central Docker Nginx deployment
 
-Latest frontend release: [independent Google Ads consent, 10 December 2026](docs/GOOGLE_ADS_CONSENT_RELEASE.md). It preserves the current runtime environment and leaves the reconciled backend release unchanged.
+Latest frontend release: [Google tag loader and consent feedback, 14 December 2026](docs/GOOGLE_ADS_CONSENT_RELEASE.md#loader-correction-production-result). It preserves the complete runtime environment and leaves the backend and demo at the existing water-utility release `36358178`.
 
 Company subscription billing has a separate disabled-by-default rollout. Review
 [the Company billing runbook](docs/COMPANY_BILLING_ROLLOUT.md) before applying its

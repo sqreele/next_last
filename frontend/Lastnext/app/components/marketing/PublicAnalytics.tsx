@@ -9,6 +9,7 @@ export function PublicAnalytics({ locale = "en" }: { locale?: "en" | "th" }) {
   const [consent, setConsent] = useState("denied");
   const [adsConsent, setAdsConsent] = useState("denied");
   const [restricted, setRestricted] = useState(false);
+  const [saveError, setSaveError] = useState(false);
   const thai = locale === "th";
   const syncPreferences = useCallback(() => {
     let preferences;
@@ -38,7 +39,9 @@ export function PublicAnalytics({ locale = "en" }: { locale?: "en" | "th" }) {
     };
   }, [pathname, syncPreferences]);
   function choose(category: ConsentCategory, next: 'granted' | 'denied') {
-    try { writeConsentPreference(localStorage, category, next); } catch { /* Denied without storage. */ }
+    let saved = false;
+    try { saved = writeConsentPreference(localStorage, category, next); } catch { /* Denied without storage. */ }
+    setSaveError(!saved);
     syncPreferences();
     window.dispatchEvent(new Event(CONSENT_PREFERENCES_EVENT));
   }
@@ -51,10 +54,14 @@ export function PublicAnalytics({ locale = "en" }: { locale?: "en" | "th" }) {
         <legend className="font-semibold">{thai ? "การวัดผล Google Ads (ไม่บังคับ)" : "Google Ads measurement (optional)"}</legend>
         <p>{thai ? "อนุญาตคุกกี้และการวัดผล Google Ads เพื่อวัดการสมัครสำเร็จ ไม่ส่งข้อมูลที่กรอกในฟอร์มหรือข้อมูลการดำเนินงานโรงแรม และไม่เปิดโฆษณาเฉพาะบุคคล" : "Allow Google Ads cookies and measurement of successful signups. Form contents and hotel operational data are excluded. Personalized ads stay off."}</p>
         <div className="flex flex-wrap gap-3">
-          <button type="button" className="min-h-11 rounded border px-3" aria-pressed={adsConsent === "granted"} onClick={() => choose('ads', 'granted')}>{thai ? "อนุญาตการวัดผล Google Ads" : "Allow Google Ads measurement"}</button>
-          <button type="button" className="min-h-11 rounded border px-3" aria-pressed={adsConsent !== "granted"} onClick={() => choose('ads', 'denied')}>{thai ? "ปิดการวัดผล Google Ads" : "Keep Google Ads off"}</button>
+          <button type="button" className="min-h-11 rounded border px-3 aria-pressed:bg-muted aria-pressed:font-semibold aria-pressed:text-foreground" aria-pressed={adsConsent === "granted"} onClick={() => choose('ads', 'granted')}>{thai ? "อนุญาตการวัดผล Google Ads" : "Allow Google Ads measurement"}</button>
+          <button type="button" className="min-h-11 rounded border px-3 aria-pressed:bg-muted aria-pressed:font-semibold aria-pressed:text-foreground" aria-pressed={adsConsent !== "granted"} onClick={() => choose('ads', 'denied')}>{thai ? "ปิดการวัดผล Google Ads" : "Keep Google Ads off"}</button>
         </div>
+        <p role="status">{thai
+          ? `สถานะการยินยอม Google Ads: ${adsConsent === 'granted' ? 'อนุญาตแล้ว' : 'ปิดอยู่'}`
+          : `Google Ads consent: ${adsConsent === 'granted' ? 'Allowed' : 'Off'}`}</p>
       </fieldset>
     </>}
+    {saveError && <p role="alert">{thai ? "บันทึกตัวเลือกไม่ได้ โปรดตรวจสอบว่าเบราว์เซอร์อนุญาตพื้นที่จัดเก็บสำหรับเว็บไซต์นี้" : "Could not save your choice. Check that your browser allows storage for this website."}</p>}
   </aside>;
 }

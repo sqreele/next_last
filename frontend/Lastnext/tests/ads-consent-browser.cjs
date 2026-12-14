@@ -90,6 +90,7 @@ const latestConsent = entries => entries.filter(item => item[0] === 'consent' &&
       assert.equal(sent[0][2].send_to, 'AW-875711646/plzHCITsrMgdEJ6ZyaED');
       assert.equal(latestConsent(entries).ad_personalization, 'denied');
       assert.equal(await page.locator('#staymaint-google-tag').count(), 1);
+      assert.equal(await page.getByRole('status').innerText(), locale === 'th' ? 'สถานะการยินยอม Google Ads: อนุญาตแล้ว' : 'Google Ads consent: Allowed');
       assert.ok(!state.requests.some(request => request.purchase.includes('ads')), 'Missing purchase label disables purchase Ads');
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
       await page.screenshot({ path: path.join(output, `consent-${locale}-${width}.png`), fullPage: true });
@@ -102,6 +103,7 @@ const latestConsent = entries => entries.filter(item => item[0] === 'consent' &&
       await other.goto(canonical + route, { waitUntil: 'networkidle' });
       assert.equal(conversions(await calls(other)).length, 0, 'A second tab never replays the receipt');
       await page.getByRole('button', { name: text.off, exact: true }).click();
+      assert.equal(await page.getByRole('status').innerText(), locale === 'th' ? 'สถานะการยินยอม Google Ads: ปิดอยู่' : 'Google Ads consent: Off');
       await other.waitForFunction(key => localStorage.getItem(key) === 'denied' && window.dataLayer.filter(item => item[0] === 'consent' && item[1] === 'update').at(-1)[2].ad_storage === 'denied', adsKey);
       state.setReceipt(`second-${locale}-${width}`);
       await page.evaluate(() => window.dispatchEvent(new Event('staymaint:analytics-consent')));
@@ -114,6 +116,17 @@ const latestConsent = entries => entries.filter(item => item[0] === 'consent' &&
       results.push({ locale, width, independentConsent: true, duplicatePrevention: true, crossTabWithdrawal: true });
       await state.context.close();
     }
+    const adsOnly = await createContext();
+    const adsPage = await adsOnly.context.newPage();
+    await adsPage.goto(canonical, { waitUntil: 'networkidle' });
+    await adsPage.getByRole('button', { name: 'Allow Google Ads measurement', exact: true }).click();
+    await adsPage.waitForFunction(() => window.dataLayer.some(item => item[0] === 'event' && item[1] === 'conversion'));
+    assert.equal(await adsPage.locator('#staymaint-google-tag').getAttribute('src'), 'https://www.googletagmanager.com/gtag/js?id=G-7G6742V1NE');
+    assert.ok(!(await calls(adsPage)).some(item => item[0] === 'config' && item[1] === 'G-7G6742V1NE'));
+    assert.equal(latestConsent(await calls(adsPage)).analytics_storage, 'denied');
+    assert.deepEqual(adsOnly.errors, []);
+    results.push({ adsOnlyUsesPrimaryLoader: true, analyticsRemainsDenied: true });
+    await adsOnly.context.close();
     for (const privacy of [{ gpc: true }, { dnt: true }]) {
       const state = await createContext({ ...privacy, storedAnalytics: true, storedAds: true });
       const page = await state.context.newPage();
@@ -132,6 +145,7 @@ const latestConsent = entries => entries.filter(item => item[0] === 'consent' &&
     await page.getByRole('button', { name: 'Allow Google Ads measurement', exact: true }).click();
     assert.equal(await page.getByRole('button', { name: 'Allow Google Ads measurement', exact: true }).getAttribute('aria-pressed'), 'false');
     assert.equal(blocked.google.length, 0);
+    await page.getByRole('alert').filter({ hasText: 'Could not save your choice' }).waitFor();
     assert.deepEqual(blocked.errors, []);
     await blocked.context.close();
     results.push({ failedStorageWriteDenied: true });

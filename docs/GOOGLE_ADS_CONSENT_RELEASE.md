@@ -48,3 +48,15 @@ docker compose -p next_last \
 ```
 
 A future rollout must retain the current independent-consent implementation and full runtime configuration. Do not substitute an earlier tracking worktree or apply a bare Compose recreation that loses the active override.
+
+## Loader failure diagnosed on 14 December 2026
+
+An actual Google-script request exposed a gap in the earlier fully stubbed browser tests. Ads-only consent chose the destination ID as the loader: `gtag/js?id=AW-875711646` returned HTTP 404 HTML and Chromium blocked it. The supplied primary loader `gtag/js?id=G-7G6742V1NE` returned HTTP 200 JavaScript. Consent itself was being persisted correctly; the buttons lacked visible feedback.
+
+The frontend correction uses the site's primary Google tag as the single application loader after any eligible consent. Ads-only consent still configures only AW, leaves Analytics consent denied, and does not configure GA4. If no valid primary tag is configured, the destination loader fallback remains available. The Ads buttons now show the current permission and selected state, and a storage failure displays a message.
+
+A separate real-network diagnostic, `node scripts/check-google-loader.cjs`, loads actual Google JavaScript while replacing receipt claims with an empty response and blocking all external measurement requests. `GOOGLE_LOADER_PREVIEW=http://127.0.0.1:3499` targets the loopback image; `GOOGLE_LOADER_REPORT` selects a JSON evidence path. This checks the library actually loads, unlike a noop Google stub. Unit and isolated browser coverage include Ads-only consent without GA4 configuration.
+
+There is a remaining account-side uncertainty: even when the primary library loads, Google attempts a separate AW destination script that also fails. This is not proof that the supplied ID is incorrect or that the account is suspended. Its ownership, destination association, and tag availability require inspection in the Google account. Do not claim Ads receipt verification or campaign eligibility from the browser tests. Check the Google tag's Destinations and the conversion's current installation instructions; preserve the supplied ID/label unless the owner provides corrected values. See [Google tag management](https://support.google.com/google-ads/answer/12329709?hl=en).
+
+Rollout of this correction is pending verification.

@@ -40,7 +40,11 @@ function activate() {
     const script = document.createElement('script');
     script.id = 'staymaint-google-tag';
     script.async = true;
-    script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent([...ids][0])}`;
+    // Reuse the site's primary Google tag even for Ads-only consent. A linked
+    // Ads destination need not have its own loadable standalone tag. Loading
+    // this shared library does not configure Analytics without its consent.
+    const loaderId = /^G-[A-Z0-9]+$/.test(config.analyticsId || '') ? config.analyticsId : [...ids][0];
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(loaderId)}`;
     script.referrerPolicy = 'no-referrer';
     document.head.appendChild(script);
   }

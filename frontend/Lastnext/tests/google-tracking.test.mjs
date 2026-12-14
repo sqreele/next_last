@@ -17,6 +17,27 @@ async function setup(settings = base) {
 const granted = { analytics_storage: 'granted', ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'denied' };
 const events = calls => calls.filter(args => args[0] === 'event');
 
+test('Ads-only consent loads the primary Google tag without granting Analytics', async () => {
+  const settings = { ...base, adsId: 'AW-875711646', analyticsId: 'G-7G6742V1NE' };
+  const { tracking, calls, scripts } = await setup(settings);
+  assert.equal(scripts.length, 0);
+  tracking.updateTrackingConsent({ ad_storage: 'granted', ad_user_data: 'granted' });
+  tracking.updateTrackingConsent({ ad_storage: 'granted', ad_user_data: 'granted' });
+  assert.equal(scripts.length, 1);
+  assert.equal(scripts[0].src, 'https://www.googletagmanager.com/gtag/js?id=G-7G6742V1NE');
+  assert.deepEqual(calls.filter(c => c[0] === 'config').map(c => c[1]), ['AW-875711646']);
+  assert.deepEqual(tracking.trackingChannels('sign_up'), ['ads']);
+  assert.deepEqual(tracking.trackingChannels('demo_view'), []);
+});
+
+test('Ads consent uses its destination loader when no valid primary Google tag is configured', async () => {
+  for (const analyticsId of ['', 'invalid']) {
+    const { tracking, scripts } = await setup({ ...base, analyticsId });
+    tracking.updateTrackingConsent({ ad_storage: 'granted', ad_user_data: 'granted' });
+    assert.equal(scripts[0].src, 'https://www.googletagmanager.com/gtag/js?id=AW-1234567890');
+  }
+});
+
 test('consent defaults precede configuration and no loader or event runs before consent', async () => {
   const { tracking, calls, scripts } = await setup();
   assert.deepEqual(calls[0], ['consent', 'default', tracking.DENIED_CONSENT]);

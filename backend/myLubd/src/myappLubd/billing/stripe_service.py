@@ -81,7 +81,7 @@ def _configure_stripe():
     if not secret_key:
         raise StripeBillingError('stripe_not_configured', 'Billing is not configured.')
     mode = 'live' if stripe_livemode() else 'test'
-    if not secret_key.startswith(f'sk_{mode}_'):
+    if not secret_key.startswith((f'sk_{mode}_', f'rk_{mode}_')):
         raise StripeBillingError('stripe_mode_mismatch', 'Stripe key does not match the configured mode.')
     stripe.api_key = secret_key
 

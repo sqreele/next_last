@@ -19,7 +19,9 @@ class StripeModeTests(SimpleTestCase):
         import sys
         cases = [
             ('live', 'sk_live_unit', 'pk_live_unit', 'whsec_unit', True),
+            ('live', 'rk_live_unit', 'pk_live_unit', 'whsec_unit', True),
             ('test', 'sk_live_unit', 'pk_live_unit', 'whsec_unit', False),
+            ('live', 'rk_test_unit', 'pk_live_unit', 'whsec_unit', False),
             ('live', 'sk_live_unit', 'pk_test_unit', 'whsec_unit', False),
             ('live', 'sk_live_unit', 'pk_live_unit', '', False),
             ('invalid', 'sk_test_unit', 'pk_test_unit', 'whsec_unit', False),
@@ -40,6 +42,14 @@ class StripeModeTests(SimpleTestCase):
         for obj in ({'livemode': False}, {}):
             with self.assertRaises(StripeBillingError):
                 require_stripe_mode(obj)
+
+    @override_settings(STRIPE_MODE='live', STRIPE_SECRET_KEY='rk_live_unit')
+    @patch('stripe.api_key')
+    def test_live_restricted_key_is_supported(self, _api_key):
+        import stripe
+
+        _configure_stripe()
+        self.assertEqual(stripe.api_key, 'rk_live_unit')
 
     @override_settings(STRIPE_MODE='test', STRIPE_SECRET_KEY='sk_live_unit')
     def test_key_must_match_explicit_mode(self):

@@ -148,7 +148,7 @@ STRIPE_PROMPTPAY_PRICE_MAP = {
     'enterprise': os.getenv('STRIPE_PROMPTPAY_PRICE_ENTERPRISE', '').strip(),
 }
 
-if STRIPE_SECRET_KEY and not STRIPE_SECRET_KEY.startswith(f'sk_{STRIPE_MODE}_'):
+if STRIPE_SECRET_KEY and not STRIPE_SECRET_KEY.startswith((f'sk_{STRIPE_MODE}_', f'rk_{STRIPE_MODE}_')):
     raise ValueError('STRIPE_SECRET_KEY does not match STRIPE_MODE.')
 if STRIPE_PUBLISHABLE_KEY and not STRIPE_PUBLISHABLE_KEY.startswith(f'pk_{STRIPE_MODE}_'):
     raise ValueError('STRIPE_PUBLISHABLE_KEY does not match STRIPE_MODE.')

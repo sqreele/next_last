@@ -1429,6 +1429,18 @@ class Property(models.Model):
     archived_at = models.DateTimeField(null=True, blank=True)
     subscription_status = models.CharField(max_length=30, default='legacy')
     is_preventivemaintenance=models.BooleanField(default=False)
+    restrict_job_topics = models.BooleanField(
+        'Use property-specific job topics',
+        default=False,
+        help_text='Enable to limit new jobs to the selected topics. An empty selection allows no topics.',
+    )
+    allowed_job_topics = models.ManyToManyField(
+        'Topic',
+        blank=True,
+        related_name='allowed_job_properties',
+        verbose_name='Allowed topics',
+        help_text='Only topics visible in Create Job can be used when the limit is enabled.',
+    )
     line_notifications_enabled = models.BooleanField(
         default=False,
         help_text="Send Job event alerts to this Property's LINE destination.",
@@ -1451,6 +1463,11 @@ class Property(models.Model):
 
     def __str__(self):
         return self.name
+
+    def job_topic_catalogue(self):
+        if self.restrict_job_topics:
+            return self.allowed_job_topics.all()
+        return Topic.objects.all()
 
     def save(self, *args, **kwargs):
         if not self.property_id:

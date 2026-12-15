@@ -37,10 +37,14 @@ class PropertyAdmin(OperationalPropertyAdminMixin, admin.ModelAdmin):
         'line_pairing_status', 'line_pairing_expiry',
     ]
     list_select_related = ['tenant']
+    filter_horizontal = ['allowed_job_topics']
 
     fieldsets = (
         ('Property Information', {
             'fields': ('property_id', 'name', 'description', 'is_preventivemaintenance')
+        }),
+        ('Create Job Topics', {
+            'fields': ('restrict_job_topics', 'allowed_job_topics'),
         }),
         ('LINE Notifications', {
             'fields': (

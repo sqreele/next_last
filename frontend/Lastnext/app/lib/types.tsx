@@ -72,6 +72,11 @@ export interface TopicFromAPI {
   description: string | null;
 }
 
+export interface CreateJobTopicOptions {
+  topics: TopicFromAPI[];
+  allow_custom: boolean;
+}
+
 export interface Room {
   room_id: number;
   name: string;

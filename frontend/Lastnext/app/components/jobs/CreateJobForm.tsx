@@ -33,7 +33,7 @@ import { Label } from "@/app/components/ui/label";
 import MachineAutocomplete from "@/app/components/jobs/MachineAutocomplete";
 import RoomAutocomplete from "@/app/components/jobs/RoomAutocomplete";
 import TopicPicker from "@/app/components/jobs/TopicPicker";
-import { Room, TopicFromAPI, Area, Property, Job } from "@/app/lib/types";
+import { Room, CreateJobTopicOptions, Area, Property, Job } from "@/app/lib/types";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useUser } from "@/app/lib/stores/mainStore";
 import {
@@ -82,7 +82,12 @@ const CreateJobForm: React.FC<{ onJobCreated?: () => void }> = ({
   const copyPropertyId = searchParams.get("property_id")?.trim() || null;
   const queryMachineId = searchParams.get("machine_id")?.trim() || null;
   const [rooms, setRooms] = useState<Room[]>([]);
-  const [topics, setTopics] = useState<TopicFromAPI[]>([]);
+  const [topicOptions, setTopicOptions] = useState<CreateJobTopicOptions>({
+    topics: [],
+    allow_custom: false,
+  });
+  const machineJobsAllowed = topicOptions.allow_custom ||
+    topicOptions.topics.some((topic) => topic.title === "PM");
   const [areas, setAreas] = useState<Area[]>([]);
   const [machines, setMachines] = useState<Machine[]>([]);
   const [pmTemplates, setPmTemplates] = useState<MaintenanceProcedureTemplate[]>([]);
@@ -593,11 +598,11 @@ const CreateJobForm: React.FC<{ onJobCreated?: () => void }> = ({
     // still be in flight for the previous active Property.
     roomRequestIdRef.current += 1;
     floorRequestIdRef.current += 1;
+    setTopicOptions({ topics: [], allow_custom: false });
     if (!session?.user || !activePropertyId) {
       setRooms([]);
       setAreas([]);
       setMachines([]);
-      setTopics([]);
       setFloors([]);
       loaderShownAtRef.current = null;
       setIsLoading(false);
@@ -625,9 +630,9 @@ const CreateJobForm: React.FC<{ onJobCreated?: () => void }> = ({
           withCredentials: true,
           params: { property: activePropertyId, is_active: "true" },
         }),
-        axios.get(`/api/topics/`, {
+        axios.get<CreateJobTopicOptions>(`/api/topics/`, {
           withCredentials: true,
-          params: { property: activePropertyId },
+          params: { property: activePropertyId, with_create_job_options: "true" },
         }),
         axios.get(`/api/areas/`, {
           withCredentials: true,
@@ -649,7 +654,10 @@ const CreateJobForm: React.FC<{ onJobCreated?: () => void }> = ({
         roomBelongsToActiveProperty,
       );
       setRooms(initialRooms);
-      setTopics(topicsResponse.data);
+      const options = topicsResponse.data;
+      setTopicOptions(options);
+      const allowMachine = options.allow_custom ||
+        options.topics.some((topic) => topic.title === "PM");
       const areasData = areasResponse.data;
       const areasList: Area[] = Array.isArray(areasData)
         ? areasData
@@ -662,7 +670,7 @@ const CreateJobForm: React.FC<{ onJobCreated?: () => void }> = ({
       if (requestId !== dataRequestIdRef.current) return;
       setPmTemplates(templates);
 
-      if (!copiedJobResponse && queryMachineId) {
+      if (!copiedJobResponse && queryMachineId && allowMachine) {
         const selectedMachine = (machinesResponse.data || []).find(
           (machine) => machine.machine_id === queryMachineId,
         );
@@ -691,7 +699,11 @@ const CreateJobForm: React.FC<{ onJobCreated?: () => void }> = ({
         const copiedArea = propertyAreas.find(
           (area) => area.id === copiedAreaId,
         );
-        const copiedTopic = copiedJob.topics?.[0];
+        const originalTopic = copiedJob.topics?.[0];
+        const copiedTopic = options.allow_custom
+          ? originalTopic
+          : options.topics.find((topic) => topic.title === originalTopic?.title);
+        const copiedMachine = allowMachine ? copiedJob.machine : null;
 
         setFormInitialValues({
           description: copiedJob.description || "",
@@ -702,8 +714,8 @@ const CreateJobForm: React.FC<{ onJobCreated?: () => void }> = ({
             title: copiedTopic?.title || "",
             description: copiedTopic?.description || "",
           },
-          locationType: copiedJob.machine ? "machine" : "location",
-          machine_id: copiedJob.machine?.machine_id || "",
+          locationType: copiedMachine ? "machine" : "location",
+          machine_id: copiedMachine?.machine_id || "",
           documents: [],
           room: copiedRoom,
           area_id: copiedArea?.id ?? null,
@@ -916,7 +928,9 @@ const CreateJobForm: React.FC<{ onJobCreated?: () => void }> = ({
                           </div>
 
                           <div className="mb-5 flex gap-2" role="group" aria-label={t("createJob.step.location")}>
-                            {(["location", "machine"] as const).map((kind) => (
+                            {(["location", "machine"] as const).filter(
+                              (kind) => kind === "location" || machineJobsAllowed,
+                            ).map((kind) => (
                               <button type="button" key={kind} disabled={isSubmitting} aria-pressed={values.locationType === kind}
                                 className={`min-h-11 rounded-lg border px-4 py-2 text-sm font-semibold ${values.locationType === kind ? "border-primary bg-primary/10 text-primary" : "border-border"}`}
                                 onClick={() => {
@@ -1310,8 +1324,8 @@ const CreateJobForm: React.FC<{ onJobCreated?: () => void }> = ({
                               </div>
 
                               <TopicPicker
-                                allowCustom
-                                topics={topics.filter((topic) => !MACHINE_WORK_CATEGORIES.includes(topic.title))}
+                                allowCustom={topicOptions.allow_custom}
+                                topics={topicOptions.topics.filter((topic) => !MACHINE_WORK_CATEGORIES.includes(topic.title))}
                                 value={values.topic}
                                 onChange={(topic) => {
                                   setFieldValue("topic", topic);

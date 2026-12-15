@@ -31,7 +31,7 @@ import { Label } from "@/app/components/ui/label";
 import RoomAutocomplete from "./RoomAutocomplete";
 import TopicPicker from "./TopicPicker";
 import FileUpload from "./FileUpload";
-import { Room, TopicFromAPI } from "@/app/lib/types"; // Ensure types path is correct
+import { Room, CreateJobTopicOptions } from "@/app/lib/types";
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
 
@@ -128,7 +128,7 @@ const CreateJobButton: React.FC<CreateJobButtonProps> = ({
 }) => {
   const [open, setOpen] = useState(false);
   const [rooms, setRooms] = useState<Room[]>([]);
-  const [topics, setTopics] = useState<TopicFromAPI[]>([]);
+  const [topicOptions, setTopicOptions] = useState<CreateJobTopicOptions | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isLoadingFormData, setIsLoadingFormData] = useState(false);
@@ -140,56 +140,39 @@ const CreateJobButton: React.FC<CreateJobButtonProps> = ({
     if (status === "unauthenticated") setOpen(false);
   }, [status]);
 
-  // Effect to fetch data when dialog opens (if authenticated)
   useEffect(() => {
-    // Only fetch if dialog is open, authenticated, and propertyId is valid
-    if (
-      open &&
-      status === "authenticated" &&
-      session?.user &&
-      propertyId
-    ) {
-      fetchData(propertyId); // Pass propertyId to fetchData
-    }
-    // Clear data if dialog closes or user logs out to avoid showing stale data
-    if (!open || status !== "authenticated") {
-      setRooms([]);
-      setTopics([]);
-    }
-    // Add propertyId to dependency array
-  }, [open, status, session?.user, propertyId]);
-
-  // --- 4. (Recommended) Update fetchData to use propertyId ---
-  const fetchData = async (currentPropertyId: string) => {
-    // Clear previous errors/data
+    setRooms([]);
+    setTopicOptions(null);
     setError(null);
-    setIsLoadingFormData(true);
-    // Don't reset rooms/topics here if you want them to persist briefly while loading
-    // setRooms([]);
-    // setTopics([]);
-
-    try {
-      // Use Next.js API routes which proxy to Django and handle auth via session
-      const [roomsResponse, topicsResponse] = await Promise.all([
-        apiClient.get<Room[]>(`/api/rooms/?property=${currentPropertyId}`),
-        apiClient.get<TopicFromAPI[]>(
-          `/api/topics/?property=${encodeURIComponent(currentPropertyId)}`,
-        ),
-      ]);
-      setRooms(roomsResponse.data ?? []);
-      setTopics(topicsResponse.data ?? []);
-    } catch (error) {
-      console.error("Error fetching data:", error);
-      setError(
-        "Failed to fetch necessary data (Rooms/Topics). Please try again.",
-      );
-      // Clear data on error
-      setRooms([]);
-      setTopics([]);
-    } finally {
+    if (!open || status !== "authenticated" || !session?.user || !propertyId) {
       setIsLoadingFormData(false);
+      return;
     }
-  };
+
+    const controller = new AbortController();
+    setIsLoadingFormData(true);
+    void Promise.all([
+      apiClient.get<Room[]>("/api/rooms/", {
+        params: { property: propertyId },
+        signal: controller.signal,
+      }),
+      apiClient.get<CreateJobTopicOptions>("/api/topics/", {
+        params: { property: propertyId, with_create_job_options: "true" },
+        signal: controller.signal,
+      }),
+    ]).then(([roomsResponse, topicsResponse]) => {
+      if (controller.signal.aborted) return;
+      setRooms(roomsResponse.data ?? []);
+      setTopicOptions(topicsResponse.data);
+    }).catch((error) => {
+      if (controller.signal.aborted) return;
+      console.error("Error fetching data:", error);
+      setError("Failed to fetch necessary data (Rooms/Topics). Please try again.");
+    }).finally(() => {
+      if (!controller.signal.aborted) setIsLoadingFormData(false);
+    });
+    return () => controller.abort();
+  }, [open, status, session?.user, propertyId]);
 
   const handleSubmit = async (
     values: FormValues,
@@ -336,6 +319,7 @@ const CreateJobButton: React.FC<CreateJobButtonProps> = ({
         {/* Only show form if authenticated */}
         {status === "authenticated" ? (
           <Formik
+            key={propertyId}
             initialValues={initialValues}
             validationSchema={validationSchema}
             onSubmit={handleSubmit}
@@ -435,13 +419,14 @@ const CreateJobButton: React.FC<CreateJobButtonProps> = ({
                   <Label>Topic</Label>
                   <div className="mt-1">
                     <TopicPicker
-                      topics={topics}
+                      topics={topicOptions?.topics ?? []}
+                      allowCustom={topicOptions?.allow_custom ?? false}
                       value={values.topic}
                       onChange={(topic) => {
                         setFieldValue("topic", topic);
                         setFieldTouched("topic.title", true, false);
                       }}
-                      disabled={formikIsSubmitting || isLoadingFormData}
+                      disabled={formikIsSubmitting || !topicOptions}
                       invalid={Boolean(
                         touched.topic?.title && errors.topic?.title,
                       )}
@@ -542,7 +527,7 @@ const CreateJobButton: React.FC<CreateJobButtonProps> = ({
                   </Button>
                   <Button
                     type="submit"
-                    disabled={formikIsSubmitting || isSubmitting}
+                    disabled={formikIsSubmitting || isSubmitting || !topicOptions}
                     isLoading={formikIsSubmitting || isSubmitting}
                     loadingText="Creating..."
                   >

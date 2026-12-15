@@ -79,6 +79,60 @@ class CreateJobContractTests(APITestCase):
         self.assertIn(self.visible_topic.title, titles)
         self.assertNotIn('Hidden topic', titles)
 
+    def test_property_topic_lists_are_independent(self):
+        other_topic = Topic.objects.create(title='Other property topic')
+        hidden_topic = Topic.objects.get(title='Hidden topic')
+        self.property.restrict_job_topics = True
+        self.property.save(update_fields=['restrict_job_topics'])
+        self.property.allowed_job_topics.set([self.visible_topic, hidden_topic])
+        other_property = Property.objects.create(
+            name='Other Property', tenant=self.property.tenant, restrict_job_topics=True,
+        )
+        other_property.allowed_job_topics.add(other_topic)
+        TenantMembership.objects.get(user=self.user).properties.add(other_property)
+
+        for property_obj, expected in [(self.property, self.visible_topic), (other_property, other_topic)]:
+            with self.subTest(property=property_obj):
+                response = self.client.get('/api/v1/topics/', {
+                    'property': property_obj.property_id, 'with_create_job_options': 'true',
+                })
+                self.assertEqual(response.status_code, status.HTTP_200_OK)
+                self.assertFalse(response.data['allow_custom'])
+                self.assertEqual([item['id'] for item in response.data['topics']], [expected.pk])
+
+    def test_restricted_property_rejects_unlisted_hidden_and_custom_topics(self):
+        self.property.restrict_job_topics = True
+        self.property.save(update_fields=['restrict_job_topics'])
+        self.property.allowed_job_topics.add(self.visible_topic, Topic.objects.get(title='Hidden topic'))
+        Topic.objects.create(title='Unlisted topic')
+
+        for title in ('Unlisted topic', 'Hidden topic', 'Custom topic'):
+            with self.subTest(title=title):
+                response = self.client.post(
+                    '/api/v1/jobs/', self.payload(topic_data={'title': title}), format='json',
+                )
+                self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+                self.assertIn('topic_data', response.data)
+        self.assertFalse(Job.objects.exists())
+        self.assertFalse(Topic.objects.filter(title='Custom topic').exists())
+
+        response = self.client.post('/api/v1/jobs/', self.payload(), format='json')
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED, response.content)
+
+    def test_empty_restricted_catalogue_and_inaccessible_property(self):
+        self.property.restrict_job_topics = True
+        self.property.save(update_fields=['restrict_job_topics'])
+        inaccessible = Property.objects.create(
+            name='Inaccessible Property', tenant=Tenant.objects.create(name='Other tenant'),
+        )
+        for property_obj in (self.property, inaccessible):
+            with self.subTest(property=property_obj):
+                response = self.client.get('/api/v1/topics/', {
+                    'property': property_obj.property_id, 'with_create_job_options': 'true',
+                })
+                self.assertEqual(response.status_code, status.HTTP_200_OK)
+                self.assertEqual(response.data, {'topics': [], 'allow_custom': False})
+
     def test_completed_create_preserves_before_and_after_image_types(self):
         payload = self.payload(
             status='completed',

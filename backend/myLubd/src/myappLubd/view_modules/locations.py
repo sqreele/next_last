@@ -3,6 +3,7 @@ from rest_framework import status, viewsets
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from django.db.models import Count, Q
+from django.utils.functional import cached_property
 from ..models import Property, Topic, Area
 from ..serializers import TopicSerializer, AreaSerializer
 from ..tenancy import accessible_property_ids, get_accessible_properties
@@ -14,53 +15,50 @@ class TopicViewSet(viewsets.ModelViewSet):
     queryset = Topic.objects.all()
     serializer_class = TopicSerializer
 
-    def _selected_property_queryset(self):
-        property_filter = (
+    @cached_property
+    def property_filter(self):
+        value = (
             self.request.query_params.get('property') or
-            self.request.query_params.get('property_id')
-        )
-        if not property_filter or str(property_filter).lower() == 'all':
-            return Property.objects.none()
+            self.request.query_params.get('property_id') or ''
+        ).strip()
+        return '' if value.lower() == 'all' else value
 
-        selected_properties = Property.objects.filter(
-            Q(property_id=str(property_filter)) |
-            Q(name=str(property_filter))
-        )
-        if str(property_filter).isdigit():
-            selected_properties = selected_properties | Property.objects.filter(id=int(property_filter))
+    @cached_property
+    def selected_property(self):
+        value = self.property_filter
+        if not value:
+            return None
+        properties = Property.objects.all()
+        selected = properties.filter(property_id=value).first()
+        if selected is None and value.isascii() and value.isdecimal() and len(value) <= 10:
+            selected = properties.filter(pk=int(value)).first()
+        if selected is None:
+            selected = properties.filter(name=value).first()
 
-        return selected_properties.distinct()
+        user = self.request.user
+        if selected and (user.is_superuser or get_accessible_properties(user).filter(pk=selected.pk).exists()):
+            return selected
+        return None
 
     def get_queryset(self):
-        """Return the shared visible catalogue used by Create Job.
-
-        Topic rows are global, not tenant-owned. Their availability must not be
-        inferred from existing jobs because a new Property still needs topics
-        for its first work order.
-        """
-        user = self.request.user
-
-        include_hidden = self.request.query_params.get('include_hidden', 'false').lower() == 'true'
-        property_filter = (
-            self.request.query_params.get('property') or
-            self.request.query_params.get('property_id')
-        )
-        selected_properties = self._selected_property_queryset()
-        requested_property_filter = bool(property_filter and str(property_filter).lower() != 'all')
-        has_property_filter = selected_properties.exists()
-        if requested_property_filter and not has_property_filter:
+        selected = self.selected_property
+        if self.property_filter and selected is None:
             return Topic.objects.none()
-
-        if has_property_filter and not user.is_superuser:
-            accessible_ids = get_accessible_properties(user).values_list('id', flat=True)
-            if not selected_properties.filter(id__in=accessible_ids).exists():
-                return Topic.objects.none()
-
-        queryset = Topic.objects.all()
+        queryset = selected.job_topic_catalogue() if selected else super().get_queryset()
+        include_hidden = self.request.query_params.get('include_hidden', 'false').lower() == 'true'
         if not include_hidden:
             queryset = queryset.filter(is_visible_in_create_job=True)
-
         return queryset
+
+    def list(self, request, *args, **kwargs):
+        response = super().list(request, *args, **kwargs)
+        if request.query_params.get('with_create_job_options') == 'true':
+            selected = self.selected_property
+            response.data = {
+                'topics': response.data,
+                'allow_custom': bool(selected and not selected.restrict_job_topics),
+            }
+        return response
 
 
 class AreaViewSet(viewsets.ModelViewSet):

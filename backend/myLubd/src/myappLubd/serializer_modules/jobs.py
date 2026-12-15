@@ -550,14 +550,25 @@ class JobSerializer(serializers.ModelSerializer):
         if not topic_data or 'title' not in topic_data:
             raise serializers.ValidationError({'topic_data': 'This field is required and must include a title.'})
 
+        topic = None
+        if resolved_property.restrict_job_topics:
+            topic = resolved_property.job_topic_catalogue().filter(
+                title=topic_data['title'], is_visible_in_create_job=True,
+            ).first()
+            if topic is None:
+                raise serializers.ValidationError({
+                    'topic_data': 'Select a topic allowed for this property.',
+                })
+
         stored_documents = []
         try:
             with transaction.atomic():
                 room = Room.objects.get(room_id=room_id) if room_id else None
-                topic, _ = Topic.objects.get_or_create(
-                    title=topic_data['title'],
-                    defaults={'description': topic_data.get('description', '')}
-                )
+                if topic is None:
+                    topic, _ = Topic.objects.get_or_create(
+                        title=topic_data['title'],
+                        defaults={'description': topic_data.get('description', '')},
+                    )
                 job = Job.objects.create(
                     **validated_data,
                     user=request.user,

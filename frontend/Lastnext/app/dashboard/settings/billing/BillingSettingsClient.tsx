@@ -13,6 +13,7 @@ import { Badge } from "@/app/components/ui/badge";
 import { Button } from "@/app/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/app/components/ui/card";
 import { useSessionGuard } from "@/app/lib/hooks/useSessionGuard";
+import { useMainStore } from "@/app/lib/stores/mainStore";
 import { SettingsPageSkeleton } from "@/app/components/ui/loading";
 import BillingDocuments from "./BillingDocuments";
 import CompanyBilling from "./CompanyBilling";
@@ -23,7 +24,7 @@ import {
   rows,
 } from "@/app/lib/billing-ui.mjs";
 
-type Tenant = { tenant_id: string; name: string; billing_model?: string; timezone?: string };
+type Tenant = { id: number; tenant_id: string; name: string; billing_model?: string; timezone?: string };
 type Plan = { id: number; code: string; name: string; description?: string; monthly_price: string; billing_interval: string };
 type BillingState = {
   tenant_id: string;
@@ -52,55 +53,71 @@ export default function BillingSettingsClient() {
   const { t, locale } = useLocale();
   const statusLabel = (status: string) => t(billingStatusKey(status));
   const { isAuthenticated, isLoading: sessionLoading } = useSessionGuard({ requireAuth: true });
-  const [tenant, setTenant] = useState<Tenant | null>(null);
+  const selectedPropertyId = useMainStore((state) => state.selectedPropertyId);
+  const selectedProperty = useMainStore((state) => state.properties.find((property) => property.property_id === state.selectedPropertyId));
+  const propertyTenant = selectedProperty?.tenant;
+  const [loadedTenant, setTenant] = useState<Tenant | null>(null);
   const [tenants, setTenants] = useState<Tenant[]>([]);
   const [selectedTenantId, setSelectedTenantId] = useState("");
   const [plans, setPlans] = useState<Plan[]>([]);
-  const [billing, setBilling] = useState<BillingState | null>(null);
+  const [loadedBilling, setBilling] = useState<BillingState | null>(null);
   const [loading, setLoading] = useState(true);
   const [hasLoaded, setHasLoaded] = useState(false);
   const [action, setAction] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const tenant = propertyTenant != null && loadedTenant?.id !== propertyTenant ? null : loadedTenant;
+  const billing = loadedBilling?.tenant_id === tenant?.tenant_id ? loadedBilling : null;
+  const individualBilling = tenant?.billing_model === "property_individual_v1";
+  const propertyId = individualBilling ? selectedPropertyId : undefined;
   const lifecycle = getBillingLifecycleMessage(billing, locale, t, tenant?.timezone || appTimeZone);
   // Older backends omit billing_model and do not expose Company/document APIs.
   // Allow frontend language updates to roll out before the additive DB migration.
   const companyBillingAvailable = Boolean(tenant?.billing_model);
 
-  const load = useCallback(async () => {
+  const load = useCallback(async (signal?: AbortSignal) => {
     if (!isAuthenticated) return;
     setLoading(true);
     setError(null);
     try {
       const [tenantResponse, planResponse] = await Promise.all([
-        fetch("/api/billing/tenants", { cache: "no-store" }),
-        fetch("/api/billing/plans", { cache: "no-store" }),
+        fetch("/api/billing/tenants", { cache: "no-store", signal }),
+        fetch("/api/billing/plans", { cache: "no-store", signal }),
       ]);
       const tenantPayload = await tenantResponse.json().catch(() => null);
       const planPayload = await planResponse.json().catch(() => null);
       if (!tenantResponse.ok) throw new Error(message(tenantPayload, "billing.errorTenant"));
       if (!planResponse.ok) throw new Error(message(planPayload, "billing.errorPlans"));
+      if (signal?.aborted) return;
       const available = rows<Tenant>(tenantPayload);
       setTenants(available);
-      const selected = available.find((item) => item.tenant_id === selectedTenantId) || (available.length === 1 ? available[0] : null);
+      const selected = propertyTenant != null
+        ? available.find((item) => item.id === propertyTenant) ?? null
+        : available.find((item) => item.tenant_id === selectedTenantId) ?? (available.length === 1 ? available[0] : null);
       setTenant(selected);
       setPlans(rows<Plan>(planPayload));
       if (!selected) { setBilling(null); return; }
       const stateResponse = await fetch(
         `/api/billing/status?tenant_id=${encodeURIComponent(selected.tenant_id)}`,
-        { cache: "no-store" },
+        { cache: "no-store", signal },
       );
       const statePayload = await stateResponse.json().catch(() => null);
       if (!stateResponse.ok) throw new Error(message(statePayload, "billing.errorStatus"));
-      setBilling(statePayload as BillingState);
+      if (!signal?.aborted) setBilling(statePayload as BillingState);
     } catch (loadError) {
-      setError(loadError instanceof Error ? loadError.message : "billing.errorLoad");
+      if (!signal?.aborted) setError(loadError instanceof Error ? loadError.message : "billing.errorLoad");
     } finally {
-      setLoading(false);
-      setHasLoaded(true);
+      if (!signal?.aborted) {
+        setLoading(false);
+        setHasLoaded(true);
+      }
     }
-  }, [isAuthenticated, selectedTenantId]);
+  }, [isAuthenticated, propertyTenant, selectedTenantId]);
 
-  useEffect(() => { void load(); }, [load]);
+  useEffect(() => {
+    const controller = new AbortController();
+    void load(controller.signal);
+    return () => controller.abort();
+  }, [load]);
 
   async function hostedAction(path: "checkout" | "portal", plan?: Plan) {
     if (!tenant || !billing?.can_manage_billing) return;
@@ -137,8 +154,8 @@ export default function BillingSettingsClient() {
 
       {error && <Alert variant="destructive"><AlertCircle className="h-4 w-4" /><AlertDescription>{error.startsWith("billing.") ? t(error as DictKey) : error}</AlertDescription></Alert>}
 
-      {tenants.length > 1 && <div className="space-y-2"><label htmlFor="billing-company" className="text-sm font-medium">{t("billing.company")}</label><select id="billing-company" className="w-full rounded-md border bg-background p-3" value={selectedTenantId} onChange={(event) => { setTenant(null); setBilling(null); setSelectedTenantId(event.target.value); }}><option value="">{t("billing.selectCompany")}</option>{tenants.map((item) => <option key={item.tenant_id} value={item.tenant_id}>{item.name}</option>)}</select></div>}
-      {companyBillingAvailable && tenant && billing?.can_manage_billing && <CompanyBilling key={tenant.tenant_id} tenantId={tenant.tenant_id} onChanged={load} />}
+      {propertyTenant == null && tenants.length > 1 && <div className="space-y-2"><label htmlFor="billing-company" className="text-sm font-medium">{t("billing.company")}</label><select id="billing-company" className="w-full rounded-md border bg-background p-3" value={selectedTenantId} onChange={(event) => { setTenant(null); setBilling(null); setSelectedTenantId(event.target.value); }}><option value="">{t("billing.selectCompany")}</option>{tenants.map((item) => <option key={item.tenant_id} value={item.tenant_id}>{item.name}</option>)}</select></div>}
+      {companyBillingAvailable && tenant && billing?.can_manage_billing && <CompanyBilling key={`company:${tenant.tenant_id}:${propertyId ?? ""}`} tenantId={tenant.tenant_id} propertyId={propertyId} onChanged={load} />}
 
       {tenant?.billing_model !== "property_quantity_v1" && tenant?.billing_model !== "property_individual_v1" && <Card>
         <CardHeader><CardTitle>{t("billing.currentSubscription")}</CardTitle><CardDescription>{tenant?.name}</CardDescription></CardHeader>
@@ -179,7 +196,11 @@ export default function BillingSettingsClient() {
           ))}
         </div>
       )}
-      {companyBillingAvailable && tenant && billing?.can_manage_billing && <BillingDocuments key={tenant.tenant_id} tenantId={tenant.tenant_id} onRefresh={load} companyBilling={tenant.billing_model === "property_quantity_v1" || tenant.billing_model === "property_individual_v1"} />}
+      {companyBillingAvailable && tenant && billing?.can_manage_billing && (!individualBilling || propertyId) && (
+        <BillingDocuments key={`documents:${tenant.tenant_id}:${propertyId ?? ""}`} tenantId={tenant.tenant_id}
+          propertyId={propertyId ?? undefined} propertyName={individualBilling ? selectedProperty?.name : undefined}
+          onRefresh={load} companyBilling={tenant.billing_model === "property_quantity_v1" || individualBilling} />
+      )}
     </div>
   );
 }

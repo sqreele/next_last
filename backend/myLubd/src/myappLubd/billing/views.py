@@ -15,7 +15,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from ..models import BillingInvoice, BillingProfile, SubscriptionPlan, Tenant, TenantSubscription
-from ..tenancy import get_billing_tenants
+from ..tenancy import get_accessible_properties, get_billing_tenants
 from .permissions import HasBillingAccess
 from .stripe_service import (
     StripeBillingError,
@@ -40,6 +40,14 @@ def _billing_tenant(request, tenant_ref):
         from django.http import Http404
 
         raise Http404('Billing tenant is unavailable.') from exc
+
+
+def _billing_documents(request, tenant, property_id):
+    documents = BillingInvoice.objects.filter(tenant=tenant)
+    if property_id is None:
+        return documents
+    prop = get_object_or_404(get_accessible_properties(request.user, tenant), property_id=property_id)
+    return documents.filter(property_manifest__contains=[{'property_id': prop.property_id}])
 
 
 def _service_error(exc):
@@ -130,7 +138,7 @@ class BillingInvoiceListView(APIView):
             before = int(request.query_params.get('before') or 0)
         except ValueError:
             raise ValidationError({'before': 'Invalid document cursor.'})
-        documents = BillingInvoice.objects.filter(tenant=tenant).order_by('-pk')
+        documents = _billing_documents(request, tenant, request.query_params.get('property_id')).order_by('-pk')
         if before:
             documents = documents.filter(pk__lt=before)
         page = list(documents[:26])
@@ -153,11 +161,12 @@ class BillingInvoicePayView(APIView):
 
     def post(self, request):
         from .promptpay import invoice_payment_url
-        if set(request.data) - {'tenant_id', 'document_id'}:
+        if set(request.data) - {'tenant_id', 'document_id', 'property_id'}:
             raise ValidationError({'detail': 'Unsupported payment fields.'})
         tenant = _billing_tenant(request, request.data.get('tenant_id'))
         document_id = IntegerField(min_value=1).run_validation(request.data.get('document_id'))
-        document = get_object_or_404(BillingInvoice, tenant=tenant, pk=document_id)
+        documents = _billing_documents(request, tenant, request.data.get('property_id'))
+        document = get_object_or_404(documents, pk=document_id)
         return _provider_action(lambda: Response({'url': invoice_payment_url(document)}))
 
 
@@ -168,7 +177,8 @@ class BillingDocumentView(APIView):
         from .documents import render_document_pdf
         tenant = _billing_tenant(request, request.query_params.get('tenant_id'))
         document_id = IntegerField(min_value=1).run_validation(request.query_params.get('document_id'))
-        document = get_object_or_404(BillingInvoice, tenant=tenant, pk=document_id)
+        documents = _billing_documents(request, tenant, request.query_params.get('property_id'))
+        document = get_object_or_404(documents, pk=document_id)
         kind = request.query_params.get('kind', 'invoice')
         if kind not in {'invoice', 'receipt'}:
             raise ValidationError({'kind': 'Select invoice or receipt.'})

@@ -73,6 +73,29 @@ class IndividualPropertyBillingTests(APITestCase):
             sync_invoice(self.invoice(self.accounts[0], paid=True), self.accounts[1])
         self.assertEqual(BillingInvoice.objects.count(), 0)
 
+    def test_selected_property_scopes_history_before_pagination_and_document_actions(self):
+        siam, chinatown = self.accounts
+        siam_document = sync_invoice(self.invoice(siam, paid=True, total=0), siam)
+        chinatown_document = sync_invoice(self.invoice(chinatown), chinatown)
+        BillingInvoice.objects.bulk_create([
+            BillingInvoice(tenant=self.tenant, provider_invoice_id=f'in_other_{index}',
+                provider_subscription_id=chinatown.external_subscription_id, issuer={}, customer={},
+                property_manifest=chinatown_document.property_manifest, total_minor=60000,
+                issued_at=timezone.now(), status='open')
+            for index in range(25)
+        ])
+        scope = {'tenant_id': self.tenant.tenant_id, 'property_id': siam.property.property_id}
+        history = self.client.get('/api/v1/billing/invoices/', scope)
+        self.assertEqual(history.status_code, 200)
+        self.assertEqual([doc['id'] for doc in history.data['results']], [siam_document.pk])
+        self.assertIsNone(history.data['next_before'])
+        for kind in ('invoice', 'receipt'):
+            url = '/api/v1/billing/document/'
+            self.assertEqual(self.client.get(url, {**scope, 'document_id': siam_document.pk, 'kind': kind}).status_code, 200)
+            self.assertEqual(self.client.get(url, {**scope, 'document_id': chinatown_document.pk, 'kind': kind}).status_code, 404)
+        pay = self.client.post('/api/v1/billing/invoice-pay/', {**scope, 'document_id': chinatown_document.pk})
+        self.assertEqual(pay.status_code, 404)
+
     def test_zero_value_trial_invoice_does_not_grant_paid_access(self):
         sync_invoice(self.invoice(self.accounts[0], paid=True, total=0), self.accounts[0])
         self.assertFalse(BillingInvoiceAllocation.objects.exists())

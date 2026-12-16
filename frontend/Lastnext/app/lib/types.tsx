@@ -137,6 +137,7 @@ export interface Job {
 
 export interface Property {
   can_edit?: boolean;
+  tenant?: number | null;
   room_count?: number;
   user_count?: number;
   id: string | number;

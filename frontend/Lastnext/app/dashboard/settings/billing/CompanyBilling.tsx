@@ -15,6 +15,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { Input } from "@/app/components/ui/input";
 import { Label } from "@/app/components/ui/label";
 import { formatBillingDateTime, redirectToStripe } from "@/app/lib/billing-ui.mjs";
+import { useMainStore } from "@/app/lib/stores/mainStore";
 
 type Action = "start" | "add" | "remove" | "cancel" | "reactivate";
 type Property = { property_id: string; name: string; status: string; paid: boolean; billable: boolean; archived: boolean };
@@ -42,7 +43,7 @@ async function payload(response: Response, fallback = "billing.failed") {
   return data;
 }
 
-export default function CompanyBilling({ tenantId, onChanged }: { tenantId: string; onChanged: () => Promise<void> }) {
+export default function CompanyBilling({ tenantId, propertyId, onChanged }: { tenantId: string; propertyId?: string | null; onChanged: () => Promise<void> }) {
   const { t, locale } = useLocale();
   const statusLabel = (status: string) => t(billingStatusKey(status));
   const numberLocale = locale === "th" ? "th-TH" : "en-US";
@@ -82,22 +83,27 @@ export default function CompanyBilling({ tenantId, onChanged }: { tenantId: stri
     setAction(next); setSelection(ids); setDraftName(""); setQuote(null); setConfirmed(false); setError(null);
   }
   if (!company) return <Card><CardContent className="p-6"><p role={error ? "alert" : "status"}>{error ? (error.startsWith("billing.") ? t(error as DictKey) : error) : t("billing.companyLoading")}</p>{error && <Button variant="outline" onClick={() => void run(load)}>{t("billing.retry")}</Button>}</CardContent></Card>;
+  const propertySubscriptions = (company.property_subscriptions || []).filter((property) => propertyId === undefined || property.property_id === propertyId);
   if (company.billing_model === "property_individual_v1") return <Card>
     <CardHeader><CardTitle>{company.name}</CardTitle><CardDescription>{locale === "th" ? "ค่าบริการรายเดือน · แยกบิลและชำระแต่ละ Property" : "Monthly subscriptions · separate invoices and payments for each property"}</CardDescription></CardHeader>
     <CardContent className="space-y-4">
       {error && <Alert variant="destructive"><AlertDescription role="alert">{error}</AlertDescription></Alert>}
-      {(company.property_subscriptions || []).map((property) => <div key={property.property_id} className="flex flex-wrap items-center justify-between gap-4 rounded-lg border p-4">
+      {propertyId === null && <p className="text-sm text-muted-foreground">{t("billing.selectPropertyHint")}</p>}
+      {propertyId && propertySubscriptions.length === 0 && <p className="text-sm text-muted-foreground">{t("billing.noPropertySubscription")}</p>}
+      {propertySubscriptions.map((property) => <div key={property.property_id} className="flex flex-wrap items-center justify-between gap-4 rounded-lg border p-4">
         <div className="space-y-1"><p className="font-medium">{property.name}</p>
           <p className="text-xl font-semibold">{money(property.unit_amount_minor, property.currency)} <span className="text-sm font-normal">{t("billing.perMonth")}</span></p>
           <Badge variant="secondary">{statusLabel(property.status)}</Badge>
           <p className="text-sm text-muted-foreground">{t("billing.nextCycle")}: {formatBillingDateTime(property.next_billing_at, company.timezone, locale)}</p>
         </div>
         {property.invoice ? <Button disabled={busy} onClick={() => void run(async () => {
-          const data = await post("invoice-pay", { document_id: property.invoice!.id }); redirectToStripe(data.url);
+          const data = await post("invoice-pay", { document_id: property.invoice!.id, ...(propertyId && { property_id: propertyId }) });
+          if (propertyId && useMainStore.getState().selectedPropertyId !== propertyId) return;
+          redirectToStripe(data.url);
         })}>{t("billing.payInvoice")} · {money(Math.round(Number(property.invoice.amount_due) * 100), property.currency)}</Button>
           : <p className="text-sm text-muted-foreground">{locale === "th" ? "ไม่มีบิลรอชำระของ Property นี้" : "No outstanding invoice for this property"}</p>}
       </div>)}
-      <Button variant="outline" disabled={busy} onClick={() => void run(async () => { await post("invoice-refresh"); await load(); await onChanged(); })}><RefreshCw className="mr-2 h-4 w-4" />{t("billing.checkPayment")}</Button>
+      {propertySubscriptions.length > 0 && <Button variant="outline" disabled={busy} onClick={() => void run(async () => { await post("invoice-refresh"); await load(); await onChanged(); })}><RefreshCw className="mr-2 h-4 w-4" />{t("billing.checkPayment")}</Button>}
     </CardContent>
   </Card>;
   const modern = company.billing_model === "property_quantity_v1";

@@ -14,6 +14,7 @@ import { Input } from "@/app/components/ui/input";
 import { Label } from "@/app/components/ui/label";
 import { Textarea } from "@/app/components/ui/textarea";
 import { formatBillingDate, redirectToStripe } from "@/app/lib/billing-ui.mjs";
+import { useMainStore } from "@/app/lib/stores/mainStore";
 
 type Profile = { legal_name: string; address: string; tax_id: string; branch: string; email: string };
 type Plan = { id: number; name: string; amount: string; billing_interval: string };
@@ -36,8 +37,8 @@ async function jsonResponse(response: Response, fallback = "billing.failed") {
   return payload;
 }
 
-export default function BillingDocuments({ tenantId, onRefresh, companyBilling = false }: {
-  tenantId: string; onRefresh: () => Promise<void>; companyBilling?: boolean;
+export default function BillingDocuments({ tenantId, propertyId, propertyName, onRefresh, companyBilling = false }: {
+  tenantId: string; propertyId?: string; propertyName?: string; onRefresh: () => Promise<void>; companyBilling?: boolean;
 }) {
   const { t, locale } = useLocale();
   const statusLabel = (status: string) => t(billingStatusKey(status));
@@ -54,13 +55,16 @@ export default function BillingDocuments({ tenantId, onRefresh, companyBilling =
   const [notice, setNotice] = useState<string | null>(null);
 
   const loadInvoices = useCallback(async (before?: number) => {
+    const params = new URLSearchParams({ tenant_id: tenantId });
+    if (propertyId) params.set("property_id", propertyId);
+    if (before) params.set("before", String(before));
     const payload = await jsonResponse(await fetch(
-      `/api/billing/invoices?tenant_id=${encodeURIComponent(tenantId)}${before ? `&before=${before}` : ""}`,
+      `/api/billing/invoices?${params}`,
       { cache: "no-store" },
     ));
     setInvoices((current) => before ? [...current, ...payload.results] : payload.results);
     setNextBefore(payload.next_before);
-  }, [tenantId]);
+  }, [tenantId, propertyId]);
 
   useEffect(() => {
     let cancelled = false;
@@ -127,9 +131,13 @@ export default function BillingDocuments({ tenantId, onRefresh, companyBilling =
   }
 
   async function download(invoice: Invoice, kind: "invoice" | "receipt") {
-    const response = await fetch(`/api/billing/document?tenant_id=${encodeURIComponent(tenantId)}&document_id=${invoice.id}&kind=${kind}`, { cache: "no-store" });
+    const params = new URLSearchParams({ tenant_id: tenantId, document_id: String(invoice.id), kind });
+    if (propertyId) params.set("property_id", propertyId);
+    const response = await fetch(`/api/billing/document?${params}`, { cache: "no-store" });
     if (!response.ok) { await jsonResponse(response); return; }
-    const url = URL.createObjectURL(await response.blob());
+    const blob = await response.blob();
+    if (propertyId && useMainStore.getState().selectedPropertyId !== propertyId) return;
+    const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
     link.download = `${kind === "receipt" ? invoice.receipt_number : invoice.number}.pdf`;
@@ -142,7 +150,7 @@ export default function BillingDocuments({ tenantId, onRefresh, companyBilling =
   return <section id="billing-documents" className="space-y-6 scroll-mt-20" aria-label={t("billing.documentsLabel")} aria-busy={loading || busy !== null}>
     {error && <Alert variant="destructive"><AlertDescription role="alert">{error.startsWith("billing.") ? t(error as DictKey) : error}</AlertDescription></Alert>}
     {notice && <p role="status" className="text-sm text-emerald-700">{notice ? t(notice as DictKey) : null}</p>}
-    <Card>
+    {!propertyId && <Card>
       <CardHeader>
         <CardTitle>{t("billing.profile")}</CardTitle>
         <CardDescription>{t("billing.profileHelp")}</CardDescription>
@@ -157,7 +165,7 @@ export default function BillingDocuments({ tenantId, onRefresh, companyBilling =
           <div className="sm:col-span-2"><Button type="submit" disabled={busy !== null}>{busy === "save" ? t("billing.saving") : t("billing.saveProfile")}</Button></div>
         </form>}
       </CardContent>
-    </Card>
+    </Card>}
     {!companyBilling && <Card>
       <CardHeader><CardTitle className="flex items-center gap-2"><QrCode className="h-5 w-5" />{t("billing.payPromptPay")}</CardTitle>
         <CardDescription>{t("billing.promptpayHelp")}</CardDescription></CardHeader>
@@ -177,7 +185,7 @@ export default function BillingDocuments({ tenantId, onRefresh, companyBilling =
     </Card>}
     <Card>
       <CardHeader className="flex flex-row items-start justify-between gap-3">
-        <div><CardTitle className="flex items-center gap-2"><FileText className="h-5 w-5" />{t("billing.history")}</CardTitle><CardDescription>{t("billing.historyHelp")}</CardDescription></div>
+        <div><CardTitle className="flex items-center gap-2"><FileText className="h-5 w-5" />{t("billing.history")}</CardTitle><CardDescription>{propertyId ? propertyName || propertyId : t("billing.historyHelp")}</CardDescription></div>
         <Button size="sm" variant="outline" disabled={loading || busy !== null || !available} onClick={() => void run("refresh", async () => {
           await post("invoice-refresh");
           await loadInvoices();
@@ -195,7 +203,8 @@ export default function BillingDocuments({ tenantId, onRefresh, companyBilling =
           </div>
           <div className="flex flex-wrap gap-2">
             {invoice.status === "open" && <Button size="sm" disabled={busy !== null} onClick={() => void run(`pay-${invoice.id}`, async () => {
-              const payload = await post("invoice-pay", { document_id: invoice.id });
+              const payload = await post("invoice-pay", { document_id: invoice.id, ...(propertyId && { property_id: propertyId }) });
+              if (propertyId && useMainStore.getState().selectedPropertyId !== propertyId) return;
               redirectToStripe(String(payload?.url || ""));
             })}>{t("billing.payInvoice")}</Button>}
             <Button size="sm" variant="outline" disabled={busy !== null} onClick={() => void run(`invoice-${invoice.id}`, () => download(invoice, "invoice"))}><Download className="mr-2 h-4 w-4" />{t("billing.invoice")}</Button>

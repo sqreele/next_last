@@ -8,8 +8,5 @@ export function getTrackingConfig(): TrackingConfig {
     production,
     adsId: production ? (process.env.GOOGLE_ADS_ID || '').trim() : '',
     analyticsId: production ? (process.env.GOOGLE_ANALYTICS_ID || '').trim() : '',
-    labels: Object.fromEntries(['SIGNUP', 'DEMO', 'LEAD', 'PURCHASE'].map(name => [name.toLowerCase(),
-      production ? (process.env[`GOOGLE_ADS_${name}_LABEL`] || '').trim() : '',
-    ])),
   };
 }

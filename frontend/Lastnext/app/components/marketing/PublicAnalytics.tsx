@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { ANALYTICS_CONSENT_KEY, trackPublicConversion } from "@/app/lib/conversion-events.mjs";
+import { ANALYTICS_CONSENT_KEY } from "@/app/lib/conversion-events.mjs";
 import { ADS_CONSENT_KEY, CONSENT_PREFERENCES_EVENT, readConsentPreferences, writeConsentPreference, type ConsentCategory } from "@/app/lib/analytics/consent.mjs";
 
 export function PublicAnalytics({ locale = "en" }: { locale?: "en" | "th" }) {
@@ -24,16 +24,9 @@ export function PublicAnalytics({ locale = "en" }: { locale?: "en" | "th" }) {
     const storageChanged = (event: StorageEvent) => {
       if (!event.key || event.key === ANALYTICS_CONSENT_KEY || event.key === ADS_CONSENT_KEY) syncPreferences();
     };
-    const clicked = (event: MouseEvent) => {
-      if (!(event.target instanceof Element)) return;
-      const link = event.target.closest("a[data-conversion]");
-      if (link) trackPublicConversion(link.getAttribute("data-conversion") || "", link.getAttribute("data-location") || "body");
-    };
-    document.addEventListener("click", clicked);
     window.addEventListener('storage', storageChanged);
     window.addEventListener(CONSENT_PREFERENCES_EVENT, syncPreferences);
     return () => {
-      document.removeEventListener("click", clicked);
       window.removeEventListener('storage', storageChanged);
       window.removeEventListener(CONSENT_PREFERENCES_EVENT, syncPreferences);
     };
@@ -46,13 +39,13 @@ export function PublicAnalytics({ locale = "en" }: { locale?: "en" | "th" }) {
     window.dispatchEvent(new Event(CONSENT_PREFERENCES_EVENT));
   }
   return <aside aria-label={thai ? "ตัวเลือกการวัดผล" : "Analytics preferences"} className="mx-auto flex max-w-7xl flex-wrap items-center gap-3 px-4 py-5 text-xs text-muted-foreground">
-    <p>{thai ? "การวัดผลปุ่มและแบบฟอร์มเป็นทางเลือก ไม่ส่งข้อมูลที่กรอกในฟอร์ม" : "Optional button and form measurement. Form contents are excluded."}</p>
+    <p>{thai ? "การวัดผลการเข้าชมหน้า Demo เป็นทางเลือก ไม่ส่งข้อมูลที่กรอกในฟอร์ม" : "Optional measurement of visits to the Demo page. Form contents are excluded."}</p>
     {restricted ? <span>{thai ? "ปิดตามการตั้งค่าความเป็นส่วนตัวของเบราว์เซอร์" : "Off: your browser privacy preference is respected."}</span> : <>
       <button type="button" className="min-h-11 rounded border px-3" aria-pressed={consent === "granted"} onClick={() => choose('analytics', "granted")}>{thai ? "อนุญาตการวัดผล" : "Allow conversion measurement"}</button>
       <button type="button" className="min-h-11 rounded border px-3" aria-pressed={consent !== "granted"} onClick={() => choose('analytics', "denied")}>{thai ? "ปิดการวัดผล" : "Keep measurement off"}</button>
       <fieldset className="w-full space-y-2 border-t pt-3">
         <legend className="font-semibold">{thai ? "การวัดผล Google Ads (ไม่บังคับ)" : "Google Ads measurement (optional)"}</legend>
-        <p>{thai ? "อนุญาตคุกกี้และการวัดผล Google Ads เพื่อวัดการสมัครสำเร็จ ไม่ส่งข้อมูลที่กรอกในฟอร์มหรือข้อมูลการดำเนินงานโรงแรม และไม่เปิดโฆษณาเฉพาะบุคคล" : "Allow Google Ads cookies and measurement of successful signups. Form contents and hotel operational data are excluded. Personalized ads stay off."}</p>
+        <p>{thai ? "อนุญาตคุกกี้และการวัดผล Google Ads เพื่อวัดการเข้าชมหน้า Demo ไม่ส่งข้อมูลที่กรอกในฟอร์มหรือข้อมูลการดำเนินงานโรงแรม และไม่เปิดโฆษณาเฉพาะบุคคล" : "Allow Google Ads cookies and measurement of visits to the Demo page. Form contents and hotel operational data are excluded. Personalized ads stay off."}</p>
         <div className="flex flex-wrap gap-3">
           <button type="button" className="min-h-11 rounded border px-3 aria-pressed:bg-muted aria-pressed:font-semibold aria-pressed:text-foreground" aria-pressed={adsConsent === "granted"} onClick={() => choose('ads', 'granted')}>{thai ? "อนุญาตการวัดผล Google Ads" : "Allow Google Ads measurement"}</button>
           <button type="button" className="min-h-11 rounded border px-3 aria-pressed:bg-muted aria-pressed:font-semibold aria-pressed:text-foreground" aria-pressed={adsConsent !== "granted"} onClick={() => choose('ads', 'denied')}>{thai ? "ปิดการวัดผล Google Ads" : "Keep Google Ads off"}</button>

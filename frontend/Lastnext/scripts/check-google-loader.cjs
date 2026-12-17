@@ -24,6 +24,7 @@ if (![canonical, 'http://127.0.0.1:3499'].includes(target)) throw Error('Unexpec
     blockedExternalRequests++;
     return route.abort();
   });
+  await context.addInitScript(() => { try { localStorage.setItem('staymaint-demo-language', 'en'); } catch {} });
   const page = await context.newPage();
   page.on('pageerror', error => errors.push(error.message));
   page.on('response', response => {
@@ -35,7 +36,7 @@ if (![canonical, 'http://127.0.0.1:3499'].includes(target)) throw Error('Unexpec
     if (url.hostname === 'www.googletagmanager.com' && request.resourceType() === 'script') failedScripts.push({ path: url.pathname, id: url.searchParams.get('id'), error: request.failure()?.errorText });
   });
   try {
-    await page.goto(canonical + '/?gtm_debug=1', { waitUntil: 'networkidle' });
+    await page.goto(canonical + '/demo/?gtm_debug=1', { waitUntil: 'networkidle' });
     await page.waitForFunction(() => window.__staymaintConsentInitialized === true);
     assert.equal(scripts.length, 0, 'No Google loader before consent');
     await page.getByRole('button', { name: 'Allow Google Ads measurement', exact: true }).click();
@@ -49,6 +50,7 @@ if (![canonical, 'http://127.0.0.1:3499'].includes(target)) throw Error('Unexpec
       runtimeTags: Object.keys(window.google_tag_manager || {}).filter(key => /^(G-|AW-|GT-)/.test(key)),
     }));
     assert.equal(state.adsChoice, 'granted');
+    assert.ok(state.commands.some(command => command[0] === 'event' && command[1] === 'page_view' && command[2].page_location === 'https://staymaint.com/demo/'));
     assert.ok(state.commands.some(command => command[0] === 'config' && command[1] === 'AW-875711646'));
     assert.ok(!state.commands.some(command => command[0] === 'config' && command[1] === 'G-7G6742V1NE'), 'Ads-only consent must not configure Analytics');
     assert.ok(!state.commands.some(command => command[0] === 'event' && command[1] === 'conversion'));

@@ -1,108 +1,87 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-
-const base = { production: true, adsId: 'AW-1234567890', analyticsId: 'G-TEST123', labels: { signup: 'Signup_test', demo: '', lead: '', purchase: '' } };
-async function setup(settings = base) {
+const base = { production: true, adsId: 'AW-875711646', analyticsId: 'G-7G6742V1NE' };
+const granted = { analytics_storage: 'granted', ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted' };
+async function setup(settings = base, pathname = '/demo/') {
   const calls = [], scripts = [], storage = new Map();
-  global.window = {
-    location: { protocol: 'https:', hostname: 'staymaint.com', pathname: '/demo/' },
-    gtag: (...args) => calls.push(args),
-    localStorage: { getItem: key => storage.get(key), setItem: (key, value) => storage.set(key, value) },
-  };
+  global.window = { location: { protocol: 'https:', hostname: 'staymaint.com', pathname },
+    gtag: (...args) => calls.push(args), localStorage: { getItem: key => storage.get(key), setItem: (key, value) => storage.set(key, value) } };
   global.document = { querySelector: () => scripts[0], createElement: () => ({}), head: { appendChild: script => scripts.push(script) } };
   const tracking = await import(`../app/lib/analytics/tracking.mjs?test=${Math.random()}`);
   tracking.initializeTracking(settings);
   return { tracking, calls, scripts, storage };
 }
-const granted = { analytics_storage: 'granted', ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'denied' };
-const events = calls => calls.filter(args => args[0] === 'event');
-
-test('Ads-only consent loads the primary Google tag without granting Analytics', async () => {
-  const settings = { ...base, adsId: 'AW-875711646', analyticsId: 'G-7G6742V1NE' };
-  const { tracking, calls, scripts } = await setup(settings);
-  assert.equal(scripts.length, 0);
-  tracking.updateTrackingConsent({ ad_storage: 'granted', ad_user_data: 'granted' });
-  tracking.updateTrackingConsent({ ad_storage: 'granted', ad_user_data: 'granted' });
-  assert.equal(scripts.length, 1);
-  assert.equal(scripts[0].src, 'https://www.googletagmanager.com/gtag/js?id=G-7G6742V1NE');
-  assert.deepEqual(calls.filter(c => c[0] === 'config').map(c => c[1]), ['AW-875711646']);
-  assert.deepEqual(tracking.trackingChannels('sign_up'), ['ads']);
-  assert.deepEqual(tracking.trackingChannels('demo_view'), []);
-});
-
-test('Ads consent uses its destination loader when no valid primary Google tag is configured', async () => {
-  for (const analyticsId of ['', 'invalid']) {
-    const { tracking, scripts } = await setup({ ...base, analyticsId });
-    tracking.updateTrackingConsent({ ad_storage: 'granted', ad_user_data: 'granted' });
-    assert.equal(scripts[0].src, 'https://www.googletagmanager.com/gtag/js?id=AW-1234567890');
-  }
-});
-
-test('consent defaults precede configuration and no loader or event runs before consent', async () => {
+const events = calls => calls.filter(call => call[0] === 'event');
+test('Demo has denied defaults and no loader or event before explicit consent', async () => {
   const { tracking, calls, scripts } = await setup();
   assert.deepEqual(calls[0], ['consent', 'default', tracking.DENIED_CONSENT]);
-  assert.equal(tracking.trackSignup('receipt'), false);
+  assert.equal(tracking.trackDemoView(), false);
   assert.equal(scripts.length, 0);
-  tracking.updateTrackingConsent(granted);
-  tracking.initializeTracking(base);
+});
+test('analytics consent sends only one sanitized Demo view and never configures Ads', async () => {
+  const { tracking, calls, scripts } = await setup();
+  tracking.updateTrackingConsent({ analytics_storage: 'granted' });
+  assert.equal(tracking.trackDemoView(), true);
+  assert.equal(tracking.trackDemoView(), false);
   assert.equal(scripts.length, 1);
-  assert.equal(calls.filter(c => c[0] === 'config').length, 2);
+  assert.deepEqual(events(calls), [['event', 'demo_view', { send_to: base.analyticsId,
+    page_location: 'https://staymaint.com/demo/', page_referrer: '', page_title: 'StayMaint Demo' }]]);
+  assert.deepEqual(calls.filter(c => c[0] === 'config').map(c => c[1]), [base.analyticsId]);
 });
-
-test('signup sends separate analytics and Ads events once across retries and module reloads', async () => {
+test('Ads-only consent uses the primary loader and sends a Demo page_view for a URL goal', async () => {
+  const { tracking, calls, scripts } = await setup();
+  tracking.updateTrackingConsent({ ad_storage: 'granted', ad_user_data: 'granted' });
+  assert.equal(scripts[0].src, 'https://www.googletagmanager.com/gtag/js?id=G-7G6742V1NE');
+  assert.equal(tracking.trackDemoView(), true);
+  assert.equal(events(calls)[0][1], 'page_view');
+  assert.equal(events(calls)[0][2].send_to, base.adsId);
+  assert.deepEqual(calls.filter(c => c[0] === 'config').map(c => c[1]), [base.adsId]);
+  assert.ok(!events(calls).some(call => call[1] === 'conversion'));
+});
+test('analytics and Ads are independent and personalization always remains denied', async () => {
   const { tracking, calls } = await setup();
-  tracking.updateTrackingConsent(granted);
-  assert.equal(tracking.trackSignup('opaque-receipt'), true);
-  assert.equal(tracking.trackSignup('opaque-receipt'), false);
-  const sent = events(calls);
-  assert.equal(sent.length, 2);
-  assert.equal(sent[0][1], 'sign_up');
-  assert.equal(sent[1][2].send_to, 'AW-1234567890/Signup_test');
-  const reloaded = await import(`../app/lib/analytics/tracking.mjs?refresh=${Math.random()}`);
-  reloaded.initializeTracking(base);
-  reloaded.updateTrackingConsent(granted);
-  assert.equal(reloaded.trackSignup('opaque-receipt'), false);
+  tracking.updateTrackingConsent({ analytics_storage: 'granted' }); tracking.trackDemoView();
+  tracking.updateTrackingConsent(granted); tracking.trackDemoView();
+  assert.deepEqual(events(calls).map(c => c[1]), ['demo_view', 'page_view']);
+  assert.equal(calls.filter(c => c[0] === 'consent' && c[1] === 'update').at(-1)[2].ad_personalization, 'denied');
+  tracking.updateTrackingConsent({}); assert.equal(tracking.trackDemoView(), false);
 });
-
-test('demo_view is analytics only; empty labels disable all other Ads conversions', async () => {
-  const { tracking, calls } = await setup();
-  tracking.updateTrackingConsent(granted);
-  tracking.trackDemoView(); tracking.trackDemoStart(); tracking.trackLead('lead-receipt');
-  assert.deepEqual(events(calls).map(c => c[1]), ['demo_view', 'demo_start', 'generate_lead']);
+test('reloads, retries, and new tabs share a 30-minute marker, then a later visit can count', async t => {
+  let now = 1000000; t.mock.method(Date, 'now', () => now);
+  const { tracking, storage, calls } = await setup(); tracking.updateTrackingConsent(granted); tracking.trackDemoView();
+  const reloaded = await import(`../app/lib/analytics/tracking.mjs?reload=${Math.random()}`);
+  reloaded.initializeTracking(base); reloaded.updateTrackingConsent(granted);
+  assert.equal(reloaded.trackDemoView(), false); assert.equal(events(calls).length, 2);
+  assert.equal(storage.size, 2); now += tracking.DEMO_VIEW_WINDOW_MS + 1;
+  assert.equal(reloaded.trackDemoView(), true); assert.equal(events(calls).length, 4);
 });
-
-test('development, staging, localhost and non-HTTPS hosts never track', async () => {
-  for (const location of [
-    { protocol: 'https:', hostname: 'staging.staymaint.com' },
-    { protocol: 'http:', hostname: 'staymaint.com' },
-    { protocol: 'http:', hostname: 'localhost' },
-  ]) assert.equal((await setup()).tracking.productionAllowed(base, location), false);
+test('home, signup, contact, billing, and Demo subpages never load or send Google events', async () => {
+  for (const path of ['/', '/auth/register', '/contact/', '/dashboard/settings/billing', '/demo/jobs/', '/demonstration']) {
+    const { tracking, calls, scripts } = await setup(base, path);
+    tracking.updateTrackingConsent(granted); assert.equal(tracking.trackDemoView(), false);
+    assert.equal(calls.length, 0); assert.equal(scripts.length, 0);
+  }
+});
+test('leaving Demo withdraws Google consent and all old conversion events are unavailable', async () => {
+  const { tracking, calls } = await setup(); tracking.updateTrackingConsent(granted); tracking.trackDemoView();
+  window.location.pathname = '/dashboard/'; tracking.initializeTracking(base); tracking.updateTrackingConsent(granted);
+  assert.deepEqual(calls.filter(c => c[0] === 'consent' && c[1] === 'update').at(-1)[2], tracking.DENIED_CONSENT);
+  assert.equal(tracking.trackDemoView(), false);
+  for (const event of ['sign_up', 'purchase', 'generate_lead', 'demo_start', 'conversion']) assert.deepEqual(tracking.trackingChannels(event), []);
+  for (const name of ['trackSignup', 'trackPurchase', 'trackLead', 'trackDemoStart', 'trackEvent']) assert.equal(tracking[name], undefined);
+});
+test('development, staging, noncanonical and insecure hosts never send events', async () => {
+  for (const location of [{ protocol: 'https:', hostname: 'staging.staymaint.com' }, { protocol: 'http:', hostname: 'staymaint.com' }, { protocol: 'http:', hostname: 'localhost' }]) {
+    const { tracking, calls, scripts } = await setup(); Object.assign(window.location, location);
+    tracking.updateTrackingConsent(granted); assert.equal(tracking.trackDemoView(), false); assert.equal(scripts.length, 0); assert.equal(events(calls).length, 0);
+  }
   const { tracking, calls, scripts } = await setup({ ...base, production: false });
-  tracking.updateTrackingConsent(granted); tracking.trackSignup('receipt');
-  assert.equal(calls.length, 0); assert.equal(scripts.length, 0);
+  tracking.updateTrackingConsent(granted); assert.equal(tracking.trackDemoView(), false); assert.equal(calls.length, 0); assert.equal(scripts.length, 0);
 });
-
-test('consent revocation, missing storage, invalid configuration and unsupported events fail closed', async () => {
-  const { tracking, calls } = await setup();
-  tracking.updateTrackingConsent(granted);
-  window.localStorage.setItem = () => { throw new Error('disabled'); };
-  assert.equal(tracking.trackSignup('receipt'), false);
-  tracking.updateTrackingConsent({});
-  assert.equal(tracking.trackSignup('receipt'), false);
-  assert.equal(tracking.trackEvent('hotel_job', 'receipt'), false);
-  assert.equal(events(calls).length, 0);
-  const invalid = await setup({ ...base, adsId: 'AW-XXXXXXXXXX', analyticsId: '' });
-  invalid.tracking.updateTrackingConsent(granted);
-  assert.equal(invalid.tracking.trackSignup('receipt'), false);
-});
-
-test('purchase accepts only allowlisted verified receipt fields, never copies arbitrary payload data', async () => {
-  const { tracking, calls } = await setup({ ...base, labels: { ...base.labels, purchase: 'Purchase_test' } });
-  tracking.updateTrackingConsent(granted);
-  assert.equal(tracking.trackPurchase('payment', { transaction_id: 'in_123', value: 0, currency: 'USD' }), false);
-  assert.equal(tracking.trackPurchase('payment', { transaction_id: 'in_123', value: 20, currency: 'USD', email: 'private@example.com', hotel: 'Private' }), true);
-  assert.equal(tracking.trackPurchase('payment', { transaction_id: 'in_123', value: 20, currency: 'USD' }), false);
-  assert.equal(events(calls).length, 2);
-  assert.equal(events(calls)[1][2].transaction_id, 'in_123');
-  assert.doesNotMatch(JSON.stringify(calls), /private@example.com|Private/);
+test('blocked storage and invalid destinations fail closed', async () => {
+  const { tracking, calls } = await setup(); tracking.updateTrackingConsent(granted);
+  window.localStorage.setItem = () => { throw Error('blocked'); };
+  assert.equal(tracking.trackDemoView(), false); assert.equal(events(calls).length, 0);
+  const invalid = await setup({ ...base, adsId: 'AW-INVALID', analyticsId: '' });
+  invalid.tracking.updateTrackingConsent(granted); assert.equal(invalid.tracking.trackDemoView(), false); assert.equal(invalid.scripts.length, 0);
 });

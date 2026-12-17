@@ -59,23 +59,22 @@ test('failed writes suppress an old grant until a choice can be saved successful
   assert.equal(readConsentPreferences(saved).ads, 'granted');
 });
 
-test('supplied signup conversion sends once only after explicit Ads choice', async () => {
+test('Ads choice permits only the Demo page view, never a signup conversion', async () => {
   const calls = [], saved = storage();
-  global.window = { location: { protocol: 'https:', hostname: 'staymaint.com', pathname: '/' }, gtag: (...args) => calls.push(args), localStorage: saved };
+  global.window = { location: { protocol: 'https:', hostname: 'staymaint.com', pathname: '/demo/' }, gtag: (...args) => calls.push(args), localStorage: saved };
   global.document = { querySelector: () => ({}), createElement: () => ({}), head: { appendChild() {} } };
   const tracking = await import(`../app/lib/analytics/tracking.mjs?consent=${Math.random()}`);
-  tracking.initializeTracking({ production: true, adsId: 'AW-875711646', analyticsId: '', labels: { signup: 'bDdHCI_Jmc4dEJ6ZyaED', demo: '', lead: '', purchase: '' } });
+  tracking.initializeTracking({ production: true, adsId: 'AW-875711646', analyticsId: 'G-7G6742V1NE' });
   tracking.updateTrackingConsent(googleConsentForPreferences(readConsentPreferences(saved)));
-  assert.equal(tracking.trackSignup('backend-confirmed-receipt'), false);
+  assert.equal(tracking.trackDemoView(), false);
   writeConsentPreference(saved, 'ads', 'granted');
   tracking.updateTrackingConsent(googleConsentForPreferences(readConsentPreferences(saved)));
-  assert.equal(tracking.trackSignup('backend-confirmed-receipt'), true);
-  assert.equal(tracking.trackSignup('backend-confirmed-receipt'), false);
+  assert.equal(tracking.trackDemoView(), true); assert.equal(tracking.trackDemoView(), false);
   writeConsentPreference(saved, 'ads', 'denied');
   tracking.updateTrackingConsent(googleConsentForPreferences(readConsentPreferences(saved)));
-  assert.equal(tracking.trackSignup('next-receipt'), false);
-  const conversions = calls.filter(call => call[0] === 'event' && call[1] === 'conversion');
-  assert.equal(conversions.length, 1);
-  assert.equal(conversions[0][2].send_to, 'AW-875711646/bDdHCI_Jmc4dEJ6ZyaED');
-  assert.deepEqual(tracking.trackingChannels('generate_lead'), []);
+  assert.equal(tracking.trackDemoView(), false);
+  const events = calls.filter(call => call[0] === 'event');
+  assert.equal(events.length, 1); assert.equal(events[0][1], 'page_view');
+  assert.equal(events[0][2].send_to, 'AW-875711646');
+  assert.deepEqual(tracking.trackingChannels('sign_up'), []);
 });

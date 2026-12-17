@@ -1,6 +1,5 @@
 'use client';
 
-import { trackLead } from '@/app/lib/analytics/tracking.mjs';
 
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import Link from 'next/link';
@@ -125,8 +124,6 @@ export function ContactPageClient() {
     try {
       const result = await sendContactSubmission(validation.values);
       if (result.status === 201) {
-        if (result.data && typeof result.data === 'object' && 'conversion_receipt' in result.data
-          && typeof result.data.conversion_receipt === 'string') trackLead(result.data.conversion_receipt);
         if (!validation.values.website) trackPublicConversion('contact_submit_success', 'form');
         setValues(INITIAL_VALUES);
         setSubmissionState('success');

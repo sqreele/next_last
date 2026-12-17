@@ -19,9 +19,8 @@ export function trackPublicConversion(event, location = 'body') {
     });
     if (!payload) return false;
     // No collector, third-party script, cookies or visitor IDs are installed here.
-    // An approved analytics integration can consume this event or an existing dataLayer.
+    // This notification stays local; it is never forwarded to Google.
     window.dispatchEvent(new CustomEvent('staymaint:conversion', { detail: payload }));
-    if (Array.isArray(window.dataLayer)) window.dataLayer.push(payload);
     return true;
   } catch { return false; }
 }

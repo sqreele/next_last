@@ -1,5 +1,7 @@
 # Independent Google Ads consent
 
+Superseded by the [Demo page view only release](DEMO_VIEW_TRACKING.md). All earlier website conversion events and labels are retired; the details below are historical.
+
 Current signup label changed to `bDdHCI_Jmc4dEJ6ZyaED` on 17 December 2026; see the [manual signup runtime release](GOOGLE_ADS_SIGNUP_LABEL_RELEASE.md). Label values in the earlier release records below are historical.
 
 The owner approved the separate Ads controls on 10 December 2026. The initial consent release used commit `50eb60e4`; the current frontend includes the loader correction `1fff50a8`, deployed and healthy on 14 December 2026 at `https://staymaint.com`. Existing analytics consent does not grant Ads consent. Google Ads measurement defaults off, has separate allow/off buttons in English and Thai, and follows DNT/GPC. Granting Ads permits ad storage and ad user data for measurement; ad personalization remains denied. No form contents, identities, or hotel operational data are included.

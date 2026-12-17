@@ -1,5 +1,7 @@
 # StayMaint Google Ads tracking implementation
 
+Superseded by the [Demo page view only release](DEMO_VIEW_TRACKING.md). All earlier website conversion events and labels are retired; the details below are historical.
+
 Current signup destination: `AW-875711646/bDdHCI_Jmc4dEJ6ZyaED` for **สมัครใช้บริการ (1)**. See the [17 December runtime release](GOOGLE_ADS_SIGNUP_LABEL_RELEASE.md). Older release records below retain their historical labels.
 
 GA4 is active after explicit analytics consent. The owner approved a separate, optional Google Ads measurement choice on 10 December 2026. The new frontend implementation permits signup Ads conversions only after that independent choice; existing analytics grants do not grant Ads consent. See [Ads consent release](GOOGLE_ADS_CONSENT_RELEASE.md) for rollout status. Historical release records below describe earlier deployments. The current manual signup destination is `AW-875711646/bDdHCI_Jmc4dEJ6ZyaED`. Public registration uses Auth0, while Django only links pre-provisioned accounts. A successful login or identity link does not establish a new registration. The owner confirmed that signup means successful creation of a new StayMaint account in the backend. A `User.post_save` hook records a receipt only after the creating database transaction commits. Auth0 linking, login, and existing-account updates do not create receipts. Explicit Ads consent remains required before sending an Ads conversion.

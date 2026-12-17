@@ -1,64 +1,53 @@
-// No form values, user identities, URLs, or operational data belong here.
+// Only a sanitized visit to the public Demo page is sent to Google.
 export const DENIED_CONSENT = Object.freeze({
   analytics_storage: 'denied', ad_storage: 'denied',
   ad_user_data: 'denied', ad_personalization: 'denied',
 });
-const LABELS = { sign_up: 'signup', demo_start: 'demo', generate_lead: 'lead', purchase: 'purchase' };
-const EVENTS = new Set(['demo_view', ...Object.keys(LABELS)]);
+export const DEMO_VIEW_WINDOW_MS = 30 * 60 * 1000;
 let config = {};
 let consent = { ...DENIED_CONSENT };
-let configured = new Set();
-let demoAccessSucceeded = false;
+const configured = new Set();
 
 export function productionAllowed(settings, location) {
   return settings.production === true && location.protocol === 'https:'
     && ['staymaint.com', 'www.staymaint.com'].includes(location.hostname);
 }
-
-function command(...args) {
-  try { window.gtag(...args); } catch { /* Tracking must never interrupt an application action. */ }
-}
 function eligible() {
-  return typeof window !== 'undefined' && productionAllowed(config, window.location);
+  return typeof window !== 'undefined' && productionAllowed(config, window.location)
+    && /^\/demo\/?$/.test(window.location.pathname || '');
+}
+function command(...args) {
+  try { window.gtag(...args); } catch { /* Measurement must never affect the Demo. */ }
 }
 export function trackingChannels(event) {
-  if (!eligible() || !EVENTS.has(event)) return [];
+  if (!eligible() || event !== 'demo_view') return [];
   const channels = [];
   if (consent.analytics_storage === 'granted' && /^G-[A-Z0-9]+$/.test(config.analyticsId || '')) channels.push('analytics');
-  if (event !== 'demo_view' && consent.ad_storage === 'granted' && consent.ad_user_data === 'granted'
-    && /^AW-\d+$/.test(config.adsId || '') && /^[A-Za-z0-9_-]+$/.test(config.labels?.[LABELS[event]] || '')) channels.push('ads');
+  if (consent.ad_storage === 'granted' && consent.ad_user_data === 'granted'
+    && /^AW-\d+$/.test(config.adsId || '')) channels.push('ads');
   return channels;
 }
-
 function activate() {
-  if (!eligible()) return;
-  const ids = new Set();
-  for (const event of EVENTS) for (const channel of trackingChannels(event)) ids.add(channel === 'ads' ? config.adsId : config.analyticsId);
-  if (!ids.size) return;
-  // Reuse an existing Google loader if one is supplied by the hosting layer.
+  const ids = trackingChannels('demo_view').map(channel => channel === 'ads' ? config.adsId : config.analyticsId);
+  if (!ids.length) return;
   if (!document.querySelector('script[src*="googletagmanager.com/gtag/js"], script[src*="googletagmanager.com/gtm.js"]')) {
     const script = document.createElement('script');
     script.id = 'staymaint-google-tag';
     script.async = true;
-    // Reuse the site's primary Google tag even for Ads-only consent. A linked
-    // Ads destination need not have its own loadable standalone tag. Loading
-    // this shared library does not configure Analytics without its consent.
-    const loaderId = /^G-[A-Z0-9]+$/.test(config.analyticsId || '') ? config.analyticsId : [...ids][0];
+    const loaderId = /^G-[A-Z0-9]+$/.test(config.analyticsId || '') ? config.analyticsId : ids[0];
     script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(loaderId)}`;
     script.referrerPolicy = 'no-referrer';
     document.head.appendChild(script);
   }
   for (const id of ids) if (!configured.has(id)) {
     command('config', id, {
-      send_page_view: false, page_location: 'https://staymaint.com/', page_referrer: '', page_title: 'StayMaint',
+      send_page_view: false, page_location: 'https://staymaint.com/demo/', page_referrer: '', page_title: 'StayMaint Demo',
       allow_google_signals: false, allow_ad_personalization_signals: false,
-      allow_enhanced_conversions: false,
-      ads_data_redaction: true, url_passthrough: false,
+      allow_enhanced_conversions: false, ads_data_redaction: true, url_passthrough: false,
     });
     configured.add(id);
   }
 }
-
 export function initializeTracking(settings) {
   config = settings;
   if (!eligible()) return;
@@ -73,49 +62,33 @@ export function initializeTracking(settings) {
     command('js', new Date());
     window.__staymaintConsentInitialized = true;
   }
-  activate();
 }
-
-// A CMP must call this after an explicit choice and on subsequent page loads.
-// Deliberately do not infer consent from authentication or a visited page.
 export function updateTrackingConsent(choice) {
-  consent = Object.fromEntries(Object.keys(DENIED_CONSENT).map(key => [key, choice?.[key] === 'granted' ? 'granted' : 'denied']));
-  if (!eligible()) return;
+  consent = eligible()
+    ? Object.fromEntries(Object.keys(DENIED_CONSENT).map(key => [key,
+      key !== 'ad_personalization' && choice?.[key] === 'granted' ? 'granted' : 'denied']))
+    : { ...DENIED_CONSENT };
+  if (typeof window === 'undefined' || !productionAllowed(config, window.location)
+    || !window.__staymaintConsentInitialized) return;
   command('consent', 'update', consent);
   activate();
-  if (demoAccessSucceeded && /^\/demo(?:\/|$)/.test(window.location.pathname || '')) trackDemoStart();
 }
-
-export function trackEvent(event, receipt, payment, onlyChannels) {
-  if (!EVENTS.has(event) || typeof receipt !== 'string' || !/^[A-Za-z0-9_-]{1,160}$/.test(receipt)) return false;
-  if (event === 'purchase' && (!payment || !/^in_[A-Za-z0-9]+$/.test(payment.transaction_id || '')
-    || !Number.isFinite(payment.value) || payment.value <= 0 || !['THB', 'USD'].includes(payment.currency))) return false;
-  const channels = trackingChannels(event).filter(channel => !onlyChannels || onlyChannels.includes(channel));
+export function trackDemoView() {
+  const channels = trackingChannels('demo_view');
   let sent = false;
   for (const channel of channels) {
-    const key = `staymaint:conversion:v1:${channel}:${event}:${receipt}`;
+    const key = `staymaint:demo-view:v2:${channel}`;
+    const now = Date.now();
     try {
-      if (window.localStorage.getItem(key)) continue;
-      // Fail closed when storage is unavailable; mark before enqueueing.
-      window.localStorage.setItem(key, '1');
+      if (Number(window.localStorage.getItem(key)) > now) continue;
+      // Share the marker across reloads, navigation, and tabs; allow a later visit.
+      window.localStorage.setItem(key, String(now + DEMO_VIEW_WINDOW_MS));
     } catch { continue; }
-    const params = {
-      page_location: `https://staymaint.com/${event === 'demo_view' || event === 'demo_start' ? 'demo/' : ''}`,
-      page_referrer: '', page_title: 'StayMaint',
-      ...(event === 'purchase' ? { transaction_id: payment.transaction_id, value: payment.value, currency: payment.currency } : {}),
-    };
-    if (channel === 'analytics') command('event', event, { ...params, send_to: config.analyticsId });
-    else command('event', 'conversion', {
-      ...params, send_to: `${config.adsId}/${config.labels[LABELS[event]]}`,
-      transaction_id: event === 'purchase' ? payment.transaction_id : receipt,
+    command('event', channel === 'ads' ? 'page_view' : 'demo_view', {
+      send_to: channel === 'ads' ? config.adsId : config.analyticsId,
+      page_location: 'https://staymaint.com/demo/', page_referrer: '', page_title: 'StayMaint Demo',
     });
     sent = true;
   }
   return sent;
 }
-
-export function trackDemoView() { return trackEvent('demo_view', 'browser'); }
-export function trackDemoStart() { demoAccessSucceeded = true; return trackEvent('demo_start', 'browser'); }
-export function trackSignup(receipt) { return trackEvent('sign_up', receipt); }
-export function trackLead(receipt) { return trackEvent('generate_lead', receipt); }
-export function trackPurchase(receipt, payment) { return trackEvent('purchase', receipt, payment); }

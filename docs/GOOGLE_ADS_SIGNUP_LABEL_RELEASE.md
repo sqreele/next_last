@@ -1,5 +1,7 @@
 # Manual signup conversion label — 17 December 2026
 
+Superseded by the [Demo page view only release](DEMO_VIEW_TRACKING.md). All earlier website conversion events and labels are retired; the details below are historical.
+
 Production uses the owner's new manual conversion action **สมัครใช้บริการ (1)**:
 
 ```env

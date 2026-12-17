@@ -28,7 +28,7 @@ import { useSearchParams } from 'next/navigation';
 import { PublicAnalytics } from '@/app/components/marketing/PublicAnalytics';
 import { GoogleTracking } from '@/app/components/analytics/GoogleTracking';
 const config={production:true,adsId:'AW-875711646',analyticsId:'G-7G6742V1NE'};
-export default function Page(){const thai=useSearchParams().get('locale')==='th';const query=thai?'?locale=th':'';return <main><h1>Consent fixture</h1><Link href={'/demo/'+query}>Demo fixture page</Link><Link href={'/next/'+query}>Next fixture page</Link><GoogleTracking config={config}/><PublicAnalytics locale={thai?'th':'en'}/></main>;}
+export default function Page(){const thai=useSearchParams().get('locale')==='th';const query=thai?'?locale=th':'';return <main><h1>Consent fixture</h1><Link href={'/demo/'+query}>Demo fixture page</Link><Link href={'/next/'+query}>Next fixture page</Link><Link href={'/demo/?_dbg=1'+(thai?'&locale=th':'')}>Debug fixture page</Link><GoogleTracking config={config}/><PublicAnalytics locale={thai?'th':'en'}/></main>;}
 
 `);
 const child = spawn(process.execPath, [path.join(source, 'node_modules/next/dist/bin/next'), 'dev', '--hostname', '127.0.0.1', '--port', process.env.ADS_CONSENT_PREVIEW_PORT || '3148'], { cwd: root, stdio: 'inherit' });

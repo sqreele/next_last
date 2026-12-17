@@ -61,8 +61,8 @@ test('failed writes suppress an old grant until a choice can be saved successful
 
 test('Ads choice permits only the Demo page view, never a signup conversion', async () => {
   const calls = [], saved = storage();
-  global.window = { location: { protocol: 'https:', hostname: 'staymaint.com', pathname: '/demo/' }, gtag: (...args) => calls.push(args), localStorage: saved };
-  global.document = { querySelector: () => ({}), createElement: () => ({}), head: { appendChild() {} } };
+  global.window = { location: { protocol: 'https:', hostname: 'staymaint.com', pathname: '/demo/' }, gtag: (...args) => calls.push(args), google_tag_manager: {}, localStorage: saved };
+  global.document = { querySelector: () => ({ dataset: { staymaintLoaded: 'true' } }), createElement: () => ({}), head: { appendChild() {} } };
   const tracking = await import(`../app/lib/analytics/tracking.mjs?consent=${Math.random()}`);
   tracking.initializeTracking({ production: true, adsId: 'AW-875711646', analyticsId: 'G-7G6742V1NE' });
   tracking.updateTrackingConsent(googleConsentForPreferences(readConsentPreferences(saved)));

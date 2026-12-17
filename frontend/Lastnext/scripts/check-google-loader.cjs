@@ -9,7 +9,7 @@ if (![canonical, 'http://127.0.0.1:3499'].includes(target)) throw Error('Unexpec
   const browser = await chromium.launch({ headless: true, args: ['--no-sandbox', '--disable-dev-shm-usage'] });
   const context = await browser.newContext({ serviceWorkers: 'block' });
   context.setDefaultTimeout(20000);
-  const scripts = [], failedScripts = [], errors = [];
+  const scripts = [], failedScripts = [], errors = [], blockedAdsRequests = [];
   let blockedExternalRequests = 0;
   await context.route('**/*', async route => {
     const request = route.request(), url = new URL(request.url());
@@ -21,6 +21,10 @@ if (![canonical, 'http://127.0.0.1:3499'].includes(target)) throw Error('Unexpec
       catch (error) { if (!/disposed|closed/i.test(error.message)) throw error; return; }
     }
     if (url.hostname === 'www.googletagmanager.com' && request.method() === 'GET' && request.resourceType() === 'script') return route.continue();
+    if (/googleadservices\.com$|google\.com$/.test(url.hostname)) {
+      const label = url.searchParams.get('label');
+      if (label) blockedAdsRequests.push({ path: url.pathname, label });
+    }
     blockedExternalRequests++;
     return route.abort();
   });
@@ -54,8 +58,10 @@ if (![canonical, 'http://127.0.0.1:3499'].includes(target)) throw Error('Unexpec
     assert.ok(state.commands.some(command => command[0] === 'config' && command[1] === 'AW-875711646'));
     assert.ok(!state.commands.some(command => command[0] === 'config' && command[1] === 'G-7G6742V1NE'), 'Ads-only consent must not configure Analytics');
     assert.ok(!state.commands.some(command => command[0] === 'event' && command[1] === 'conversion'));
+    const expectedDemoLabel = process.env.GOOGLE_DEMO_EXPECTED_LABEL || '6RVYCNyco84dEJ6ZyaED';
+    assert.ok(blockedAdsRequests.some(request => request.label === expectedDemoLabel), 'The codeless URL rule must generate the expected Demo View conversion');
     assert.deepEqual(errors, []);
-    const report = { target, primaryLoaderPassed: true, realGoogleScripts: true, measurementRequestsBlocked: true, receiptApiStubbedEmpty: true, blockedExternalRequests, scripts, failedScripts, runtimeTags: state.runtimeTags, adsConsent: state.adsChoice, analyticsConfigured: false, productionUsersCreated: false };
+    const report = { target, primaryLoaderPassed: true, realGoogleScripts: true, measurementRequestsBlocked: true, receiptApiStubbedEmpty: true, blockedExternalRequests, blockedAdsRequests, scripts, failedScripts, runtimeTags: state.runtimeTags, adsConsent: state.adsChoice, analyticsConfigured: false, productionUsersCreated: false };
     const output = process.env.GOOGLE_LOADER_REPORT;
     if (output) fs.writeFileSync(output, JSON.stringify(report, null, 2) + '\n');
     console.log(JSON.stringify(report, null, 2));

@@ -1,0 +1,122 @@
+{
+  "status": "verified pending deployment",
+  "productionChanged": false,
+  "googleAdsAccountChanged": false,
+  "previewImage": "staymaint-frontend:demo-audit-80e84830eb21",
+  "previewImageId": "sha256:fde2b46ed75c7d57b7469f694389bee167c60d5b205d5909df3df47308cd3b33",
+  "productionBundleFilesCompared": 946,
+  "bundleIdentical": true,
+  "tests": {
+    "frontendPassed": 453,
+    "focusedPassed": 22,
+    "browserCasesPassed": 14,
+    "lintErrors": 0,
+    "existingLintWarnings": 182,
+    "productionBuild": "passed including TypeScript"
+  },
+  "realGoogleScripts": true,
+  "measurementRequestsBlockedBeforeTransmission": true,
+  "productionUsersCreated": false,
+  "scenarios": [
+    {
+      "scenario": "fresh-spa",
+      "before": {
+        "initialPageViews": 1,
+        "finalPageViews": 1,
+        "initialMarkerPresent": true,
+        "loaderAttempts": 1
+      },
+      "after": {
+        "initialPageViews": 1,
+        "finalPageViews": 1,
+        "initialMarkerPresent": true,
+        "loaderAttempts": 1,
+        "correctConversionLabelGenerated": true,
+        "requestsOutsideDemo": 0,
+        "pageErrors": []
+      }
+    },
+    {
+      "scenario": "recent-tag-assistant",
+      "before": {
+        "initialPageViews": 0,
+        "finalPageViews": 0,
+        "initialMarkerPresent": true,
+        "loaderAttempts": 1
+      },
+      "after": {
+        "initialPageViews": 1,
+        "finalPageViews": 1,
+        "initialMarkerPresent": true,
+        "loaderAttempts": 1,
+        "correctConversionLabelGenerated": true,
+        "requestsOutsideDemo": 0,
+        "pageErrors": []
+      }
+    },
+    {
+      "scenario": "failed-loader",
+      "before": {
+        "initialPageViews": 1,
+        "finalPageViews": 1,
+        "initialMarkerPresent": true,
+        "loaderAttempts": 1
+      },
+      "after": {
+        "initialPageViews": 0,
+        "finalPageViews": 1,
+        "initialMarkerPresent": false,
+        "loaderAttempts": 2,
+        "correctConversionLabelGenerated": true,
+        "requestsOutsideDemo": 0,
+        "pageErrors": []
+      }
+    }
+  ],
+  "realLoaderCheck": {
+    "target": "http://127.0.0.1:3499",
+    "primaryLoaderPassed": true,
+    "realGoogleScripts": true,
+    "measurementRequestsBlocked": true,
+    "receiptApiStubbedEmpty": true,
+    "blockedExternalRequests": 8,
+    "blockedAdsRequests": [
+      {
+        "path": "/pagead/conversion/875711646/",
+        "label": "6RVYCNyco84dEJ6ZyaED"
+      },
+      {
+        "path": "/ccm/conversion/875711646/",
+        "label": "6RVYCNyco84dEJ6ZyaED"
+      },
+      {
+        "path": "/pagead/1p-conversion/875711646/",
+        "label": "6RVYCNyco84dEJ6ZyaED"
+      },
+      {
+        "path": "/ccm/conversion/875711646/",
+        "label": "6RVYCNyco84dEJ6ZyaED"
+      }
+    ],
+    "scripts": [
+      {
+        "path": "/gtag/js",
+        "id": "G-7G6742V1NE",
+        "status": 200
+      }
+    ],
+    "failedScripts": [
+      {
+        "path": "/gtag/js",
+        "id": "AW-875711646",
+        "error": "net::ERR_BLOCKED_BY_ORB"
+      }
+    ],
+    "runtimeTags": [
+      "G-7G6742V1NE"
+    ],
+    "adsConsent": "granted",
+    "analyticsConfigured": false,
+    "productionUsersCreated": false
+  }
+}

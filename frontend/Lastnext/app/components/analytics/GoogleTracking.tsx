@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
-import { usePathname } from 'next/navigation';
+import { usePathname, useSearchParams } from 'next/navigation';
 import { ANALYTICS_CONSENT_KEY } from '@/app/lib/conversion-events.mjs';
 import { ADS_CONSENT_KEY, CONSENT_PREFERENCES_EVENT, readConsentPreferences, googleConsentForPreferences } from '@/app/lib/analytics/consent.mjs';
 import {
@@ -11,6 +11,8 @@ import {
 
 export function GoogleTracking({ config }: { config: TrackingConfig }) {
   const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const debugging = searchParams.has('gtm_debug') || searchParams.has('_dbg');
   useEffect(() => {
     initializeTracking(config);
     const onConsent = (event: Event) => {
@@ -37,6 +39,6 @@ export function GoogleTracking({ config }: { config: TrackingConfig }) {
       window.removeEventListener(CONSENT_PREFERENCES_EVENT, syncPublicConsent);
       window.removeEventListener('storage', onStorage);
     };
-  }, [config, pathname]);
+  }, [config, pathname, debugging]);
   return null;
 }

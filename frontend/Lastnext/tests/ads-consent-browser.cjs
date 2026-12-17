@@ -35,11 +35,14 @@ const latestConsent = entries => entries.filter(item => item[0] === 'consent' &&
       if (context.routeWebSocket) await context.routeWebSocket('**/*', route => route.close());
       let receipt = options.receipt || 'fixture-confirmed-signup';
       const requests = [], errors = [], google = [];
+      let failedOnce = false, releaseGoogle;
+      const googleGate = options.holdGoogle ? new Promise(resolve => { releaseGoogle = resolve; }) : Promise.resolve();
       await context.addInitScript(({ analyticsKey, adsKey, options }) => {
         // Init scripts can also run in opaque internal documents with no storage.
         try {
           if (options.storedAnalytics) localStorage.setItem(analyticsKey, 'granted');
           if (options.storedAds) localStorage.setItem(adsKey, 'granted');
+          if (options.recentView) localStorage.setItem('staymaint:demo-view:v2:ads', String(Date.now() + 1800000));
         } catch {}
         if (options.gpc) Object.defineProperty(navigator, 'globalPrivacyControl', { value: true });
         if (options.dnt) Object.defineProperty(navigator, 'doNotTrack', { value: '1' });
@@ -56,7 +59,10 @@ const latestConsent = entries => entries.filter(item => item[0] === 'consent' &&
         const request = route.request(), url = new URL(request.url());
         if (/googletagmanager|google-analytics|googleadservices|doubleclick/.test(url.hostname)) {
           google.push(url.hostname);
-          return route.fulfill({ status: 200, contentType: 'application/javascript', body: '/* Google stub: no real network or conversions. */' });
+          if (options.failFirstGoogle && !failedOnce) { failedOnce = true; return route.abort(); }
+          await googleGate;
+          try { return await route.fulfill({ status: 200, contentType: 'application/javascript', body: '/* Google stub: no real network or conversions. */' }); }
+          catch (error) { if (!/closed|disposed/i.test(error.message)) throw error; return; }
         }
         if (url.origin !== canonical) return route.abort();
         if (url.pathname === '/api/analytics/events/') {
@@ -67,7 +73,7 @@ const latestConsent = entries => entries.filter(item => item[0] === 'consent' &&
         if (!['GET', 'HEAD', 'OPTIONS'].includes(request.method())) return route.abort();
         return route.fulfill({ response: await route.fetch({ url: preview.origin + url.pathname + url.search }) });
       });
-      return { context, requests, errors, google, setReceipt: value => { receipt = value; } };
+      return { context, requests, errors, google, releaseGoogle: () => releaseGoogle?.(), setReceipt: value => { receipt = value; } };
     }
     for (const locale of ['en', 'th']) for (const width of [320, 1280]) {
       const state = await createContext({ width });
@@ -113,6 +119,52 @@ const latestConsent = entries => entries.filter(item => item[0] === 'consent' &&
       results.push({ locale, width, onlyDemoViews: true, noConversionsOrReceipts: true, reloadAndTabDeduplication: true, crossTabWithdrawal: true });
       await state.context.close();
     }
+    for (const signal of ['?_dbg=1', '?gtm_debug=12345']) {
+      const state = await createContext({ storedAds: true, recentView: true });
+      const page = await state.context.newPage();
+      await page.goto(canonical + '/demo/' + signal, { waitUntil: 'networkidle' });
+      await page.waitForFunction(() => window.dataLayer?.some(x => x[0] === 'event' && x[1] === 'page_view'));
+      await page.getByRole('button', { name: 'Allow Google Ads measurement', exact: true }).click();
+      assert.equal((await calls(page)).filter(x => x[0] === 'event' && x[1] === 'page_view').length, 1);
+      assert.equal(conversions(await calls(page)).length, 0);
+      assert.equal(latestConsent(await calls(page)).analytics_storage, 'denied');
+      results.push({ tagAssistantSignal: signal, recentVisitDetectableOnce: true });
+      await state.context.close();
+    }
+    const debugNavigation = await createContext({ storedAds: true, recentView: true });
+    const debugPage = await debugNavigation.context.newPage();
+    await debugPage.goto(canonical + '/demo/', { waitUntil: 'networkidle' });
+    assert.equal((await calls(debugPage)).filter(x => x[0] === 'event').length, 0);
+    await debugPage.getByRole('link', { name: 'Debug fixture page' }).click();
+    await debugPage.waitForFunction(() => window.dataLayer?.some(x => x[0] === 'event' && x[1] === 'page_view'));
+    assert.equal((await calls(debugPage)).filter(x => x[0] === 'event' && x[1] === 'page_view').length, 1);
+    results.push({ queryOnlyDebugNavigationDetected: true }); await debugNavigation.context.close();
+    const retry = await createContext({ failFirstGoogle: true });
+    const retryPage = await retry.context.newPage();
+    await retryPage.goto(canonical + '/demo/', { waitUntil: 'networkidle' });
+    await retryPage.getByRole('button', { name: 'Allow Google Ads measurement', exact: true }).click();
+    await retryPage.waitForFunction(() => document.querySelector('#staymaint-google-tag')?.dataset.staymaintFailed === 'true');
+    assert.equal(await retryPage.evaluate(() => localStorage.getItem('staymaint:demo-view:v2:ads')), null);
+    await retryPage.getByRole('button', { name: 'Allow Google Ads measurement', exact: true }).click();
+    await retryPage.waitForFunction(() => window.dataLayer?.some(x => x[0] === 'event' && x[1] === 'page_view'));
+    assert.equal(retry.google.length, 2); assert.equal(await retryPage.locator('#staymaint-google-tag').count(), 1);
+    assert.equal((await calls(retryPage)).filter(x => x[0] === 'event' && x[1] === 'page_view').length, 1);
+    results.push({ failedLoaderDoesNotConsumeVisit: true, retryUsesOneLoader: true }); await retry.context.close();
+    for (const leaveDemo of [false, true]) {
+      const held = await createContext({ holdGoogle: true });
+      const heldPage = await held.context.newPage();
+      await heldPage.goto(canonical + '/demo/', { waitUntil: 'networkidle' });
+      await heldPage.getByRole('button', { name: 'Allow Google Ads measurement', exact: true }).click();
+      if (leaveDemo) {
+        await heldPage.getByRole('link', { name: 'Next fixture page' }).click();
+        await heldPage.waitForFunction(() => /^\/next\/?$/.test(location.pathname));
+      } else await heldPage.getByRole('button', { name: 'Keep Google Ads off', exact: true }).click();
+      held.releaseGoogle();
+      await heldPage.waitForFunction(() => document.querySelector('#staymaint-google-tag')?.dataset.staymaintLoaded === 'true');
+      assert.equal((await calls(heldPage)).filter(x => x[0] === 'event').length, 0);
+      assert.equal(await heldPage.evaluate(() => localStorage.getItem('staymaint:demo-view:v2:ads')), null);
+      results.push({ lateLoadBlockedAfter: leaveDemo ? 'route exit' : 'consent withdrawal' }); await held.context.close();
+    }
     const scoped = await createContext({ storedAnalytics: true, storedAds: true });
     for (const path of ['/', '/auth/register/', '/contact/', '/dashboard/', '/demo/jobs/']) {
       const page = await scoped.context.newPage();
@@ -125,7 +177,7 @@ const latestConsent = entries => entries.filter(item => item[0] === 'consent' &&
     for (const privacy of [{ gpc: true }, { dnt: true }]) {
       const state = await createContext({ ...privacy, storedAnalytics: true, storedAds: true });
       const page = await state.context.newPage();
-      await page.goto(canonical + '/demo/', { waitUntil: 'networkidle' });
+      await page.goto(canonical + '/demo/?_dbg=1', { waitUntil: 'networkidle' });
       await page.getByText('Off: your browser privacy preference is respected.', { exact: true }).waitFor();
       assert.equal(state.google.length, 0); assert.equal(state.requests.length, 0);
       assert.deepEqual(state.errors, []); results.push({ privacy, storedGrantsOverridden: true });

@@ -64,7 +64,7 @@ test('supplied signup conversion sends once only after explicit Ads choice', asy
   global.window = { location: { protocol: 'https:', hostname: 'staymaint.com', pathname: '/' }, gtag: (...args) => calls.push(args), localStorage: saved };
   global.document = { querySelector: () => ({}), createElement: () => ({}), head: { appendChild() {} } };
   const tracking = await import(`../app/lib/analytics/tracking.mjs?consent=${Math.random()}`);
-  tracking.initializeTracking({ production: true, adsId: 'AW-875711646', analyticsId: '', labels: { signup: 'plzHCITsrMgdEJ6ZyaED', demo: '', lead: '', purchase: '' } });
+  tracking.initializeTracking({ production: true, adsId: 'AW-875711646', analyticsId: '', labels: { signup: 'bDdHCI_Jmc4dEJ6ZyaED', demo: '', lead: '', purchase: '' } });
   tracking.updateTrackingConsent(googleConsentForPreferences(readConsentPreferences(saved)));
   assert.equal(tracking.trackSignup('backend-confirmed-receipt'), false);
   writeConsentPreference(saved, 'ads', 'granted');
@@ -76,6 +76,6 @@ test('supplied signup conversion sends once only after explicit Ads choice', asy
   assert.equal(tracking.trackSignup('next-receipt'), false);
   const conversions = calls.filter(call => call[0] === 'event' && call[1] === 'conversion');
   assert.equal(conversions.length, 1);
-  assert.equal(conversions[0][2].send_to, 'AW-875711646/plzHCITsrMgdEJ6ZyaED');
+  assert.equal(conversions[0][2].send_to, 'AW-875711646/bDdHCI_Jmc4dEJ6ZyaED');
   assert.deepEqual(tracking.trackingChannels('generate_lead'), []);
 });

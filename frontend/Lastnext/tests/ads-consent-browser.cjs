@@ -87,7 +87,7 @@ const latestConsent = entries => entries.filter(item => item[0] === 'consent' &&
       await page.waitForFunction(() => window.dataLayer.some(item => item[0] === 'event' && item[1] === 'conversion'));
       const entries = await calls(page), sent = conversions(entries);
       assert.equal(sent.length, 1);
-      assert.equal(sent[0][2].send_to, 'AW-875711646/plzHCITsrMgdEJ6ZyaED');
+      assert.equal(sent[0][2].send_to, 'AW-875711646/bDdHCI_Jmc4dEJ6ZyaED');
       assert.equal(latestConsent(entries).ad_personalization, 'denied');
       assert.equal(await page.locator('#staymaint-google-tag').count(), 1);
       assert.equal(await page.getByRole('status').innerText(), locale === 'th' ? 'สถานะการยินยอม Google Ads: อนุญาตแล้ว' : 'Google Ads consent: Allowed');

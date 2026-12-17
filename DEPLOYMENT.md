@@ -1,6 +1,6 @@
 # Central Docker Nginx deployment
 
-Latest frontend release: [Google tag loader and consent feedback, 14 December 2026](docs/GOOGLE_ADS_CONSENT_RELEASE.md#loader-correction-production-result). It preserves the complete runtime environment and leaves the backend and demo at the existing water-utility release `36358178`.
+Current frontend runtime: [manual signup conversion label, 17 December 2026](docs/GOOGLE_ADS_SIGNUP_LABEL_RELEASE.md). This runtime-only update retains application image `staymaint-frontend:property-billing-db5f00d3` and all existing backend/infrastructure services.
 
 Company subscription billing has a separate disabled-by-default rollout. Review
 [the Company billing runbook](docs/COMPANY_BILLING_ROLLOUT.md) before applying its

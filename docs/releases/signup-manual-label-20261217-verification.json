@@ -1,0 +1,139 @@
+{
+  "signupDestination": "AW-875711646/bDdHCI_Jmc4dEJ6ZyaED",
+  "previousSignupLabel": "plzHCITsrMgdEJ6ZyaED",
+  "services": [
+    {
+      "name": "nextjs-frontend",
+      "healthy": true,
+      "image": "staymaint-frontend:property-billing-db5f00d3",
+      "imageUnchanged": true,
+      "containerUnchanged": false,
+      "changedEnvironmentKeys": [
+        "GOOGLE_ADS_SIGNUP_LABEL"
+      ]
+    },
+    {
+      "name": "django-backend",
+      "healthy": true,
+      "image": "staymaint-backend:property-billing-db5f00d3",
+      "imageUnchanged": true,
+      "containerUnchanged": true,
+      "changedEnvironmentKeys": []
+    },
+    {
+      "name": "django-demo-backend",
+      "healthy": true,
+      "image": "staymaint-backend:water-36358178",
+      "imageUnchanged": true,
+      "containerUnchanged": true,
+      "changedEnvironmentKeys": []
+    },
+    {
+      "name": "db",
+      "healthy": true,
+      "image": "postgres:17-alpine",
+      "imageUnchanged": true,
+      "containerUnchanged": true,
+      "changedEnvironmentKeys": []
+    },
+    {
+      "name": "db-demo",
+      "healthy": true,
+      "image": "postgres:17-alpine",
+      "imageUnchanged": true,
+      "containerUnchanged": true,
+      "changedEnvironmentKeys": []
+    },
+    {
+      "name": "redis-cache",
+      "healthy": true,
+      "image": "redis:7-alpine",
+      "imageUnchanged": true,
+      "containerUnchanged": true,
+      "changedEnvironmentKeys": []
+    },
+    {
+      "name": "nginx",
+      "healthy": true,
+      "image": "nginx:stable-alpine",
+      "imageUnchanged": true,
+      "containerUnchanged": true,
+      "changedEnvironmentKeys": []
+    }
+  ],
+  "runtimeOnlyChange": true,
+  "backendSignupTriggerUnchanged": true,
+  "receiptMarkersUnchanged": true,
+  "focusedUnitTestsPassed": 14,
+  "productionBuildRequired": false,
+  "reasonNoBuild": "Existing dynamic server configuration reads the label at runtime; application image unchanged.",
+  "publicChecks": {
+    "publicSignupLabelMatches": true,
+    "homepageStatus": 200,
+    "checks": [
+      {
+        "path": "/api/health/",
+        "status": 200
+      },
+      {
+        "path": "/api/demo/",
+        "status": 200
+      },
+      {
+        "path": "/api/v1/users/",
+        "status": 401
+      }
+    ]
+  },
+  "previewConsent": {
+    "target": "http://127.0.0.1:3499",
+    "googleNetworkStubbed": true,
+    "receiptApiStubbed": true,
+    "productionUsersCreated": false,
+    "results": [
+      {
+        "locale": "en",
+        "defaultOff": true,
+        "analyticsIndependent": true,
+        "signupOnce": true,
+        "adsWithdrawal": true,
+        "personalizationOff": true
+      },
+      {
+        "locale": "th",
+        "defaultOff": true,
+        "analyticsIndependent": true,
+        "signupOnce": true,
+        "adsWithdrawal": true,
+        "personalizationOff": true
+      }
+    ]
+  },
+  "liveConsent": {
+    "target": "https://staymaint.com",
+    "googleNetworkStubbed": true,
+    "receiptApiStubbed": true,
+    "productionUsersCreated": false,
+    "results": [
+      {
+        "locale": "en",
+        "defaultOff": true,
+        "analyticsIndependent": true,
+        "signupOnce": true,
+        "adsWithdrawal": true,
+        "personalizationOff": true
+      },
+      {
+        "locale": "th",
+        "defaultOff": true,
+        "analyticsIndependent": true,
+        "signupOnce": true,
+        "adsWithdrawal": true,
+        "personalizationOff": true
+      }
+    ]
+  },
+  "temporaryPreviewRemoved": true,
+  "googleAdsAccountReceiptVerified": false,
+  "productionUsersCreated": false
+}

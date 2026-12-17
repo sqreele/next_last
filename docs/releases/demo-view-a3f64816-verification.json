@@ -1,0 +1,280 @@
+{
+  "sourceRevision": "a3f648165bf527d0356e6c5b873b2a8565a339c1",
+  "services": [
+    {
+      "name": "nextjs-frontend",
+      "healthy": true,
+      "image": "staymaint-frontend:demo-view-a3f64816",
+      "containerUnchanged": false,
+      "changedEnvironmentKeys": [
+        "GOOGLE_ADS_SIGNUP_LABEL"
+      ]
+    },
+    {
+      "name": "django-backend",
+      "healthy": true,
+      "image": "staymaint-backend:property-billing-db5f00d3",
+      "containerUnchanged": true,
+      "changedEnvironmentKeys": []
+    },
+    {
+      "name": "django-demo-backend",
+      "healthy": true,
+      "image": "staymaint-backend:water-36358178",
+      "containerUnchanged": true,
+      "changedEnvironmentKeys": []
+    },
+    {
+      "name": "db",
+      "healthy": true,
+      "image": "postgres:17-alpine",
+      "containerUnchanged": true,
+      "changedEnvironmentKeys": []
+    },
+    {
+      "name": "db-demo",
+      "healthy": true,
+      "image": "postgres:17-alpine",
+      "containerUnchanged": true,
+      "changedEnvironmentKeys": []
+    },
+    {
+      "name": "redis-cache",
+      "healthy": true,
+      "image": "redis:7-alpine",
+      "containerUnchanged": true,
+      "changedEnvironmentKeys": []
+    },
+    {
+      "name": "nginx",
+      "healthy": true,
+      "image": "nginx:stable-alpine",
+      "containerUnchanged": true,
+      "changedEnvironmentKeys": []
+    }
+  ],
+  "onlyDemoViews": true,
+  "frontendTestsPassed": 446,
+  "browserFixturesPassed": 8,
+  "lintErrors": 0,
+  "existingLintWarnings": 182,
+  "productionBuildPassed": true,
+  "temporarySwapRemoved": true,
+  "googleAdsAccountActionsModified": false,
+  "googleAdsConnectionConfirmed": false,
+  "frontendImageId": "sha256:8182ca41988184b91415e4463f757a5bfbb81efff9003ffd69403073f0066bf7",
+  "legacyLabelsCleared": true,
+  "publicChecks": {
+    "checks": [
+      {
+        "path": "/api/health/",
+        "status": 200
+      },
+      {
+        "path": "/api/demo/",
+        "status": 200
+      },
+      {
+        "path": "/api/v1/users/",
+        "status": 401
+      }
+    ],
+    "retiredReceiptEndpointEmpty": true
+  },
+  "browserFixtures": {
+    "results": [
+      {
+        "locale": "en",
+        "width": 320,
+        "onlyDemoViews": true,
+        "noConversionsOrReceipts": true,
+        "reloadAndTabDeduplication": true,
+        "crossTabWithdrawal": true
+      },
+      {
+        "locale": "en",
+        "width": 1280,
+        "onlyDemoViews": true,
+        "noConversionsOrReceipts": true,
+        "reloadAndTabDeduplication": true,
+        "crossTabWithdrawal": true
+      },
+      {
+        "locale": "th",
+        "width": 320,
+        "onlyDemoViews": true,
+        "noConversionsOrReceipts": true,
+        "reloadAndTabDeduplication": true,
+        "crossTabWithdrawal": true
+      },
+      {
+        "locale": "th",
+        "width": 1280,
+        "onlyDemoViews": true,
+        "noConversionsOrReceipts": true,
+        "reloadAndTabDeduplication": true,
+        "crossTabWithdrawal": true
+      },
+      {
+        "nonDemoPagesNeverLoadGoogle": true
+      },
+      {
+        "privacy": {
+          "gpc": true
+        },
+        "storedGrantsOverridden": true
+      },
+      {
+        "privacy": {
+          "dnt": true
+        },
+        "storedGrantsOverridden": true
+      },
+      {
+        "failedStorageWriteDenied": true
+      }
+    ],
+    "googleNetworkStubbed": true,
+    "productionUsersCreated": false
+  },
+  "previewConsent": {
+    "target": "http://127.0.0.1:3499",
+    "results": [
+      {
+        "locale": "en",
+        "demoViewsOnly": true,
+        "noReceiptsOrLegacyConversions": true,
+        "reloadDeduplication": true,
+        "withdrawal": true
+      },
+      {
+        "locale": "th",
+        "demoViewsOnly": true,
+        "noReceiptsOrLegacyConversions": true,
+        "reloadDeduplication": true,
+        "withdrawal": true
+      },
+      {
+        "path": "/",
+        "noGoogleDespiteSavedConsent": true
+      },
+      {
+        "path": "/contact/",
+        "noGoogleDespiteSavedConsent": true
+      },
+      {
+        "path": "/auth/register/",
+        "noGoogleDespiteSavedConsent": true
+      },
+      {
+        "legacyReceiptEndpointReturnsEmpty": true
+      }
+    ],
+    "googleNetworkStubbed": true,
+    "noProductionMutations": true
+  },
+  "liveConsent": {
+    "target": "https://staymaint.com",
+    "results": [
+      {
+        "locale": "en",
+        "demoViewsOnly": true,
+        "noReceiptsOrLegacyConversions": true,
+        "reloadDeduplication": true,
+        "withdrawal": true
+      },
+      {
+        "locale": "th",
+        "demoViewsOnly": true,
+        "noReceiptsOrLegacyConversions": true,
+        "reloadDeduplication": true,
+        "withdrawal": true
+      },
+      {
+        "path": "/",
+        "noGoogleDespiteSavedConsent": true
+      },
+      {
+        "path": "/contact/",
+        "noGoogleDespiteSavedConsent": true
+      },
+      {
+        "path": "/auth/register/",
+        "noGoogleDespiteSavedConsent": true
+      },
+      {
+        "legacyReceiptEndpointReturnsEmpty": true
+      }
+    ],
+    "googleNetworkStubbed": true,
+    "noProductionMutations": true
+  },
+  "previewRealGoogle": {
+    "target": "http://127.0.0.1:3499",
+    "primaryLoaderPassed": true,
+    "realGoogleScripts": true,
+    "measurementRequestsBlocked": true,
+    "receiptApiStubbedEmpty": true,
+    "blockedExternalRequests": 4,
+    "scripts": [
+      {
+        "path": "/gtag/js",
+        "id": "G-7G6742V1NE",
+        "status": 200
+      }
+    ],
+    "failedScripts": [
+      {
+        "path": "/gtag/js",
+        "id": "AW-875711646",
+        "error": "net::ERR_BLOCKED_BY_ORB"
+      }
+    ],
+    "runtimeTags": [
+      "G-7G6742V1NE"
+    ],
+    "adsConsent": "granted",
+    "analyticsConfigured": false,
+    "productionUsersCreated": false
+  },
+  "liveRealGoogle": {
+    "target": "https://staymaint.com",
+    "primaryLoaderPassed": true,
+    "realGoogleScripts": true,
+    "measurementRequestsBlocked": true,
+    "receiptApiStubbedEmpty": true,
+    "blockedExternalRequests": 5,
+    "scripts": [
+      {
+        "path": "/gtag/js",
+        "id": "G-7G6742V1NE",
+        "status": 200
+      }
+    ],
+    "failedScripts": [
+      {
+        "path": "/gtag/js",
+        "id": "AW-875711646",
+        "error": "net::ERR_BLOCKED_BY_ORB"
+      }
+    ],
+    "runtimeTags": [
+      "G-7G6742V1NE"
+    ],
+    "adsConsent": "granted",
+    "analyticsConfigured": false,
+    "productionUsersCreated": false
+  },
+  "previewSeo": {
+    "pages": 22,
+    "issues": []
+  },
+  "liveSeo": {
+    "pages": 22,
+    "issues": []
+  },
+  "temporaryPreviewRemoved": true,
+  "googleAdsAccountCleanupPending": true,
+  "productionUsersCreated": false,
+  "syntheticGoogleConversionsSent": false
+}

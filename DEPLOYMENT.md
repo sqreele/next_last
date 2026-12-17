@@ -1,6 +1,6 @@
 # Central Docker Nginx deployment
 
-Current frontend runtime: [manual signup conversion label, 17 December 2026](docs/GOOGLE_ADS_SIGNUP_LABEL_RELEASE.md). This runtime-only update retains application image `staymaint-frontend:property-billing-db5f00d3` and all existing backend/infrastructure services.
+Current frontend release: [Demo page views only, 17 December 2026](docs/DEMO_VIEW_TRACKING.md). Image `staymaint-frontend:demo-view-a3f64816` replaces earlier conversion events; all legacy labels are empty. Backend/infrastructure services are unchanged. Google Ads account-side action cleanup remains separate and pending a connection.
 
 Company subscription billing has a separate disabled-by-default rollout. Review
 [the Company billing runbook](docs/COMPANY_BILLING_ROLLOUT.md) before applying its

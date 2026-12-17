@@ -1,0 +1,168 @@
+{
+  "applicationCommit": "06b20e0c",
+  "image": "staymaint-frontend:demo-tracking-06b20e0c",
+  "imageId": "sha256:fde2b46ed75c7d57b7469f694389bee167c60d5b205d5909df3df47308cd3b33",
+  "frontendOnlyDeployment": true,
+  "services": [
+    {
+      "name": "nextjs-frontend",
+      "healthy": true,
+      "environmentUnchanged": true,
+      "containerChanged": true
+    },
+    {
+      "name": "django-backend",
+      "healthy": true,
+      "environmentUnchanged": true,
+      "containerChanged": false
+    },
+    {
+      "name": "django-demo-backend",
+      "healthy": true,
+      "environmentUnchanged": true,
+      "containerChanged": false
+    },
+    {
+      "name": "db",
+      "healthy": true,
+      "environmentUnchanged": true,
+      "containerChanged": false
+    },
+    {
+      "name": "db-demo",
+      "healthy": true,
+      "environmentUnchanged": true,
+      "containerChanged": false
+    },
+    {
+      "name": "redis-cache",
+      "healthy": true,
+      "environmentUnchanged": true,
+      "containerChanged": false
+    },
+    {
+      "name": "nginx",
+      "healthy": true,
+      "environmentUnchanged": true,
+      "containerChanged": false
+    }
+  ],
+  "status": "deployed and live checks passed",
+  "branch": "room-property-canonicalization-live",
+  "productionUrl": "https://staymaint.com/demo/",
+  "measurementRequestsBlockedBeforeTransmission": true,
+  "googleAdsReportingVerified": false,
+  "googleAdsAccountChanged": false,
+  "productionUsersCreated": false,
+  "liveConsentChecks": {
+    "target": "https://staymaint.com",
+    "results": [
+      {
+        "locale": "en",
+        "demoViewsOnly": true,
+        "noReceiptsOrLegacyConversions": true,
+        "reloadDeduplication": true,
+        "withdrawal": true
+      },
+      {
+        "locale": "th",
+        "demoViewsOnly": true,
+        "noReceiptsOrLegacyConversions": true,
+        "reloadDeduplication": true,
+        "withdrawal": true
+      },
+      {
+        "path": "/",
+        "noGoogleDespiteSavedConsent": true
+      },
+      {
+        "path": "/contact/",
+        "noGoogleDespiteSavedConsent": true
+      },
+      {
+        "path": "/auth/register/",
+        "noGoogleDespiteSavedConsent": true
+      },
+      {
+        "legacyReceiptEndpointReturnsEmpty": true
+      }
+    ],
+    "googleNetworkStubbed": true,
+    "noProductionMutations": true
+  },
+  "liveGoogleLoaderCheck": {
+    "target": "https://staymaint.com",
+    "primaryLoaderPassed": true,
+    "realGoogleScripts": true,
+    "measurementRequestsBlocked": true,
+    "receiptApiStubbedEmpty": true,
+    "blockedExternalRequests": 9,
+    "blockedAdsRequests": [
+      {
+        "path": "/pagead/conversion/875711646/",
+        "label": "6RVYCNyco84dEJ6ZyaED"
+      },
+      {
+        "path": "/ccm/conversion/875711646/",
+        "label": "6RVYCNyco84dEJ6ZyaED"
+      },
+      {
+        "path": "/pagead/1p-conversion/875711646/",
+        "label": "6RVYCNyco84dEJ6ZyaED"
+      },
+      {
+        "path": "/ccm/conversion/875711646/",
+        "label": "6RVYCNyco84dEJ6ZyaED"
+      }
+    ],
+    "scripts": [
+      {
+        "path": "/gtag/js",
+        "id": "G-7G6742V1NE",
+        "status": 200
+      }
+    ],
+    "failedScripts": [
+      {
+        "path": "/gtag/js",
+        "id": "AW-875711646",
+        "error": "net::ERR_BLOCKED_BY_ORB"
+      }
+    ],
+    "runtimeTags": [
+      "G-7G6742V1NE"
+    ],
+    "adsConsent": "granted",
+    "analyticsConfigured": false,
+    "productionUsersCreated": false
+  },
+  "liveRecoveryScenarios": [
+    {
+      "scenario": "fresh-spa",
+      "initialViews": 1,
+      "finalViews": 1,
+      "loaderAttempts": 1,
+      "correctDemoLabelGenerated": true,
+      "measurementRequestsOutsideDemo": 0,
+      "pageErrors": []
+    },
+    {
+      "scenario": "recent-tag-assistant",
+      "initialViews": 1,
+      "finalViews": 1,
+      "loaderAttempts": 1,
+      "correctDemoLabelGenerated": true,
+      "measurementRequestsOutsideDemo": 0,
+      "pageErrors": []
+    },
+    {
+      "scenario": "failed-loader",
+      "initialViews": 0,
+      "finalViews": 1,
+      "loaderAttempts": 2,
+      "correctDemoLabelGenerated": true,
+      "measurementRequestsOutsideDemo": 0,
+      "pageErrors": []
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Demo page views only
 
-For the subsequent account-connected audit and **pending** SDK/Tag Assistant fix, see [Demo View conversion audit](DEMO_VIEW_CONVERSION_AUDIT.md). The account-connection and goal-creation statements below describe the earlier deployment, not the latest account state.
+For the subsequent account-connected audit and SDK/Tag Assistant fix, now deployed as application commit `06b20e0c`, see [Demo View conversion audit](DEMO_VIEW_CONVERSION_AUDIT.md). The account-connection and goal-creation statements below describe the earlier deployment, not the latest account state.
 
 The owner requested retiring all earlier conversions and keeping only visits to `https://staymaint.com/demo/`. This supersedes the signup, successful demo access, lead, and purchase tracking releases. Application commit `a3f64816` is deployed and healthy. Google Ads account-side action cleanup and Demo View goal creation remain pending an account connection.
 

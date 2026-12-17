@@ -1,5 +1,7 @@
 # Demo View conversion audit — 17 December 2026
 
+**Release update:** The user subsequently authorized commit, push and frontend-only production deployment. Application commit `06b20e0c` is now deployed and live checks passed. See the release result below; the intervening audit sections record the earlier predeployment state.
+
 This fix is pending deployment. The production frontend remains `staymaint-frontend:demo-view-a3f64816`. No Google Ads account settings, production containers, consent choices, authentication, billing, Demo UI or backend migrations were changed during this audit.
 
 ## Findings
@@ -98,3 +100,24 @@ The temporary preview container and audit swap were removed after verification. 
 After approval and rollout, open the Demo action's Tag Assistant troubleshooting flow at `https://staymaint.com/demo/`, retain its `_dbg`/`gtm_debug` diagnostic signal, and grant Ads measurement using the existing Demo consent control. Confirm `AW-875711646` and the exact Demo label. Verify ordinary reload deduplication, withdrawal and no application measurement on Demo subpages. Google Ads reporting/attribution must then be checked in the actual account; local tests intentionally do not send synthetic conversions.
 
 The account-side URL setup is described in [Google's conversion guide](https://support.google.com/google-ads/answer/16560108?hl=en). Tag Assistant's URL debug signal and connection checks are documented in [Google's troubleshooting guide](https://support.google.com/tagmanager/answer/10039345?hl=en). Consent ordering follows [Google's Consent Mode guidance](https://developers.google.com/tag-platform/security/guides/consent).
+
+## Authorized production release
+
+Application commit `06b20e0c` was committed and pushed to `origin/room-property-canonicalization-live`. The tested image was tagged `staymaint-frontend:demo-tracking-06b20e0c`, retaining its verified image ID `sha256:fde2b46ed75c7d57b7469f694389bee167c60d5b205d5909df3df47308cd3b33`. The completed bundle matches the prior tested preview; no application code changed after its 453-test, 14-browser-case, lint and production-build verification.
+
+Only the frontend was recreated. All seven services are healthy. Every service's complete environment has identical key/value pairs; Docker changed the frontend's variable ordering only. Backend, demo backend, both databases, Redis and Nginx retain their original container IDs and images. No backend migration ran and no Google Ads account setting changed.
+
+Applied command:
+
+```sh
+docker compose -p next_last \
+  -f /root/next_last/docker-compose.yml \
+  -f /tmp/staymaint-demo-audit-20261217/deploy-compose.private.json \
+  up -d --no-deps --no-build --wait --wait-timeout 120 frontend
+```
+
+Postdeployment checks on `https://staymaint.com` passed: English/Thai consent controls, independent Analytics/Ads events, one shared loader, sanitized fields, ordinary reload deduplication, consent withdrawal, and no Google initialization on Home/Contact/Register despite saved consent. The retired receipt endpoint remains empty. Actual Google JavaScript loaded with HTTP 200 after Ads consent and generated the exact Demo label while Analytics remained unconfigured. Fresh navigation, recent-visitor Tag Assistant and failed-loader/retry scenarios each produced one eligible Demo view; failed loading consumed no marker, and SPA exit generated no outside-Demo measurement requests. No JavaScript page errors occurred.
+
+All measurement traffic was intercepted before transmission, so these checks do not verify Google Ads server receipt, attribution or its reporting status. No synthetic Google conversion, production user or payment was created. [Sanitized deployment evidence](releases/demo-tracking-06b20e0c-deployment.json) records the checks.
+
+The runtime-preserving rollback override is `/tmp/staymaint-demo-audit-20261217/rollback-compose.private.json`, selecting the preceding `staymaint-frontend:demo-view-a3f64816` image. When rollback is authorized, use it with the same frontend-only command. Private artifacts remain outside Git; no preview container or temporary swap remains.

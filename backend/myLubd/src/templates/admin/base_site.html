@@ -41,5 +41,5 @@
       <button type="submit">Apply</button>
     </form>
   {% endif %}
-  {% if user.is_superuser %}<nav aria-label="Operations"><a href="{% url 'admin:myappLubd_scheduledtaskrun_changelist' %}">Cron &amp; email status</a></nav>{% endif %}
+  {% if user.is_superuser %}<nav aria-label="Operations"><a href="{% url 'admin:myappLubd_scheduledtaskrun_changelist' %}">Cron &amp; email status</a> <a href="{% url 'admin:myappLubd_dailysummaryrecipient_by_property' %}">Summary emails</a></nav>{% endif %}
 {% endblock %}

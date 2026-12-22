@@ -8,7 +8,8 @@ from django.core.management import call_command
 from django.test import TestCase, override_settings
 from django.urls import reverse
 
-from .models import DailySummaryRecipient, EmailDeliveryLog, Job, Property, ScheduledTaskRun, Tenant, TenantMembership
+from .models import DailySummaryRecipient, EmailDeliveryLog, Job, Property, PropertySummaryEmailExclusion, ScheduledTaskRun, Tenant, TenantMembership
+from .tenancy import get_property_summary_email_users
 
 
 @override_settings(
@@ -113,3 +114,36 @@ class DailySummaryRecipientTests(TestCase):
             'email': 'blocked@example.test', 'is_active': 'on',
         }).status_code, 403)
         self.assertFalse(DailySummaryRecipient.objects.exists())
+
+    def test_property_admin_can_pause_and_resume_one_property(self):
+        self.client.force_login(self.admin)
+        second_property = Property.objects.create(name='Second recipient hotel', tenant=self.tenant)
+        recipient = get_user_model().objects.create_user(username='multi-property', email='multi@example.test')
+        TenantMembership.objects.create(user=recipient, tenant=self.tenant, role='manager')
+        url = reverse('admin:myappLubd_dailysummaryrecipient_by_property')
+        self.assertContains(self.client.get(url, {'property': self.property.pk, 'q': 'multi@'}), 'multi@example.test')
+        self.assertNotContains(self.client.get(url, {'property': self.property.pk, 'q': 'multi@'}), 'admin@example.test')
+
+        data = {'property': self.property.pk, 'user': recipient.pk, 'q': 'multi@'}
+        for _ in range(2):
+            self.assertRedirects(self.client.post(url, {**data, 'action': 'pause'}), f'{url}?property={self.property.pk}&q=multi%40')
+        self.assertEqual(PropertySummaryEmailExclusion.objects.count(), 1)
+        self.assertNotIn(recipient, get_property_summary_email_users(self.property))
+        self.assertIn(recipient, get_property_summary_email_users(second_property))
+        self.assertContains(self.client.get(url, {'property': self.property.pk}), 'Paused at this property')
+
+        self.assertEqual(self.client.post(url, {**data, 'action': 'resume'}).status_code, 302)
+        self.assertIn(recipient, get_property_summary_email_users(self.property))
+        self.assertFalse(PropertySummaryEmailExclusion.objects.exists())
+        self.assertFalse(EmailDeliveryLog.objects.exists())
+
+    def test_property_admin_rejects_unauthorized_users_and_staff(self):
+        url = reverse('admin:myappLubd_dailysummaryrecipient_by_property')
+        outsider = get_user_model().objects.create_user(username='outside', email='outside@example.test', is_staff=True)
+        data = {'property': self.property.pk, 'user': outsider.pk, 'action': 'pause'}
+        self.client.force_login(self.admin)
+        self.assertEqual(self.client.post(url, data).status_code, 404)
+        self.client.force_login(outsider)
+        self.assertEqual(self.client.get(url).status_code, 403)
+        self.assertEqual(self.client.post(url, data).status_code, 403)
+        self.assertFalse(PropertySummaryEmailExclusion.objects.exists())

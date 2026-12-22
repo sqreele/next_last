@@ -259,6 +259,8 @@ class Command(BaseCommand):
             users_qs = users_qs.filter(
                 Q(userprofile__email_notifications_enabled=True) | Q(userprofile__isnull=True)
             )
+            if property_id:
+                users_qs = users_qs.exclude(propertysummaryemailexclusion__property_id=property_id)
             
             # Apply exclusions
             if exclude_emails:

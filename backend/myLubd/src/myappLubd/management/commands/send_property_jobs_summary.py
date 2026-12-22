@@ -169,15 +169,16 @@ class Command(BaseCommand):
         else:
             # Platform break-glass may receive this property summary; staff
             # status does not expand application property access.
-            users_qs = (
-                get_property_summary_email_users(Property.objects.filter(pk=property_id).first())
-                | User.objects.filter(is_superuser=True)
-            ).filter(is_active=True).exclude(email__isnull=True).exclude(email__exact="").distinct()
+            property_users = get_property_summary_email_users(Property.objects.filter(pk=property_id).first())
+            users_qs = User.objects.filter(
+                Q(pk__in=property_users.values('pk')) | Q(is_superuser=True),
+                is_active=True,
+            ).exclude(email__isnull=True).exclude(email__exact="").distinct()
         
         # Break-glass users must also honor notification preferences.
         users_qs = users_qs.filter(
             Q(userprofile__email_notifications_enabled=True) | Q(userprofile__isnull=True)
-        )
+        ).exclude(propertysummaryemailexclusion__property_id=property_id)
         
         # Exclude specific emails if provided
         if exclude_emails:
@@ -318,7 +319,7 @@ class Command(BaseCommand):
                         ).exclude(email__isnull=True).exclude(email__exact="").filter(
                             Q(userprofile__email_notifications_enabled=True)
                             | Q(userprofile__isnull=True)
-                        )
+                        ).exclude(propertysummaryemailexclusion__property_id=property_id)
                         recipients = normalize_email_addresses(
                             staff_users.values_list("email", flat=True)
                         )

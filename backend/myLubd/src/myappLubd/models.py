@@ -4044,3 +4044,14 @@ class DailySummaryRecipient(models.Model):
 
     def __str__(self):
         return self.email
+
+
+class PropertySummaryEmailExclusion(models.Model):
+    property = models.ForeignKey(Property, on_delete=models.CASCADE)
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=['property', 'user'], name='unique_property_summary_email_exclusion'),
+        ]

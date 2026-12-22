@@ -1,0 +1,97 @@
+{% extends "admin/base_site.html" %}
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+  <a href="{% url 'admin:index' %}">Home</a> &rsaquo;
+  <a href="{% url 'admin:myappLubd_scheduledtaskrun_changelist' %}">Cron &amp; email status</a> &rsaquo;
+  Summary emails by property
+</div>
+{% endblock %}
+{% block extrastyle %}
+{{ block.super }}
+<style>
+  .summary-settings { max-width: 1100px; }
+  .summary-settings .intro { color: var(--body-quiet-color); line-height: 1.6; margin: 0 0 20px; }
+  .summary-filter { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; padding: 16px; border: 1px solid var(--hairline-color); border-radius: 10px; background: var(--darkened-bg); margin-bottom: 20px; }
+  .summary-filter label { display: block; font-weight: 600; margin-bottom: 6px; }
+  .summary-filter select, .summary-filter input[type=search] { box-sizing: border-box; min-height: 40px; width: 100%; max-width: 100%; }
+  .summary-field { flex: 1 1 240px; min-width: 0; }
+  .summary-filter .button, .summary-action { min-height: 40px; cursor: pointer; }
+  .summary-table { overflow-x: auto; border: 1px solid var(--hairline-color); border-radius: 10px; }
+  .summary-table table { width: 100%; }
+  .summary-table th, .summary-table td { padding: 13px 16px; vertical-align: middle; }
+  .summary-table td:last-child { text-align: right; }
+  .summary-email { font-weight: 600; overflow-wrap: anywhere; }
+  .summary-person { color: var(--body-quiet-color); display: block; margin-top: 4px; }
+  .summary-status { display: inline-block; border-radius: 5px; padding: 5px 8px; white-space: nowrap; font-weight: 600; font-size: 12px; }
+  .summary-on { background: #e4f4e8; color: #17653a; }
+  .summary-off { background: #fbe8e7; color: #9c2525; }
+  .summary-global { background: #f3ead3; color: #78530b; }
+  .summary-action { white-space: nowrap; }
+  .summary-action.pause { background: transparent; border: 1px solid var(--hairline-color); color: var(--body-fg); }
+  .summary-pagination { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; align-items: center; }
+  @media (max-width: 600px) { .summary-filter { align-items: stretch; } .summary-table th, .summary-table td { padding: 10px; } }
+</style>
+{% endblock %}
+{% block content %}
+<section class="summary-settings" aria-label="Property summary email settings">
+  <p class="intro">Choose a property and manage its scheduled summary emails. Pausing a recipient here affects all four property summary types at the selected property only. Changes take effect on the next scheduled run.</p>
+  <form method="get" class="summary-filter">
+    <div class="summary-field">
+      <label for="summary-property">Property</label>
+      <select id="summary-property" name="property">
+        {% for property in properties %}
+          <option value="{{ property.pk }}"{% if property.pk == property_obj.pk %} selected{% endif %}>{{ property.name }}</option>
+        {% empty %}<option value="">No properties available</option>{% endfor %}
+      </select>
+    </div>
+    <div class="summary-field">
+      <label for="summary-search">Find a recipient</label>
+      <input id="summary-search" type="search" name="q" value="{{ search }}" placeholder="Email or name">
+    </div>
+    <button type="submit" class="button">Show recipients</button>
+    {% if search %}<a href="?property={{ property_obj.pk }}">Clear search</a>{% endif %}
+  </form>
+  {% if property_obj %}
+  <h2>{{ property_obj.name }}</h2>
+  <p>{{ page.paginator.count }} matching recipient{{ page.paginator.count|pluralize }}</p>
+  <div class="summary-table">
+    <table>
+      <thead><tr><th scope="col">Recipient</th><th scope="col">Summary email status</th><th scope="col">Action</th></tr></thead>
+      <tbody>
+      {% for row in rows %}
+        <tr>
+          <td><span class="summary-email">{{ row.user.email }}</span>{% if row.user.get_full_name %}<small class="summary-person">{{ row.user.get_full_name }}</small>{% endif %}</td>
+          <td>
+            {% if row.user.property_paused %}<span class="summary-status summary-off">Paused at this property</span>
+            {% elif not row.global_enabled %}<span class="summary-status summary-global">All email notifications off</span>
+            {% else %}<span class="summary-status summary-on">Receiving summaries</span>{% endif %}
+            {% if row.user.property_paused and not row.global_enabled %}<small class="summary-person">All email notifications also off</small>{% endif %}
+          </td>
+          <td>
+            <form method="post">
+              {% csrf_token %}
+              <input type="hidden" name="property" value="{{ property_obj.pk }}">
+              <input type="hidden" name="user" value="{{ row.user.pk }}">
+              <input type="hidden" name="q" value="{{ search }}">
+              {% if row.user.property_paused %}
+                <button class="button summary-action" type="submit" name="action" value="resume" aria-label="Resume summary emails for {{ row.user.email }}">Resume</button>
+              {% else %}
+                <button class="button summary-action pause" type="submit" name="action" value="pause" aria-label="Pause summary emails for {{ row.user.email }}">Pause</button>
+              {% endif %}
+            </form>
+          </td>
+        </tr>
+      {% empty %}<tr><td colspan="3">No matching recipients. Try a different email or property.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% if page.has_other_pages %}
+  <nav class="summary-pagination" aria-label="Recipient pages">
+    {% if page.has_previous %}<a href="?{{ pagination_query }}&amp;page={{ page.previous_page_number }}">Previous</a>{% endif %}
+    <span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+    {% if page.has_next %}<a href="?{{ pagination_query }}&amp;page={{ page.next_page_number }}">Next</a>{% endif %}
+  </nav>
+  {% endif %}
+  {% else %}<p>No properties are available.</p>{% endif %}
+</section>
+{% endblock %}

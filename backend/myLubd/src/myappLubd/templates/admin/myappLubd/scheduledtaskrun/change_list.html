@@ -13,7 +13,7 @@
     <article><h2>Email failures</h2><strong>{{ email_counts.failed }}</strong><p>Last 24 hours</p></article>
     <article><h2>Sending</h2><strong>{{ email_counts.sending }}</strong><p>Last 24 hours · unfinished attempts may need review</p></article>
   </div>
-  <p><a class="button" href="{% url 'admin:myappLubd_dailysummaryrecipient_add' %}">Add recipient email</a> <a href="{% url 'admin:myappLubd_dailysummaryrecipient_changelist' %}">Manage daily summary recipients</a></p>
+  <p><a class="button" href="{% url 'admin:myappLubd_dailysummaryrecipient_by_property' %}">Manage summary emails by property</a> <a href="{% url 'admin:myappLubd_dailysummaryrecipient_changelist' %}">Manage global summary recipients</a></p>
   <h2>Scheduled tasks</h2>
   <p>Schedule timezone: {{ cron_status.timezone }}. Schedules are read from the backend cron configuration. Manual runs and dry runs do not replace cron history.</p>
   <div class="monitor-table-wrap">

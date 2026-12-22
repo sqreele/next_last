@@ -20,6 +20,7 @@ from .models import (
     PMMasterPlan,
     PreventiveMaintenance,
     Property,
+    PropertySummaryEmailExclusion,
     SubscriptionPlan,
     Tenant,
     TenantMembership,
@@ -409,6 +410,8 @@ def get_property_summary_recipients(property_obj):
 
 def get_property_summary_email_users(property_obj):
     """Return active, opted-in users authorized for a property summary."""
+    if property_obj is None:
+        return get_property_summary_recipients(None)
     return (
         get_property_summary_recipients(property_obj)
         .filter(is_active=True)
@@ -418,6 +421,9 @@ def get_property_summary_email_users(property_obj):
             Q(userprofile__email_notifications_enabled=True)
             | Q(userprofile__isnull=True)
         )
+        .exclude(pk__in=PropertySummaryEmailExclusion.objects.filter(
+            property=property_obj,
+        ).values('user_id'))
         .distinct()
     )
 

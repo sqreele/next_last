@@ -1,14 +1,21 @@
 """Read-only, platform-superuser operational dashboards."""
 from datetime import timedelta
+from urllib.parse import urlencode
 
-from django.contrib import admin
-from django.db.models import Count, Q
-from django.urls import reverse
+from django.contrib import admin, messages
+from django.core.exceptions import PermissionDenied
+from django.core.paginator import Paginator
+from django.db.models import Count, Exists, OuterRef, Q
+from django.http import HttpResponseBadRequest
+from django.shortcuts import get_object_or_404, redirect
+from django.template.response import TemplateResponse
+from django.urls import path, reverse
 from django.utils import timezone
 from django.utils.html import format_html
 
-from .models import DailySummaryRecipient, EmailDeliveryLog, ScheduledTaskRun
+from .models import DailySummaryRecipient, EmailDeliveryLog, Property, PropertySummaryEmailExclusion, ScheduledTaskRun
 from .operations_monitoring import TASKS, cron_snapshot
+from .tenancy import get_property_summary_recipients
 
 
 class MonitoringReadOnlyAdmin(admin.ModelAdmin):
@@ -108,6 +115,66 @@ class DailySummaryRecipientAdmin(admin.ModelAdmin):
     change_list_template = 'admin/myappLubd/dailysummaryrecipient/change_list.html'
     list_per_page = 50
     actions = None
+
+    def get_urls(self):
+        return [
+            path('by-property/', self.admin_site.admin_view(self.by_property),
+                 name='myappLubd_dailysummaryrecipient_by_property'),
+        ] + super().get_urls()
+
+    def by_property(self, request):
+        if not self.has_change_permission(request):
+            raise PermissionDenied
+
+        properties = Property.objects.order_by('name')
+        property_id = request.POST.get('property') if request.method == 'POST' else request.GET.get('property')
+        if property_id and not property_id.isdecimal():
+            return HttpResponseBadRequest('Invalid property')
+        property_obj = get_object_or_404(properties, pk=property_id) if property_id else properties.first()
+        search = (request.POST if request.method == 'POST' else request.GET).get('q', '').strip()
+        users = get_property_summary_recipients(property_obj).filter(is_active=True).exclude(email='')
+        exclusions = PropertySummaryEmailExclusion.objects.filter(property=property_obj)
+
+        if request.method == 'POST':
+            user_id = request.POST.get('user', '')
+            action = request.POST.get('action')
+            if not property_id or not user_id.isdecimal() or action not in ('pause', 'resume'):
+                return HttpResponseBadRequest('Invalid summary email preference')
+            recipient = get_object_or_404(users, pk=user_id)
+            if action == 'pause':
+                exclusions.get_or_create(user=recipient, property=property_obj)
+                self.message_user(request, f'Summary emails paused for {recipient.email} at {property_obj.name}.', messages.SUCCESS)
+            else:
+                exclusions.filter(user=recipient).delete()
+                self.message_user(request, f'Property pause removed for {recipient.email} at {property_obj.name}.', messages.SUCCESS)
+            query = urlencode({'property': property_obj.pk, 'q': search})
+            return redirect(f'{request.path}?{query}')
+
+        users = users.annotate(
+            property_paused=Exists(exclusions.filter(user_id=OuterRef('pk'))),
+        ).select_related('userprofile').order_by('email', 'pk')
+        if search:
+            users = users.filter(Q(email__icontains=search) | Q(first_name__icontains=search) | Q(last_name__icontains=search))
+        page = Paginator(users, 50).get_page(request.GET.get('page'))
+        rows = []
+        for recipient in page:
+            profile = getattr(recipient, 'userprofile', None)
+            rows.append({
+                'user': recipient,
+                'global_enabled': profile is None or profile.email_notifications_enabled,
+            })
+
+        return TemplateResponse(request, 'admin/myappLubd/dailysummaryrecipient/by_property.html', {
+            **self.admin_site.each_context(request),
+            'title': 'Summary emails by property',
+            'opts': self.model._meta,
+            'properties': properties,
+            'property_obj': property_obj,
+            'search': search,
+            'rows': rows,
+            'page': page,
+            'pagination_query': urlencode({'property': property_obj.pk if property_obj else '', 'q': search}),
+        })
 
     def has_module_permission(self, request):
         return bool(request.user.is_superuser)

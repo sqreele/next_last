@@ -15,7 +15,7 @@ from .management.commands.send_daily_summary import Command as DailyCommand
 from .management.commands.send_pending_jobs_summary import Command as PendingCommand
 from .management.commands.send_property_jobs_summary import Command as PropertyCommand
 from .management.commands.send_user_property_jobs import Command as UserPropertyCommand
-from .models import Job, Property, Tenant, TenantMembership, UserProfile
+from .models import Job, Property, PropertySummaryEmailExclusion, Tenant, TenantMembership, UserProfile
 from .tenancy import (
     get_property_summary_email_users,
     get_property_summary_recipients,
@@ -86,6 +86,23 @@ class SummaryCommandFixture(TestCase):
 
 
 class TestSummaryRecipientAuthorization(SummaryCommandFixture):
+    def test_property_summary_exclusion_preserves_other_properties_and_access(self):
+        user, _ = self.make_user('summary-excluded', role='manager')
+        other_user, _ = self.make_user('summary-other', role='manager')
+        PropertySummaryEmailExclusion.objects.create(property=self.property, user=user)
+
+        self.assertNotIn(user, get_property_summary_email_users(self.property))
+        self.assertIn(user, get_property_summary_email_users(self.second_property))
+        self.assertIn(other_user, get_property_summary_email_users(self.property))
+        self.assertIn(user, get_property_summary_recipients(self.property))
+
+    def test_property_exclusion_applies_to_superuser_summary_fallbacks(self):
+        user = User.objects.create_superuser(username='paused-platform-admin', email='paused@example.test', password='test')
+        PropertySummaryEmailExclusion.objects.create(property=self.property, user=user)
+        self.assertNotIn(user.email, PendingCommand().get_recipients({}, property_id=self.property.pk))
+        self.assertNotIn(user, PropertyCommand().get_property_users(self.property.pk, strict_mode=False))
+        self.assertIn(user.email, PendingCommand().get_recipients({}, property_id=self.second_property.pk))
+
     def test_roles_memberships_preferences_and_legacy_profile_are_canonical(self):
         tenant_wide = {}
         for role in ('owner', 'admin', 'manager'):

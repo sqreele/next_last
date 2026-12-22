@@ -500,7 +500,9 @@ export function PrintableWorkOrder({ job, properties }: PrintableWorkOrderProps)
                 >
                   {/* Use a plain img so browser print keeps Django/media URLs intact. */}
                   <img
-                    src={imageUrl}
+                    src={imageUrl.startsWith('https://staymaint-media.sgp1.digitaloceanspaces.com/')
+                      ? `/api/proxy-image?url=${encodeURIComponent(imageUrl)}`
+                      : imageUrl}
                     alt={`Job photo ${index + 1} for ${job.job_id}`}
                     className="h-32 w-full object-cover"
                   />

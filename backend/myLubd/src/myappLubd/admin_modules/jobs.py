@@ -18,6 +18,7 @@ from io import BytesIO
 from ..models import Property, Room, Topic, Job, DeletedJob, JobImage, Area
 from ..admin_job_summary import build_missing_rooms_summary
 from ..tenancy import get_accessible_properties
+from ..media_storage import read_image_for_report
 from .shared import CreatedAtBeforeYearFilter, CreatedAtMonthFilter, UpdatedAtMonthFilter, UploadedAtMonthFilter, _absolute_file_url, _excel_image_for_export, _image_export_note, _spreadsheet_image_formula
 
 
@@ -895,13 +896,9 @@ class JobAdmin(OperationalPropertyAdminMixin, admin.ModelAdmin):
 
         def _first_image_path(job_obj):
             for img in job_obj.job_images.all():
-                img_path = None
-                if getattr(img, 'jpeg_path', None):
-                    img_path = os.path.join(settings.MEDIA_ROOT, img.jpeg_path)
-                elif getattr(img, 'image', None) and hasattr(img.image, 'path'):
-                    img_path = img.image.path
-                if img_path and os.path.isfile(img_path):
-                    return img_path
+                source = read_image_for_report(img.image, img.jpeg_path)
+                if source is not None:
+                    return source
             return None
 
         # Color helpers matching frontend (using RGB values from frontend)
@@ -1508,11 +1505,12 @@ class JobAdmin(OperationalPropertyAdminMixin, admin.ModelAdmin):
                 if image_index >= len(image_columns):
                     break
                 image_column = image_columns[image_index]
-                if not hasattr(job_image.image, 'path') or not os.path.exists(job_image.image.path):
+                source = read_image_for_report(job_image.image)
+                if source is None:
                     sheet.cell(row=row_index, column=image_column).value = 'Image URL only (file not available)'
                     continue
                 try:
-                    excel_image, converted_buffer = _excel_image_for_export(job_image.image.path, drawing_image.Image)
+                    excel_image, converted_buffer = _excel_image_for_export(source, drawing_image.Image)
                     if converted_buffer is not None:
                         # openpyxl reads image data while saving, so keep the
                         # converted in-memory PNG alive until workbook.save().

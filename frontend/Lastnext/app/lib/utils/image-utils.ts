@@ -24,6 +24,11 @@ export function fixImageUrl(imageUrl: string | null | undefined): string | null 
   
   const normalizedInput = imageUrl.trim().replace(/\\/g, '/');
 
+  // Preserve the signed path and query byte-for-byte for private object URLs.
+  if (normalizedInput.startsWith('https://staymaint-media.sgp1.digitaloceanspaces.com/')) {
+    return normalizedInput;
+  }
+
   const mediaIndex = normalizedInput.indexOf('/media/');
 
   // Django can build absolute media URLs using the host that received the API

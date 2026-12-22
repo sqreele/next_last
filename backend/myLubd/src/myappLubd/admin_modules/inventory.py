@@ -17,6 +17,7 @@ import qrcode
 import base64
 from ..models import Inventory, InventoryCategory, Tenant, TenantMembership, InventoryUsage
 from ..tenancy import get_accessible_properties
+from ..media_storage import read_image_for_report
 from .shared import CreatedAtMonthFilter, ExpiryDateMonthFilter, LastRestockedMonthFilter, UpdatedAtMonthFilter
 
 
@@ -892,12 +893,7 @@ class InventoryAdmin(OperationalPropertyAdminMixin, admin.ModelAdmin):
         }
 
         def _get_item_image_path(item):
-            """Get the image path for an inventory item"""
-            if item.image and hasattr(item.image, 'path'):
-                img_path = item.image.path
-                if os.path.isfile(img_path):
-                    return img_path
-            return None
+            return read_image_for_report(item.image)
 
         def _get_user_display_name(user):
             """Get the display name for a user, preferring full name over username"""

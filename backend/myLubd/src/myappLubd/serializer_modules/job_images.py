@@ -4,6 +4,7 @@ from ..models import JobImage
 from django.core.files.storage import default_storage
 from django.conf import settings
 from pathlib import Path
+from urllib.parse import urlsplit, unquote
 
 
 def _build_media_absolute_uri(request, media_path):
@@ -21,7 +22,10 @@ def _build_media_absolute_uri(request, media_path):
         return None
 
     if value.startswith(('http://', 'https://')):
-        return value
+        path = urlsplit(value).path
+        if not getattr(settings, 'SPACES_MEDIA_ENABLED', False) or not path.startswith('/media/'):
+            return value
+        value = unquote(path)
 
     media_url = getattr(settings, 'MEDIA_URL', '/media/') or '/media/'
     if not media_url.startswith('/'):
@@ -37,6 +41,9 @@ def _build_media_absolute_uri(request, media_path):
     while value.startswith(media_url):
         value = value[len(media_url):]
     value = value.lstrip('/\\')
+
+    if getattr(settings, 'SPACES_MEDIA_ENABLED', False):
+        return default_storage.url(value)
 
     url_path = f'{media_url}{value}'
     if request:

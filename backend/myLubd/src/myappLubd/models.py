@@ -13,6 +13,7 @@ import os
 import requests
 import builtins
 from django.core.files.base import ContentFile
+from .media_storage import save_jpeg_derivative
 from pathlib import Path
 from django.db.models.signals import post_delete, post_save
 from django.dispatch import receiver
@@ -982,24 +983,11 @@ class PreventiveMaintenance(models.Model):
         # Process before_image if it's been changed
         if hasattr(self, '_before_image_changed') and self._before_image_changed:
             processed_images = self.process_image(self.before_image)
-            if processed_images:
-                # Save the JPEG version (for PDF generation)
-                # Use the directory from the actual uploaded image path, not a hardcoded path
-                image_path = Path(self.before_image.name)
-                jpeg_name = f'{image_path.stem}.jpg'
-                jpeg_path = str(image_path.parent / jpeg_name)
-                jpeg_full_path = os.path.join(settings.MEDIA_ROOT, jpeg_path)
-                
-                # Ensure directory exists
-                os.makedirs(os.path.dirname(jpeg_full_path), exist_ok=True)
-                
-                # Save JPEG file
-                with open(jpeg_full_path, 'wb') as f:
-                    f.write(processed_images['jpeg'].read())
-                
-                # Store JPEG path for PDF generation
-                self.before_image_jpeg_path = jpeg_path
-                
+            if isinstance(processed_images, dict):
+                self.before_image_jpeg_path = save_jpeg_derivative(
+                    self.before_image, processed_images['jpeg'].read()
+                )
+
                 # Reset the processed images
                 processed_images['jpeg'].close()
                 
@@ -1008,24 +996,11 @@ class PreventiveMaintenance(models.Model):
         # Process after_image if it's been changed
         if hasattr(self, '_after_image_changed') and self._after_image_changed:
             processed_images = self.process_image(self.after_image)
-            if processed_images:
-                # Save the JPEG version (for PDF generation)
-                # Use the directory from the actual uploaded image path, not a hardcoded path
-                image_path = Path(self.after_image.name)
-                jpeg_name = f'{image_path.stem}.jpg'
-                jpeg_path = str(image_path.parent / jpeg_name)
-                jpeg_full_path = os.path.join(settings.MEDIA_ROOT, jpeg_path)
-                
-                # Ensure directory exists
-                os.makedirs(os.path.dirname(jpeg_full_path), exist_ok=True)
-                
-                # Save JPEG file
-                with open(jpeg_full_path, 'wb') as f:
-                    f.write(processed_images['jpeg'].read())
-                
-                # Store JPEG path for PDF generation
-                self.after_image_jpeg_path = jpeg_path
-                
+            if isinstance(processed_images, dict):
+                self.after_image_jpeg_path = save_jpeg_derivative(
+                    self.after_image, processed_images['jpeg'].read()
+                )
+
                 # Reset the processed images
                 processed_images['jpeg'].close()
                 
@@ -1114,8 +1089,7 @@ class PreventiveMaintenance(models.Model):
     def delete(self, *args, **kwargs):
         """Remove image files when model instance is deleted"""
         # Store image paths before deletion
-        before_image_path = self.before_image.path if self.before_image and hasattr(self.before_image, 'path') else None
-        after_image_path = self.after_image.path if self.after_image and hasattr(self.after_image, 'path') else None
+        image_fields = [field for field in (self.before_image, self.after_image) if field]
         
         # Clear ManyToMany relationships before deletion to avoid errors if intermediate tables don't exist
         # This handles the case where migration 0052 hasn't been run or the table was dropped
@@ -1168,18 +1142,13 @@ class PreventiveMaintenance(models.Model):
                 # Re-raise if it's a different ProgrammingError
                 raise
         
-        # Delete image files after model is deleted
-        if before_image_path and os.path.isfile(before_image_path):
+        # Delete media through the configured storage after the record is removed.
+        paths = {(field.storage, field.name) for field in image_fields}
+        for storage, name in paths:
             try:
-                os.remove(before_image_path)
+                storage.delete(name)
             except OSError:
-                pass  # File may have already been deleted
-            
-        if after_image_path and os.path.isfile(after_image_path):
-            try:
-                os.remove(after_image_path)
-            except OSError:
-                pass  # File may have already been deleted
+                pass
 
 
 class PMLineReminderBatch(models.Model):
@@ -2829,25 +2798,10 @@ class MaintenanceTaskImage(models.Model):
                 # Process and convert image to JPEG format
                 processed_images = self.process_image(self.image_url)
                 
-                # Generate filename for JPEG version
-                image_path = Path(self.image_url.name)
-                base_name = image_path.stem
-                jpeg_name = f'{base_name}.jpg'
-                
-                # Save the JPEG version
-                jpeg_path = str(image_path.parent / jpeg_name)
-                jpeg_full_path = os.path.join(settings.MEDIA_ROOT, jpeg_path)
-                
-                # Ensure directory exists
-                os.makedirs(os.path.dirname(jpeg_full_path), exist_ok=True)
-                
-                # Save JPEG file
-                with open(jpeg_full_path, 'wb') as f:
-                    f.write(processed_images['jpeg'].getvalue())
-                
-                # Store JPEG path for PDF generation
-                self.jpeg_path = jpeg_path
-                
+                self.jpeg_path = save_jpeg_derivative(
+                    self.image_url, processed_images['jpeg'].getvalue()
+                )
+
                 # Close the processed image
                 processed_images['jpeg'].close()
                 
@@ -2861,14 +2815,11 @@ class MaintenanceTaskImage(models.Model):
     def delete(self, *args, **kwargs):
         """Remove image file when model instance is deleted"""
         if self.image_url and not type(self).objects.exclude(pk=self.pk).filter(image_url=self.image_url.name).exists():
-            if os.path.isfile(self.image_url.path):
-                os.remove(self.image_url.path)
+            self.image_url.storage.delete(self.image_url.name)
         
         # Remove JPEG version if exists
         if self.jpeg_path and not type(self).objects.exclude(pk=self.pk).filter(jpeg_path=self.jpeg_path).exists():
-            jpeg_full_path = os.path.join(settings.MEDIA_ROOT, self.jpeg_path)
-            if os.path.isfile(jpeg_full_path):
-                os.remove(jpeg_full_path)
+            self.image_url.storage.delete(self.jpeg_path)
         
         super().delete(*args, **kwargs)
 
@@ -3945,19 +3896,9 @@ class WorkspaceReport(models.Model):
             if img.mode != 'RGB':
                 img = img.convert('RGB')
             
-            # Generate JPEG path
-            image_path = Path(image_field.name)
-            jpeg_name = f'{image_path.stem}.jpg'
-            jpeg_path = str(image_path.parent / jpeg_name)
-            jpeg_full_path = os.path.join(settings.MEDIA_ROOT, jpeg_path)
-            
-            # Ensure directory exists
-            os.makedirs(os.path.dirname(jpeg_full_path), exist_ok=True)
-            
-            # Save JPEG file
-            img.save(jpeg_full_path, 'JPEG', quality=quality, optimize=True)
-            
-            return jpeg_path
+            output = BytesIO()
+            img.save(output, 'JPEG', quality=quality, optimize=True)
+            return save_jpeg_derivative(image_field, output.getvalue())
             
         except Exception as e:
             logger.error(f"Error processing image for WorkspaceReport: {e}")
@@ -3989,21 +3930,13 @@ class WorkspaceReport(models.Model):
         """Remove image files when model instance is deleted (all 15 images)"""
         for i in range(1, 16):
             image_field = getattr(self, f'image_{i}', None)
-            if image_field and hasattr(image_field, 'path') and os.path.isfile(image_field.path):
+            jpeg_path = getattr(self, f'image_{i}_jpeg_path', None)
+            names = {getattr(image_field, 'name', None), jpeg_path} - {None, ''}
+            for name in names:
                 try:
-                    os.remove(image_field.path)
+                    image_field.storage.delete(name)
                 except OSError:
                     pass
-            
-            # Remove JPEG version
-            jpeg_path = getattr(self, f'image_{i}_jpeg_path', None)
-            if jpeg_path:
-                jpeg_full_path = os.path.join(settings.MEDIA_ROOT, jpeg_path)
-                if os.path.isfile(jpeg_full_path):
-                    try:
-                        os.remove(jpeg_full_path)
-                    except OSError:
-                        pass
 
         super().delete(*args, **kwargs)
 

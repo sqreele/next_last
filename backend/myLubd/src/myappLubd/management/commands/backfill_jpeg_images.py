@@ -1,9 +1,8 @@
 from django.core.management.base import BaseCommand
-from django.conf import settings
 from myappLubd.models import JobImage, PreventiveMaintenance
 from PIL import Image
 from io import BytesIO
-import os
+from myappLubd.media_storage import save_jpeg_derivative
 
 
 class Command(BaseCommand):
@@ -26,13 +25,7 @@ class Command(BaseCommand):
             f"Backfill complete: JobImage updated={jobimage_updated}, PreventiveMaintenance updated={pm_updated}"
         ))
 
-    def _ensure_media_dir(self, path: str):
-        full_path = os.path.join(settings.MEDIA_ROOT, path)
-        os.makedirs(os.path.dirname(full_path), exist_ok=True)
-        return full_path
-
-    def _save_jpeg(self, pil_image: Image.Image, target_rel_path: str, quality: int = 85):
-        full_path = self._ensure_media_dir(target_rel_path)
+    def _save_jpeg(self, pil_image: Image.Image, field, quality: int = 85):
         out = BytesIO()
         # Convert to RGB if needed
         if pil_image.mode in ('RGBA', 'LA'):
@@ -43,9 +36,7 @@ class Command(BaseCommand):
             pil_image = pil_image.convert('RGB')
         pil_image.save(out, 'JPEG', quality=quality, optimize=True)
         out.seek(0)
-        with open(full_path, 'wb') as f:
-            f.write(out.getvalue())
-        out.close()
+        return save_jpeg_derivative(field, out.getvalue())
 
     def _backfill_job_images(self, limit: int, dry_run: bool) -> int:
         qs = JobImage.objects.all().order_by('-uploaded_at')
@@ -57,23 +48,13 @@ class Command(BaseCommand):
                 if not ji.image:
                     continue
                 # If jpeg_path already present and file exists, skip
-                if ji.jpeg_path:
-                    jpeg_full = os.path.join(settings.MEDIA_ROOT, ji.jpeg_path)
-                    if os.path.isfile(jpeg_full):
-                        continue
-                # Derive target path under the same upload dir
-                base_dir = ji.image.field.upload_to if hasattr(ji.image, 'field') else 'maintenance_job_images'
-                base_name = os.path.splitext(os.path.basename(ji.image.name))[0]
-                target_rel = f"{base_dir}/{base_name}.jpg"
-                # Open source file
-                src_path = ji.image.path if hasattr(ji.image, 'path') else None
-                if not src_path or not os.path.isfile(src_path):
+                if ji.jpeg_path and '%' not in ji.jpeg_path and ji.image.storage.exists(ji.jpeg_path):
                     continue
-                with Image.open(src_path) as img:
-                    if not dry_run:
-                        self._save_jpeg(img, target_rel)
-                        ji.jpeg_path = target_rel
-                        ji.save(update_fields=['jpeg_path'])
+                with ji.image.storage.open(ji.image.name, 'rb') as source:
+                    with Image.open(source) as img:
+                        if not dry_run:
+                            ji.jpeg_path = self._save_jpeg(img, ji.image)
+                            ji.save(update_fields=['jpeg_path'])
                 updated += 1
                 if updated % 100 == 0:
                     self.stdout.write(self.style.NOTICE(f"JobImage processed: {updated}"))
@@ -89,27 +70,15 @@ class Command(BaseCommand):
                 break
             try:
                 changed = False
-                # before_image
-                if pm.before_image and not pm.before_image_jpeg_path:
-                    src_path = pm.before_image.path if hasattr(pm.before_image, 'path') else None
-                    if src_path and os.path.isfile(src_path):
-                        base_name = os.path.splitext(os.path.basename(src_path))[0]
-                        target_rel = f"maintenance_pm_images/{base_name}.jpg"
-                        with Image.open(src_path) as img:
+                for field_name in ('before_image', 'after_image'):
+                    field = getattr(pm, field_name)
+                    jpeg_field = f'{field_name}_jpeg_path'
+                    if not field or getattr(pm, jpeg_field):
+                        continue
+                    with field.storage.open(field.name, 'rb') as source:
+                        with Image.open(source) as img:
                             if not dry_run:
-                                self._save_jpeg(img, target_rel)
-                                pm.before_image_jpeg_path = target_rel
-                                changed = True
-                # after_image
-                if pm.after_image and not pm.after_image_jpeg_path:
-                    src_path = pm.after_image.path if hasattr(pm.after_image, 'path') else None
-                    if src_path and os.path.isfile(src_path):
-                        base_name = os.path.splitext(os.path.basename(src_path))[0]
-                        target_rel = f"maintenance_pm_images/{base_name}.jpg"
-                        with Image.open(src_path) as img:
-                            if not dry_run:
-                                self._save_jpeg(img, target_rel)
-                                pm.after_image_jpeg_path = target_rel
+                                setattr(pm, jpeg_field, self._save_jpeg(img, field))
                                 changed = True
                 if changed and not dry_run:
                     pm.save(update_fields=['before_image_jpeg_path', 'after_image_jpeg_path', 'updated_at'])

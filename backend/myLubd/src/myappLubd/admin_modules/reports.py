@@ -12,6 +12,7 @@ import csv
 from io import BytesIO
 from ..models import WorkspaceReport
 from ..tenancy import lock_tenants_for_membership_change
+from ..media_storage import read_image_for_report
 from .shared import CompletedDateMonthFilter, CreatedAtMonthFilter, DueDateMonthFilter, create_month_filter
 
 
@@ -728,16 +729,11 @@ class WorkspaceReportAdmin(OperationalPropertyAdminMixin, admin.ModelAdmin):
                     caption = caption[:37] + '...'
 
                 img_cell = None
-                if image_field and hasattr(image_field, 'path'):
+                if image_field:
                     try:
-                        jpeg_path = img_data.get('jpeg_path')
-                        if jpeg_path:
-                            img_path = os.path.join(settings.MEDIA_ROOT, jpeg_path)
-                        else:
-                            img_path = image_field.path
-
-                        if os.path.exists(img_path):
-                            pil_img = PILImage.open(img_path)
+                        source = read_image_for_report(image_field, img_data.get('jpeg_path'))
+                        if source is not None:
+                            pil_img = PILImage.open(source)
                             img_w, img_h = pil_img.size
                             aspect = img_w / img_h
 
@@ -757,8 +753,10 @@ class WorkspaceReportAdmin(OperationalPropertyAdminMixin, admin.ModelAdmin):
                                 display_height = cell_img_height
                                 display_width = display_height * aspect
 
-                            img_cell = RLImage(img_path, width=display_width, height=display_height)
                             pil_img.close()
+                            if hasattr(source, 'seek'):
+                                source.seek(0)
+                            img_cell = RLImage(source, width=display_width, height=display_height)
                     except Exception as e:
                         img_cell = Paragraph(f'[{idx + 1}]', caption_style)
 

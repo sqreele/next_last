@@ -6,6 +6,9 @@ export const dynamic = 'force-dynamic';
 // Allowed URL patterns for SSRF protection
 const ALLOWED_URL_PATTERNS = [
   // Production domains
+  /^https:\/\/staymaint\.com\//,
+  /^https:\/\/www\.staymaint\.com\//,
+  /^https:\/\/staymaint-media\.sgp1\.digitaloceanspaces\.com\//,
   /^https:\/\/pcms\.live\//,
   /^https:\/\/www\.pcms\.live\//,
   // Development/Docker
@@ -68,10 +71,13 @@ export async function GET(request: Request) {
 
     // SSRF Protection: Validate URL against allowlist
     if (!isAllowedUrl(targetUrl)) {
-      console.warn(`[proxy-image] Blocked request to untrusted URL: ${targetUrl}`);
+      console.warn('[proxy-image] Blocked request to untrusted URL');
       return new Response('URL not allowed', { status: 403 });
     }
 
+    const cacheControl = new URL(targetUrl).hostname === 'staymaint-media.sgp1.digitaloceanspaces.com'
+      ? 'private, no-store'
+      : 'public, max-age=300';
     // Fetch the remote image
     const res = await backendFetch(targetUrl, {
       headers: {
@@ -107,7 +113,7 @@ export async function GET(request: Request) {
           status: 200,
           headers: {
             'Content-Type': 'image/jpeg',
-            'Cache-Control': 'public, max-age=300',
+            'Cache-Control': cacheControl,
           },
         });
       }
@@ -116,7 +122,7 @@ export async function GET(request: Request) {
         status: 200,
         headers: {
           'Content-Type': contentType || 'application/octet-stream',
-          'Cache-Control': 'public, max-age=300',
+          'Cache-Control': cacheControl,
         },
       });
     }
@@ -136,7 +142,7 @@ export async function GET(request: Request) {
       status: 200,
       headers: {
         'Content-Type': 'image/jpeg',
-        'Cache-Control': 'public, max-age=300',
+        'Cache-Control': cacheControl,
       },
     });
   } catch (err: any) {

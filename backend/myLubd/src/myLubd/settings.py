@@ -497,6 +497,31 @@ STATIC_ROOT = '/app/static'
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = '/app/media'
+
+SPACES_MEDIA_ENABLED = _env_flag('SPACES_MEDIA_ENABLED') and not DEMO_MODE
+if SPACES_MEDIA_ENABLED:
+    STORAGES = {
+        'default': {
+            'BACKEND': 'myappLubd.media_storage.SpacesMediaStorage',
+            'OPTIONS': {
+                'spaces_options': {
+                    'bucket_name': os.environ['SPACES_BUCKET_NAME'],
+                    'region_name': os.environ['SPACES_REGION'],
+                    'endpoint_url': os.environ['SPACES_ENDPOINT_URL'],
+                    'access_key': os.environ['SPACES_ACCESS_KEY_ID'],
+                    'secret_key': os.environ['SPACES_SECRET_ACCESS_KEY'],
+                    'default_acl': 'private',
+                    'querystring_auth': True,
+                    'querystring_expire': 3600,
+                    'file_overwrite': True,
+                    'addressing_style': 'virtual',
+                    'signature_version': 's3v4',
+                    'object_parameters': {'CacheControl': 'private, max-age=300'},
+                },
+            },
+        },
+        'staticfiles': {'BACKEND': 'django.contrib.staticfiles.storage.StaticFilesStorage'},
+    }
 # Logging
 LOGGING = {
     'version': 1,

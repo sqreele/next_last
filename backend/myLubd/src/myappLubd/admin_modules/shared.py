@@ -62,12 +62,15 @@ def _excel_image_for_export(image_path, drawing_image_cls):
     supported_formats = {'gif', 'jpeg', 'png'}
     supported_extensions = {'.gif', '.jpeg', '.jpg', '.png'}
 
-    image_extension = os.path.splitext(image_path)[1].lower()
+    image_extension = os.path.splitext(getattr(image_path, 'name', image_path))[1].lower()
     max_convert_pixels = 50_000_000
 
     with PILImage.open(image_path) as pil_image:
         image_format = (pil_image.format or '').lower()
         if image_format in supported_formats and image_extension in supported_extensions:
+            if hasattr(image_path, 'seek'):
+                image_path.seek(0)
+                return drawing_image_cls(image_path), image_path
             return drawing_image_cls(image_path), None
 
         width, height = pil_image.size

@@ -703,6 +703,52 @@ select:not([multiple]):not([size]) {
   line-height: 22px;
 }
 
+#nav-sidebar .admin-nav-group {
+  margin: 0 6px 8px;
+  border-radius: 8px;
+}
+
+#nav-sidebar .admin-nav-group summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px;
+  background: #1e293b;
+  color: #fff;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  list-style: none;
+}
+
+#nav-sidebar .admin-nav-group summary::-webkit-details-marker {
+  display: none;
+}
+
+#nav-sidebar .admin-nav-group summary::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+}
+
+#nav-sidebar .admin-nav-group[open] summary::after {
+  transform: rotate(45deg);
+}
+
+#nav-sidebar .admin-nav-group summary:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -3px;
+}
+
+#nav-sidebar .admin-nav-group[hidden] {
+  display: none;
+}
+
 #content .select2-container--admin-autocomplete .select2-selection--single {
   box-sizing: border-box;
   display: flex;

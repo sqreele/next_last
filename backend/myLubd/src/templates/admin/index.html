@@ -1,0 +1,9 @@
+{% extends "admin/index.html" %}
+{% load admin_navigation %}
+
+{% block content %}
+<div id="content-main" class="admin-home-navigation">
+  {% grouped_admin_navigation app_list request as nav_groups %}
+  {% include "admin/navigation_groups.html" with show_changelinks=True expand_first=True %}
+</div>
+{% endblock %}

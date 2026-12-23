@@ -1,0 +1,33 @@
+{% load i18n %}
+  {% for group in nav_groups %}
+    <details class="module admin-nav-group" data-nav-group="{{ group.key }}"{% if group.active or expand_first and forloop.first %} open{% endif %}{% if group.active %} data-active-group{% endif %}>
+      <summary>{{ group.name }}</summary>
+      <table aria-label="{{ group.name }}">
+        {% for model in group.models %}
+          <tr class="model-{{ model.object_name|lower }}{% if model.active %} current-model{% endif %}">
+            <th scope="row">
+              {% if model.admin_url %}
+                <a href="{{ model.admin_url }}"{% if model.active %} aria-current="page"{% endif %}>{{ model.name }}</a>
+              {% else %}
+                {{ model.name }}
+              {% endif %}
+            </th>
+            <td>{% if model.add_url %}<a href="{{ model.add_url }}" class="addlink">{% translate 'Add' %}</a>{% endif %}</td>
+            {% if show_changelinks %}
+              <td>
+                {% if model.admin_url %}
+                  {% if model.view_only %}
+                    <a href="{{ model.admin_url }}" class="viewlink">{% translate 'View' %}</a>
+                  {% else %}
+                    <a href="{{ model.admin_url }}" class="changelink">{% translate 'Change' %}</a>
+                  {% endif %}
+                {% endif %}
+              </td>
+            {% endif %}
+          </tr>
+        {% endfor %}
+      </table>
+    </details>
+  {% empty %}
+    <p>{% translate 'You don’t have permission to view or edit anything.' %}</p>
+  {% endfor %}

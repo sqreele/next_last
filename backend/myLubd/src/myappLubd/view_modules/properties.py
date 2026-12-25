@@ -6,12 +6,16 @@ from rest_framework.response import Response
 from rest_framework.exceptions import PermissionDenied, ValidationError
 from django.utils import timezone
 from django.db import transaction
-from ..models import Property, Job, TenantMembership, LineGroupPairing
+from django.db.models import F
+from django.db.models.functions import ExtractYear
+from ..models import Property, Job, TenantMembership, LineGroupPairing, PreventiveMaintenance
+from ..pm_access import canonical_pm_queryset
+from ..timezones import property_timezone
 from ..serializers import PropertySerializer
 from django.shortcuts import get_object_or_404
 import logging
 from django.http import HttpResponse
-from ..tenancy import user_can_edit_property, can_manage_membership_property_grants, SubscriptionUserLimitReached, enforce_subscription_limit, enforce_tenant_user_limit, ensure_tenant_for_user, get_accessible_properties, lock_tenants_for_membership_change, get_property_summary_recipients, get_user_tenants, TENANT_WIDE_PROPERTY_ROLES, user_can_manage_tenant
+from ..tenancy import user_can_edit_property, can_manage_membership_property_grants, SubscriptionUserLimitReached, enforce_subscription_limit, enforce_tenant_user_limit, ensure_tenant_for_user, get_accessible_jobs, get_accessible_properties, lock_tenants_for_membership_change, get_property_summary_recipients, get_user_tenants, TENANT_WIDE_PROPERTY_ROLES, user_can_manage_tenant
 from ..plan_capabilities import require_plan_feature, require_request_feature
 from ..notifications.line_webhook import generate_pairing_code, pairing_ttl
 
@@ -118,6 +122,38 @@ class PropertyViewSet(viewsets.ModelViewSet):
         ).exists()
         if not allowed:
             raise PermissionDenied('Your role cannot manage LINE for this Property.')
+
+    @action(detail=True, methods=['get'], url_path='floor-plan-activity')
+    def floor_plan_activity(self, request, property_id=None):
+        property_obj = get_object_or_404(get_accessible_properties(request.user), property_id=property_id)
+        activity = request.query_params.get('activity')
+
+        if activity == 'jobs':
+            records = get_accessible_jobs(request.user).filter(
+                property=property_obj, rooms__property=property_obj,
+            )
+            room_field, date_field = 'rooms__room_id', 'created_at'
+        elif activity == 'pm':
+            require_request_feature(request, 'preventive_maintenance', property_id=property_id)
+            accessible_pm_ids = canonical_pm_queryset(request.user, property_id).filter(
+                job__property=property_obj, job__deleted_at__isnull=True,
+            ).order_by().values('pk')
+            records = PreventiveMaintenance.objects.filter(
+                pk__in=accessible_pm_ids, job__rooms__property=property_obj,
+            )
+            room_field, date_field = 'job__rooms__room_id', 'scheduled_date'
+        else:
+            raise ValidationError({'activity': 'Choose jobs or pm.'})
+
+        # Keep year and category on the same record even when a room has
+        # activity spanning multiple years and topics.
+        rows = records.order_by().values(
+            room_id=F(room_field),
+            year=ExtractYear(date_field, tzinfo=property_timezone(property_obj)),
+            category_id=F('topics__id'),
+            category_title=F('topics__title'),
+        ).distinct()
+        return Response(list(rows), headers={'Cache-Control': 'private, no-store'})
 
     @action(detail=True, methods=['post'], url_path='line/pairing')
     def create_line_pairing(self, request, property_id=None):
